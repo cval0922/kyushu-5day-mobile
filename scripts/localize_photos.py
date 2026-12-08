@@ -107,3 +107,16 @@ else:
     report += ["","目前 HTML 中沒有剩餘的 Wikimedia Special:FilePath 圖片網址。"]
 ATTR.write_text("\n".join(report)+"\n",encoding="utf-8")
 print(f"Localized {len(converted)} URL variants; {len(set(converted.values()))} new/used WebP targets; {len(failed)} failed.")
+
+# Generate raster PWA icons so Android/Chrome and iOS have standard install icons.
+from PIL import ImageDraw
+for size in (192,512):
+    icon=Image.new("RGB",(size,size),(27,54,93))
+    draw=ImageDraw.Draw(icon)
+    draw.ellipse((size*.15,size*.15,size*.85,size*.85),fill=(250,247,242))
+    draw.polygon([(size*.5,size*.22),(size*.73,size*.59),(size*.27,size*.59)],fill=(200,75,49))
+    draw.rectangle((size*.18,size*.63,size*.82,size*.70),fill=(45,90,39))
+    draw.ellipse((size*.44,size*.47,size*.56,size*.59),fill=(197,155,39))
+    draw.text((size*.5,size*.79),"九州5日",fill=(27,54,93),anchor="mm",stroke_width=max(1,size//180))
+    icon.save(ROOT/"assets"/f"icon-{size}.png",format="PNG",optimize=True)
+print("Generated PWA icons: 192px and 512px")
