@@ -1635,7 +1635,7 @@
       const cache = await caches.open(CACHE_NAME);
       const urls = [...new Set([...document.images].map(img => img.currentSrc || img.src)
         .filter(url => url && new URL(url,location.href).origin === location.origin))];
-      const core = ['./','./index.html','./manifest.webmanifest','./offline.html','./assets/icon.svg'].map(x=>new URL(x,location.href).href);
+      const core = ['./','./index.html','./manifest.webmanifest','./offline.html','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/vendor/tailwindcss.js'].map(x=>new URL(x,location.href).href);
       const all = [...new Set([...core,...urls])];
       let done=0, failed=0, cursor=0;
       setProgress(0,all.length,'準備下載離線資源…');
