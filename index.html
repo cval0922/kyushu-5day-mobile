@@ -1625,7 +1625,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 
   // ==================== Google Apps Script 雲端同步（檢核表＋筆記＋記帳） ====================
   // 若已部署 gas/Code.gs，將產生的 Web App URL 貼入下方 DEFAULT_GAS_URL，所有人開啟就會自動連線同步：
-  const DEFAULT_GAS_URL = '';
+  const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwkjwHxsZLFeEQAxfoF0BK5wyqvqNFVKkNED7mzFuvSJUczyybuIt5F6QvfCQyekmuDeA/exec';
 
   const LS_GAS_URL = 'kyushu_gas_url_v1';
   const LS_GAS_USER = 'kyushu_gas_user_v1';
@@ -2213,7 +2213,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <script>
 (() => {
   const SW_URL = './service-worker.js';
-  const CACHE_NAME = 'kyushu-travel-assets-v4';
+  const CACHE_NAME = 'kyushu-travel-assets-v5';
   const $ = id => document.getElementById(id);
   const btn = $('kyushu-download-all'), installBtn = $('kyushu-install');
   const bar = $('kyushu-progress'), pct = $('kyushu-progress-pct'), label = $('kyushu-progress-text');
