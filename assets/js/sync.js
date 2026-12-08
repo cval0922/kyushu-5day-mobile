@@ -7,8 +7,9 @@
   const LS_NOTES = 'kyushu_notes_cache_v1';
   const LS_EXPENSES = 'kyushu_expenses_cache_v1';
   const LS_FX_RATE = 'kyushu_fx_rate_v1';
+  const CHECKLIST_NOTE_CAT = '__CHK_ITEM__';
 
-  let syncState = { notes: [], expenses: [], lastSyncAt: 0, busy: false };
+  let syncState = { checklist: {}, notes: [], expenses: [], lastSyncAt: 0, busy: false };
 
   function getGasUrl() {
     try {
@@ -129,8 +130,10 @@
     const u = getGasUser();
     const na = document.getElementById('note-author');
     const ep = document.getElementById('exp-payer');
+    const ca = document.getElementById('custom-chk-author');
     if (na && !na.value && u !== '旅伴') na.value = u;
     if (ep && !ep.value && u !== '旅伴') ep.value = u;
+    if (ca && !ca.value && u !== '旅伴') ca.value = u;
   }
 
   function switchSyncTab(tab) {
@@ -153,19 +156,22 @@
   function applyCloudState(data) {
     if (!data || !data.ok) return;
     if (data.checklist && typeof data.checklist === 'object') {
-      document.querySelectorAll('#checklist-container input[type="checkbox"]').forEach(cb => {
-        const key = cb.getAttribute('data-key');
-        if (key && Object.prototype.hasOwnProperty.call(data.checklist, key)) {
-          const checked = !!data.checklist[key].checked;
-          cb.checked = checked;
-          try { localStorage.setItem(key, checked ? '1' : '0'); } catch (e) {}
-        }
+      syncState.checklist = data.checklist;
+      Object.entries(data.checklist).forEach(([key, val]) => {
+        try { localStorage.setItem(key, val && val.checked ? '1' : '0'); } catch (e) {}
       });
     }
     if (Array.isArray(data.notes)) syncState.notes = data.notes;
     if (Array.isArray(data.expenses)) syncState.expenses = data.expenses;
     syncState.lastSyncAt = Date.now();
     persistLocalCaches();
+    renderCustomChecklist();
+    document.querySelectorAll('#checklist-container input[type="checkbox"]').forEach(cb => {
+      const key = cb.getAttribute('data-key');
+      if (key && Object.prototype.hasOwnProperty.call(syncState.checklist, key)) {
+        cb.checked = !!syncState.checklist[key].checked;
+      }
+    });
     renderNotes();
     renderExpenses();
     const now = new Date();
@@ -264,19 +270,178 @@
     const fxInput = document.getElementById('fx-rate-input');
     if (fxInput) fxInput.value = getFxRate();
     prefillAuthorFields();
+    renderCustomChecklist();
     renderNotes();
     renderExpenses();
+  }
+
+  // ==================== P2 自訂雲端檢核項目（新增／編輯／刪除） ====================
+  function parseCustomChecklistItems() {
+    const items = [];
+    (syncState.notes || []).forEach(n => {
+      if (n.category !== CHECKLIST_NOTE_CAT) return;
+      try {
+        const obj = JSON.parse(n.content || '{}');
+        if (obj && obj.title) {
+          items.push({
+            id: n.id,
+            key: obj.key || ('chk_u_' + n.id),
+            phase: obj.phase || '自訂待辦',
+            title: String(obj.title),
+            detail: String(obj.detail || ''),
+            author: n.author || '旅伴',
+            updatedAt: n.updatedAt || ''
+          });
+        }
+      } catch (e) {}
+    });
+    return items;
+  }
+
+  function renderCustomChecklist() {
+    const listEl = document.getElementById('custom-checklist-list');
+    if (!listEl) return;
+    const items = parseCustomChecklistItems();
+    if (!items.length) {
+      listEl.innerHTML = '<div class="bg-white/80 rounded-2xl p-4 text-center text-xs text-slate-400 border border-dashed border-stone-300">尚未新增自訂檢核項目，點右上角「＋ 新增項目」即可建立並同步給同行旅伴。</div>';
+      return;
+    }
+    listEl.innerHTML = items.map(item => {
+      let checked = false;
+      if (syncState.checklist && Object.prototype.hasOwnProperty.call(syncState.checklist, item.key)) {
+        checked = !!syncState.checklist[item.key].checked;
+      } else {
+        try { checked = localStorage.getItem(item.key) === '1'; } catch (e) {}
+      }
+      return `
+        <label class="check-item block bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 cursor-pointer">
+          <input class="hidden" data-key="${escapeHtml(item.key)}" onchange="saveCheck(this)" type="checkbox" ${checked ? 'checked' : ''}/>
+          <div class="flex items-start gap-3">
+            <div class="check-box-ui w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-sky-50 text-[#1B365D] font-black text-[10px]">${escapeHtml(item.phase)}</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="event.preventDefault();event.stopPropagation();editCustomCheckItem('${escapeHtml(item.id)}')" class="text-[11px] text-slate-500 hover:text-[#1B365D] font-bold px-1.5 py-0.5 rounded bg-stone-100">編輯</button>
+                  <button type="button" onclick="event.preventDefault();event.stopPropagation();deleteCustomCheckItem('${escapeHtml(item.id)}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5">刪除</button>
+                </div>
+              </div>
+              <div class="check-title text-sm font-black text-slate-900 mt-1">${escapeHtml(item.title)}</div>
+              ${item.detail ? `<p class="text-xs text-slate-600 mt-1 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.detail)}</p>` : ''}
+              <div class="text-[10px] text-slate-400 mt-1.5">${escapeHtml(item.author)}${item.updatedAt ? '・' + escapeHtml(formatShortTime(item.updatedAt)) : ''}</div>
+            </div>
+          </div>
+        </label>
+      `;
+    }).join('');
+  }
+
+  function toggleCustomCheckForm(forceOpen) {
+    const form = document.getElementById('custom-chk-form');
+    if (!form) return;
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : form.classList.contains('hidden');
+    form.classList.toggle('hidden', !willOpen);
+    if (!willOpen) {
+      resetCustomCheckForm();
+    } else {
+      prefillAuthorFields();
+      setTimeout(() => document.getElementById('custom-chk-title')?.focus(), 50);
+    }
+  }
+
+  function resetCustomCheckForm() {
+    const idEl = document.getElementById('custom-chk-edit-id');
+    const keyEl = document.getElementById('custom-chk-edit-key');
+    const titleEl = document.getElementById('custom-chk-title');
+    const detailEl = document.getElementById('custom-chk-detail');
+    const phaseEl = document.getElementById('custom-chk-phase');
+    const headingEl = document.getElementById('custom-chk-form-title');
+    const btnEl = document.getElementById('btn-submit-custom-chk');
+    if (idEl) idEl.value = '';
+    if (keyEl) keyEl.value = '';
+    if (titleEl) titleEl.value = '';
+    if (detailEl) detailEl.value = '';
+    if (phaseEl) phaseEl.value = '自訂待辦';
+    if (headingEl) headingEl.textContent = '✏️ 新增自訂檢核項目';
+    if (btnEl) btnEl.textContent = '＋ 新增並同步至檢核表';
+  }
+
+  function editCustomCheckItem(id) {
+    const item = parseCustomChecklistItems().find(x => x.id === id);
+    if (!item) return;
+    toggleCustomCheckForm(true);
+    const idEl = document.getElementById('custom-chk-edit-id');
+    const keyEl = document.getElementById('custom-chk-edit-key');
+    const titleEl = document.getElementById('custom-chk-title');
+    const detailEl = document.getElementById('custom-chk-detail');
+    const phaseEl = document.getElementById('custom-chk-phase');
+    const authorEl = document.getElementById('custom-chk-author');
+    const headingEl = document.getElementById('custom-chk-form-title');
+    const btnEl = document.getElementById('btn-submit-custom-chk');
+    if (idEl) idEl.value = item.id;
+    if (keyEl) keyEl.value = item.key;
+    if (titleEl) titleEl.value = item.title;
+    if (detailEl) detailEl.value = item.detail;
+    if (phaseEl) phaseEl.value = item.phase;
+    if (authorEl && item.author) authorEl.value = item.author;
+    if (headingEl) headingEl.textContent = '✏️ 編輯自訂檢核項目';
+    if (btnEl) btnEl.textContent = '💾 儲存修改並同步';
+    document.getElementById('custom-chk-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  async function submitCustomCheckItem() {
+    const editId = (document.getElementById('custom-chk-edit-id')?.value || '').trim();
+    const editKey = (document.getElementById('custom-chk-edit-key')?.value || '').trim();
+    const phase = document.getElementById('custom-chk-phase')?.value || '自訂待辦';
+    const author = (document.getElementById('custom-chk-author')?.value || '').trim() || getGasUser();
+    const title = (document.getElementById('custom-chk-title')?.value || '').trim();
+    const detail = (document.getElementById('custom-chk-detail')?.value || '').trim();
+    if (!title) { alert('請先輸入檢核項目名稱'); return; }
+
+    const itemKey = editKey || ('chk_u_' + Date.now() + '_' + Math.floor(Math.random() * 1000));
+    const content = JSON.stringify({ key: itemKey, phase, title, detail });
+
+    if (editId) {
+      syncState.notes = syncState.notes.filter(n => n.id !== editId);
+    }
+    const tempNote = {
+      id: 'local_chk_' + Date.now(),
+      category: CHECKLIST_NOTE_CAT,
+      content,
+      author,
+      updatedAt: new Date().toISOString()
+    };
+    syncState.notes.unshift(tempNote);
+    persistLocalCaches();
+    renderCustomChecklist();
+    toggleCustomCheckForm(false);
+
+    if (editId && !editId.startsWith('local_')) {
+      await postToCloud({ action: 'delete_note', id: editId });
+    }
+    await postToCloud({ action: 'add_note', category: CHECKLIST_NOTE_CAT, content, author });
+  }
+
+  async function deleteCustomCheckItem(id) {
+    if (!confirm('確定要刪除這個檢核項目嗎？')) return;
+    syncState.notes = syncState.notes.filter(n => n.id !== id);
+    persistLocalCaches();
+    renderCustomChecklist();
+    if (!id.startsWith('local_')) {
+      await postToCloud({ action: 'delete_note', id });
+    }
   }
 
   // 共用筆記渲染與操作
   function renderNotes() {
     const listEl = document.getElementById('notes-list');
     if (!listEl) return;
-    if (!syncState.notes.length) {
+    const regularNotes = (syncState.notes || []).filter(n => n.category !== CHECKLIST_NOTE_CAT);
+    if (!regularNotes.length) {
       listEl.innerHTML = '<div class="bg-white rounded-2xl p-5 text-center text-xs text-slate-400 border border-dashed border-stone-300">目前還沒有共用筆記，在上方輸入訂位代號或行程備忘吧！</div>';
       return;
     }
-    listEl.innerHTML = syncState.notes.map(n => `
+    listEl.innerHTML = regularNotes.map(n => `
       <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-1.5 text-xs">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">

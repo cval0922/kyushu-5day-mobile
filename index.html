@@ -60,37 +60,10 @@
 <h2 class="text-xs font-black text-[#1B365D]">🗺️ 九州五日不走回頭路・全區路線對照圖</h2>
 <span class="text-[10px] font-bold text-slate-500">北進南出</span>
 </div>
-<svg class="w-full h-auto bg-[#F0F7FF] rounded-xl border border-sky-100" viewbox="0 0 360 190">
-<!-- 九州陸地抽象輪廓 -->
-<path d="M125,18 L185,15 L220,38 L255,68 L262,115 L235,165 L195,180 L165,168 L158,135 L125,120 L95,95 L72,68 L98,42 Z" fill="#FAF7F2" stroke="#CBD5E1" stroke-width="2"></path>
-<!-- 路線連接虛線 -->
-<polyline fill="none" points="118,48 82,66 118,48 165,30 175,85 205,78 232,102 222,148" stroke="#C84B31" stroke-dasharray="5,4" stroke-width="2.5"></polyline>
-<!-- 節點標記 -->
-<!-- 佐賀/鳥栖 -->
-<circle cx="118" cy="48" fill="#1B365D" r="6"></circle>
-<text fill="#1B365D" font-size="10" font-weight="900" x="126" y="45">D1-D2 佐賀/鳥栖</text>
-<text fill="#475569" font-size="8.5" x="126" y="56">✈佐賀進・御船山・武雄</text>
-<!-- 豪斯登堡 -->
-<circle cx="82" cy="66" fill="#7C3AED" r="5.5"></circle>
-<text fill="#6D28D9" font-size="9.5" font-weight="900" x="14" y="82">D2 豪斯登堡</text>
-<text fill="#475569" font-size="8" x="14" y="92">JR特急約1h15m</text>
-<!-- 太宰府/柳川 -->
-<circle cx="165" cy="30" fill="#2D5A27" r="5"></circle>
-<text fill="#2D5A27" font-size="9.5" font-weight="900" x="174" y="32">D3 太宰府・柳川</text>
-<!-- 熊本城 & 阿蘇溫泉 -->
-<circle cx="175" cy="85" fill="#C59B27" r="5.5"></circle>
-<text fill="#92400E" font-size="9.5" font-weight="900" x="115" y="102">D3 熊本城</text>
-<circle cx="205" cy="78" fill="#C84B31" r="6"></circle>
-<text fill="#C84B31" font-size="9.5" font-weight="900" x="213" y="76">D3 宿阿蘇/熊本溫泉</text>
-<!-- 高千穗 & 十字海 -->
-<circle cx="232" cy="102" fill="#0369A1" r="5.5"></circle>
-<text fill="#0369A1" font-size="9.5" font-weight="900" x="240" y="103">D4 高千穗峽</text>
-<text fill="#0369A1" font-size="8.5" x="240" y="114">＆ 日向十字海</text>
-<!-- 宮崎機場 -->
-<circle cx="222" cy="148" fill="#C84B31" r="6.5"></circle>
-<text fill="#C84B31" font-size="9.5" font-weight="900" x="145" y="152">D4-D5 宮崎市</text>
-<text fill="#475569" font-size="8.5" x="145" y="163">AEON採買・✈宮崎出</text>
-</svg>
+<figure class="m-0">
+<img alt="九州五日縱貫路線圖（佐賀進・宮崎出）" class="w-full h-auto rounded-xl border border-stone-200 shadow-sm cursor-zoom-in block" decoding="async" loading="eager" onclick="openPhotoFromImage(this)" src="assets/maps/map-overview.jpg"/>
+<figcaption class="text-[10px] text-slate-400 text-right mt-1">🔍 點擊行程圖可放大檢視</figcaption>
+</figure>
 </div>
 <!-- 航班與氣候摘要 -->
 <div class="grid grid-cols-2 gap-2.5 text-xs">
@@ -253,6 +226,39 @@
 </div>
 </div>
 </label>
+<!-- 自訂雲端檢核項目區（可直接新增／編輯／刪除並與旅伴同步） -->
+<div class="pt-2 space-y-2.5">
+  <div class="flex items-center justify-between px-1">
+    <span class="text-xs font-black text-[#1B365D] tracking-wider">✨ 自訂檢核項目（雲端即時同步）</span>
+    <button type="button" id="btn-toggle-custom-chk" onclick="toggleCustomCheckForm()" class="px-2.5 py-1 rounded-lg bg-[#1B365D] text-white text-[11px] font-black active:scale-95 transition">＋ 新增項目</button>
+  </div>
+  <!-- 新增／編輯表單 -->
+  <div id="custom-chk-form" class="hidden bg-white rounded-2xl p-3.5 shadow-sm border border-[#1B365D]/30 space-y-2.5 text-xs">
+    <div class="flex items-center justify-between">
+      <strong id="custom-chk-form-title" class="text-[#1B365D]">✏️ 新增自訂檢核項目</strong>
+      <button type="button" onclick="toggleCustomCheckForm(false)" class="text-slate-400 font-bold px-1.5">✕</button>
+    </div>
+    <input type="hidden" id="custom-chk-edit-id" value=""/>
+    <input type="hidden" id="custom-chk-edit-key" value=""/>
+    <div class="grid grid-cols-2 gap-2">
+      <select id="custom-chk-phase" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-slate-800">
+        <option value="階段一：行前3~4週">📅 階段一：行前3~4週</option>
+        <option value="階段二：行前1週">📱 階段二：行前1週</option>
+        <option value="階段三：打包與現金">🧳 階段三：打包與現金</option>
+        <option value="自訂待辦" selected>📌 自訂待辦</option>
+      </select>
+      <input id="custom-chk-author" type="text" maxlength="20" placeholder="建立者（預設：旅伴）" class="px-3 py-2 rounded-xl border border-stone-300 text-xs"/>
+    </div>
+    <input id="custom-chk-title" type="text" maxlength="80" placeholder="項目名稱（例如：確認護照效期、預約機場接送）" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold focus:outline-none focus:border-[#1B365D]"/>
+    <textarea id="custom-chk-detail" rows="2" maxlength="300" placeholder="補充說明（選填，如時間、提醒或備註）" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs leading-relaxed focus:outline-none focus:border-[#1B365D]"></textarea>
+    <div class="flex items-center gap-2">
+      <button type="button" id="btn-submit-custom-chk" onclick="submitCustomCheckItem()" class="flex-1 py-2.5 rounded-xl bg-[#1B365D] text-white font-black active:scale-95 transition">＋ 新增並同步至檢核表</button>
+      <button type="button" onclick="toggleCustomCheckForm(false)" class="px-3 py-2.5 rounded-xl bg-stone-100 text-slate-600 font-bold">取消</button>
+    </div>
+  </div>
+  <!-- 自訂項目清單 -->
+  <div id="custom-checklist-list" class="space-y-2.5"></div>
+</div>
 </div>
 </section>
 <!-- ==================== SLIDE 3: DAY 1 景點流程、候選飯店與晚餐 ==================== -->
@@ -272,26 +278,10 @@
 <h3 class="text-sm font-black text-[#1B365D]">📍 資訊塊 1：D1 景點流程與預計交通時間</h3>
 </div>
 <!-- D1 相對位置與車程示意圖 (SVG Map) -->
-<svg class="w-full h-auto bg-[#F8FAFC] rounded-xl border border-slate-200" viewbox="0 0 340 105">
-<line stroke="#1B365D" stroke-width="2.5" x1="35" x2="120" y1="45" y2="45"></line>
-<line stroke="#2D5A27" stroke-width="2.5" x1="120" x2="195" y1="45" y2="45"></line>
-<line stroke="#C84B31" stroke-dasharray="4,3" stroke-width="2" x1="195" x2="295" y1="45" y2="28"></line>
-<line stroke="#0369A1" stroke-dasharray="4,3" stroke-width="2" x1="195" x2="295" y1="45" y2="75"></line>
-<!-- 節點 -->
-<circle cx="35" cy="45" fill="#1B365D" r="6"></circle>
-<text fill="#1B365D" font-size="9.5" font-weight="900" x="12" y="65">佐賀機場</text>
-<text fill="#64748B" font-size="8" x="14" y="76">10:35抵達</text>
-<text fill="#1B365D" font-size="8" font-weight="700" x="58" y="38">巴士約45m</text>
-<circle cx="120" cy="45" fill="#2D5A27" r="6"></circle>
-<text fill="#2D5A27" font-size="9.5" font-weight="900" x="95" y="65">御船山樂園</text>
-<text fill="#2D5A27" font-size="8" font-weight="700" x="138" y="38">車程10m</text>
-<circle cx="195" cy="45" fill="#C59B27" r="6"></circle>
-<text fill="#92400E" font-size="9.5" font-weight="900" x="172" y="65">武雄溫泉</text>
-<circle cx="295" cy="28" fill="#C84B31" r="5"></circle>
-<text fill="#C84B31" font-size="8.5" font-weight="900" x="242" y="20">宿佐賀站(約45m)</text>
-<circle cx="295" cy="75" fill="#0369A1" r="5"></circle>
-<text fill="#0369A1" font-size="8.5" font-weight="900" x="242" y="92">宿鳥栖(約60m)</text>
-</svg>
+<figure class="m-0">
+<img alt="DAY 1 佐賀抵達・御船山樂園・武雄溫泉 行程圖" class="w-full h-auto rounded-xl border border-stone-200 shadow-sm cursor-zoom-in block" decoding="async" loading="lazy" onclick="openPhotoFromImage(this)" src="assets/maps/map-day1.jpg"/>
+<figcaption class="text-[10px] text-slate-400 text-right mt-1">🔍 點擊行程圖可放大檢視</figcaption>
+</figure>
 <div class="pt-1">
 <div class="text-[11px] font-black text-slate-600 mb-1.5">📸 行程景點實景（點擊可放大）</div>
 <div aria-label="景點實景照片相簿" class="photo-gallery">
@@ -424,22 +414,10 @@
 <span class="text-[10px] font-bold text-slate-500">單程 ¥2,300</span>
 </div>
 <!-- 去回程轉乘路線圖 (SVG) -->
-<svg class="w-full h-auto bg-sky-50/70 rounded-xl border border-sky-200" viewbox="0 0 340 72">
-<line stroke="#1B365D" stroke-width="2.5" x1="32" x2="120" y1="32" y2="32"></line>
-<line stroke="#0369A1" stroke-width="2.5" x1="120" x2="225" y1="32" y2="32"></line>
-<line stroke="#7C3AED" stroke-width="2.5" x1="225" x2="305" y1="32" y2="32"></line>
-<circle cx="32" cy="32" fill="#1B365D" r="5"></circle>
-<text fill="#1B365D" font-size="9" font-weight="900" x="15" y="50">鳥栖站</text>
-<circle cx="120" cy="32" fill="#1B365D" r="5.5"></circle>
-<text fill="#1B365D" font-size="9.5" font-weight="900" x="102" y="50">佐賀站</text>
-<text fill="#475569" font-size="8" x="62" y="24">約15m</text>
-<circle cx="225" cy="32" fill="#C84B31" r="5.5"></circle>
-<text fill="#C84B31" font-size="9" font-weight="900" x="200" y="50">早岐站(解聯/轉車)</text>
-<text fill="#0369A1" font-size="8" x="155" y="24">特急約52m</text>
-<circle cx="305" cy="32" fill="#7C3AED" r="6"></circle>
-<text fill="#6D28D9" font-size="9.5" font-weight="900" x="275" y="50">豪斯登堡</text>
-<text fill="#7C3AED" font-size="8" x="255" y="24">約5m</text>
-</svg>
+<figure class="m-0">
+<img alt="DAY 2 豪斯登堡 JR 特急攻略圖" class="w-full h-auto rounded-xl border border-stone-200 shadow-sm cursor-zoom-in block" decoding="async" loading="lazy" onclick="openPhotoFromImage(this)" src="assets/maps/map-day2.jpg"/>
+<figcaption class="text-[10px] text-slate-400 text-right mt-1">🔍 點擊行程圖可放大檢視</figcaption>
+</figure>
 <div class="pt-1">
 <div class="text-[11px] font-black text-slate-600 mb-1.5">📸 行程景點實景（點擊可放大）</div>
 <div aria-label="景點實景照片相簿" class="photo-gallery">
@@ -526,26 +504,10 @@
 <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-3">
 <h3 class="text-sm font-black text-[#1B365D]">📍 資訊塊 1：D3 景點流程與預計交通時間</h3>
 <!-- D3 縱向移動示意圖 (SVG Map) -->
-<svg class="w-full h-auto bg-[#F8FAFC] rounded-xl border border-slate-200" viewbox="0 0 340 82">
-<line stroke="#1B365D" stroke-width="2.5" x1="28" x2="105" y1="35" y2="35"></line>
-<line stroke="#0369A1" stroke-width="2.5" x1="105" x2="180" y1="35" y2="35"></line>
-<line stroke="#2D5A27" stroke-width="2.5" x1="180" x2="255" y1="35" y2="35"></line>
-<line stroke="#C84B31" stroke-width="2.5" x1="255" x2="315" y1="35" y2="35"></line>
-<circle cx="28" cy="35" fill="#1B365D" r="5"></circle>
-<text fill="#1B365D" font-size="8.5" font-weight="900" x="10" y="53">佐賀/鳥栖</text>
-<text fill="#475569" font-size="8" x="48" y="27">約45m</text>
-<circle cx="105" cy="35" fill="#C84B31" r="5.5"></circle>
-<text fill="#C84B31" font-size="9" font-weight="900" x="86" y="53">太宰府</text>
-<text fill="#475569" font-size="8" x="125" y="27">約50m</text>
-<circle cx="180" cy="35" fill="#0369A1" r="5.5"></circle>
-<text fill="#0369A1" font-size="9" font-weight="900" x="160" y="53">柳川遊船</text>
-<text fill="#475569" font-size="8" x="200" y="27">約75m</text>
-<circle cx="255" cy="35" fill="#2D5A27" r="5.5"></circle>
-<text fill="#2D5A27" font-size="9" font-weight="900" x="238" y="53">熊本城</text>
-<text fill="#475569" font-size="8" x="268" y="27">60-90m</text>
-<circle cx="315" cy="35" fill="#C59B27" r="6"></circle>
-<text fill="#92400E" font-size="9" font-weight="900" x="292" y="53">溫泉宿</text>
-</svg>
+<figure class="m-0">
+<img alt="DAY 3 太宰府・柳川遊船・熊本城・溫泉宿 行程圖" class="w-full h-auto rounded-xl border border-stone-200 shadow-sm cursor-zoom-in block" decoding="async" loading="lazy" onclick="openPhotoFromImage(this)" src="assets/maps/map-day3.jpg"/>
+<figcaption class="text-[10px] text-slate-400 text-right mt-1">🔍 點擊行程圖可放大檢視</figcaption>
+</figure>
 <div class="pt-1">
 <div class="text-[11px] font-black text-slate-600 mb-1.5">📸 行程景點實景（點擊可放大）</div>
 <div aria-label="景點實景照片相簿" class="photo-gallery">
@@ -737,25 +699,10 @@
 <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-3">
 <h3 class="text-sm font-black text-[#1B365D]">📍 資訊塊 1：D4 景點流程與預計交通時間</h3>
 <!-- D4 東海岸南下示意圖 (SVG Map) -->
-<svg class="w-full h-auto bg-[#F8FAFC] rounded-xl border border-slate-200" viewbox="0 0 340 78">
-<line stroke="#2D5A27" stroke-width="2.5" x1="30" x2="115" y1="34" y2="34"></line>
-<line stroke="#0369A1" stroke-width="2.5" x1="115" x2="205" y1="34" y2="34"></line>
-<line stroke="#7C3AED" stroke-width="2.5" x1="205" x2="280" y1="34" y2="34"></line>
-<line stroke="#C84B31" stroke-width="2.5" x1="280" x2="322" y1="34" y2="34"></line>
-<circle cx="30" cy="34" fill="#2D5A27" r="5"></circle>
-<text fill="#2D5A27" font-size="8.5" font-weight="900" x="12" y="52">溫泉飯店</text>
-<text fill="#475569" font-size="8" x="52" y="26">60-90m</text>
-<circle cx="115" cy="34" fill="#0369A1" r="5.5"></circle>
-<text fill="#0369A1" font-size="9" font-weight="900" x="92" y="52">高千穗峽</text>
-<text fill="#475569" font-size="8" x="145" y="26">約90m</text>
-<circle cx="205" cy="34" fill="#0284C7" r="5.5"></circle>
-<text fill="#0284C7" font-size="9" font-weight="900" x="178" y="52">十字海・馬背</text>
-<text fill="#475569" font-size="8" x="230" y="26">約60m</text>
-<circle cx="280" cy="34" fill="#7C3AED" r="5.5"></circle>
-<text fill="#6D28D9" font-size="8.5" font-weight="900" x="260" y="52">AEON</text>
-<circle cx="322" cy="34" fill="#C84B31" r="5.5"></circle>
-<text fill="#C84B31" font-size="8.5" font-weight="900" x="302" y="52">宮崎市</text>
-</svg>
+<figure class="m-0">
+<img alt="DAY 4 高千穗峽・日向海岸・AEON 宮崎 行程圖" class="w-full h-auto rounded-xl border border-stone-200 shadow-sm cursor-zoom-in block" decoding="async" loading="lazy" onclick="openPhotoFromImage(this)" src="assets/maps/map-day4.jpg"/>
+<figcaption class="text-[10px] text-slate-400 text-right mt-1">🔍 點擊行程圖可放大檢視</figcaption>
+</figure>
 <div class="pt-1">
 <div class="text-[11px] font-black text-slate-600 mb-1.5">📸 行程景點實景（點擊可放大）</div>
 <div aria-label="景點實景照片相簿" class="photo-gallery">
@@ -956,6 +903,10 @@
 <!-- D5 返台時間軸 -->
 <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-2.5 text-xs">
 <h3 class="text-sm font-black text-[#1B365D]">✈️ Day 5 早班機時間軸（無安排景點）</h3>
+<figure class="m-0">
+<img alt="DAY 5 宮崎機場返台與打包速查圖" class="w-full h-auto rounded-xl border border-stone-200 shadow-sm cursor-zoom-in block" decoding="async" loading="lazy" onclick="openPhotoFromImage(this)" src="assets/maps/map-day5.jpg"/>
+<figcaption class="text-[10px] text-slate-400 text-right mt-1">🔍 點擊行程圖可放大檢視</figcaption>
+</figure>
 <div class="flow-step">
 <div class="flow-dot bg-[#1B365D]"></div>
 <div class="font-black text-slate-900">07:00 – 07:45｜飯店享用早餐 ＆ 退房集合</div>
