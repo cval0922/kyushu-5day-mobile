@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'kyushu-travel-';
-const CACHE_VERSION = 'kyushu-travel-v6';
+const CACHE_VERSION = 'kyushu-travel-v7';
 const CORE = ['./','./index.html','./manifest.webmanifest','./offline.html','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/vendor/tailwindcss.js','./assets/css/styles.css','./assets/js/sync.js','./assets/js/app.js'];
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
@@ -38,7 +38,7 @@ self.addEventListener('fetch', event => {
     if(cached) return cached;
     try {
       const fresh=await fetch(req);
-      if(fresh.ok && (url.pathname.includes('/assets/') || /\.(css|js|webp|svg|png|woff2?)$/i.test(url.pathname))){
+      if(fresh.ok && (url.pathname.includes('/assets/') || /\.(css|js|webp|jpe?g|svg|png|woff2?)$/i.test(url.pathname))){
         const cache=await caches.open(CACHE_VERSION); cache.put(req,fresh.clone());
       }
       return fresh;

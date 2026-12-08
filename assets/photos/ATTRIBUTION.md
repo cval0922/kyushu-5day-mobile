@@ -1,34 +1,38 @@
-# 九州行程照片來源與授權
+# 九州行程照片來源紀錄（2026-12-08 更新）
 
-已下載並轉為 WebP 的景點照片。各圖作者與授權資訊依 Commons 原始檔案頁為準。
+所有景點照片皆已重新從 **Flickr** 與 **Japan-Guide** 挑選高相關度實景照並本地化保存於 `assets/photos/`，已全面取代原本失效或誤配的 Wikimedia Commons 圖片。
 
-- [Mifuneyama-rakuen_01.jpg](https://commons.wikimedia.org/wiki/File:Mifuneyama-rakuen_01.jpg) → `d62e64517e49a51d.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
-- [Gate_of_Mifuneyama-rakuen.jpg](https://commons.wikimedia.org/wiki/File:Gate_of_Mifuneyama-rakuen.jpg) → `2078c793f7ae0895.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
-- [Pond_in_Mifuneyama_Garden_and_Mount_Mifuneyama_5.jpg](https://commons.wikimedia.org/wiki/File:Pond_in_Mifuneyama_Garden_and_Mount_Mifuneyama_5.jpg) → `505b90b49590a6f4.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
-- [Huis_Ten_Bosch_Nagasaki.jpg](https://commons.wikimedia.org/wiki/File:Huis_Ten_Bosch_Nagasaki.jpg) → `ecf092cb962c11fc.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
-- [Dazaifu_Tenmangu_Shrine_Honden_(Main_Prayer_Hall).jpg](https://commons.wikimedia.org/wiki/File:Dazaifu_Tenmangu_Shrine_Honden_%28Main_Prayer_Hall%29.jpg) → `93566ebdd54938c4.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
-- [Kumamoto_Castle_20230227_33.jpg](https://commons.wikimedia.org/wiki/File:Kumamoto_Castle_20230227_33.jpg) → `f144d91a3969421d.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
-- [Takachiho_Gorge_(52133238863).jpg](https://commons.wikimedia.org/wiki/File:Takachiho_Gorge_%2852133238863%29.jpg) → `30ec0513accab44e.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
-- [Umagase_Hyuga_2010.JPG](https://commons.wikimedia.org/wiki/File:Umagase_Hyuga_2010.JPG) → `88b2d7f4da37c659.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
-- [Aoshima_Miyazaki_Japan.jpg](https://commons.wikimedia.org/wiki/File:Aoshima_Miyazaki_Japan.jpg) → `d0ebb8646459825b.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
-- [Takeo Onsen Romon 20230510.jpg](https://commons.wikimedia.org/wiki/Takeo_Onsen_Romon_20230510.jpg) → `b7d0684d3b92faa6.webp`; 作者：Viy4092；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
-- [Series783-R-HuisTenBosch.jpg](https://commons.wikimedia.org/wiki/Series783-R-HuisTenBosch.jpg) → `9b20c38d3ad9f183.webp`; 作者：MaedaAkihiko；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
-- [Canal in Huis Ten Bosch 20140118-1.JPG](https://commons.wikimedia.org/wiki/Canal_in_Huis_Ten_Bosch_20140118-1.JPG) → `7750cece4dbe079d.webp`; 作者：そらみみ；授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0; Own work
-- [New year illumination - panoramio.jpg](https://commons.wikimedia.org/wiki/New_year_illumination_-_panoramio.jpg) → `9b0802801b57b5eb.webp`; 作者：Masoud Akbari；授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0; https://web.archive.org/web/20161024231917/http://www.panoramio.com/photo/84203881
-- [Dazaifu Tenmangu 12.jpg](https://commons.wikimedia.org/wiki/Dazaifu_Tenmangu_12.jpg) → `d943701584b26417.webp`; 作者：STA3816；授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0; Own work
-- [Surface Japan; short notes of a swift survey (IA surfacejapanshor00seit).pdf](https://commons.wikimedia.org/wiki/Surface_Japan%3B_short_notes_of_a_swift_survey_(IA_surfacejapanshor00seit).pdf) → `741bb979bcd46f46.webp`; 作者：Seitz, Don Carlos, 1862-1935；授權：Public domain ; Internet Archive identifier: surfacejapanshor00seit
-- [Kumamoto Castle 02n3200.jpg](https://commons.wikimedia.org/wiki/Kumamoto_Castle_02n3200.jpg) → `3f095de6bc423730.webp`; 作者：663highland；授權：CC BY 2.5 https://creativecommons.org/licenses/by/2.5; Own work
-- [Mt.Aso and caldera01.jpg](https://commons.wikimedia.org/wiki/Mt.Aso_and_caldera01.jpg) → `c089d65bff0ba73b.webp`; 作者：Miya.m；授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0; Own work
-- [Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg](https://commons.wikimedia.org/wiki/Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg) → `c089d65bff0ba73b.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
-- [Kikuchi Gorge 1 - panoramio.jpg](https://commons.wikimedia.org/wiki/Kikuchi_Gorge_1_-_panoramio.jpg) → `115af52cfae9aeeb.webp`; 作者：firecatdriver；授權：CC BY 3.0 https://creativecommons.org/licenses/by/3.0; https://www.panoramio.com/photo/14928228
-- [Aso Kusasenri horses (52133462269).jpg](https://commons.wikimedia.org/wiki/Aso_Kusasenri_horses_(52133462269).jpg) → `c9a56d55dae86e9c.webp`; 作者：Raita Futo from Tokyo, Japan；授權：CC BY 2.0 https://creativecommons.org/licenses/by/2.0; Aso Kusasenri horses
-- [Kikuchi_Gorge_01.jpg](https://commons.wikimedia.org/wiki/Kikuchi_Gorge_01.jpg) → `115af52cfae9aeeb.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
-- [Takachiho-gorge.jpg](https://commons.wikimedia.org/wiki/Takachiho-gorge.jpg) → `9c579c29726ff2f0.webp`; 作者：Takasunrise0921；授權：CC BY 2.5 https://creativecommons.org/licenses/by/2.5; Takasunrise0921
-- [Aoshima jinja, Worship Hall 01.jpg](https://commons.wikimedia.org/wiki/Aoshima_jinja%2C_Worship_Hall_01.jpg) → `f37e633d8a594b9c.webp`; 作者：Naokijp；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
-- [Aoshima Oni no Sentaku ita 200408.jpg](https://commons.wikimedia.org/wiki/Aoshima_Oni_no_Sentaku_ita_200408.jpg) → `d0aa60d43587adc1.webp`; 作者：Suikotei；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
-- [Udo-jingu Main hall 001.jpg](https://commons.wikimedia.org/wiki/Udo-jingu_Main_hall_001.jpg) → `d82187df905a6c0a.webp`; 作者：Naokijp；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
+## D1 佐賀・武雄
+- 御船山樂園・庭園景觀 → `d1-mifuneyama-garden.jpg`｜來源：[Flickr](https://www.flickr.com/photos/tofupudding/54204726516/)
+- 御船山樂園・池畔山景 → `d1-mifuneyama-pond.jpg`｜來源：[Flickr](https://www.flickr.com/photos/kurumaebi/53693884400/)
+- 武雄溫泉樓門 → `d1-takeo-romon.jpg`｜來源：[Flickr](https://www.flickr.com/photos/195604149@N07/54618534812/)
+- 武雄溫泉新館 → `d1-takeo-shinkan.jpg`｜來源：[Flickr](https://www.flickr.com/photos/bryansjs/53080653143/)
+- 佐賀・早春庭園 → `d1-saga-garden.jpg`｜來源：[Flickr](https://www.flickr.com/photos/kurumaebi/53693791009/)
 
-## 尚未成功本地化、保留原始外部圖片網址
+## D2 豪斯登堡
+- 豪斯登堡・荷蘭風街景 → `d2-htb-street.jpg`｜來源：[Japan-Guide](https://www.japan-guide.com/e/e4477.html)
+- 豪斯登堡・園區景觀 → `d2-htb-park.jpg`｜來源：[Japan-Guide](https://www.japan-guide.com/e/e4477.html)
+- 豪斯登堡・運河與建築 → `d2-htb-canal.jpg`｜來源：[Flickr](https://www.flickr.com/photos/41989919@N02/55016703388/)
+- 豪斯登堡・夜間燈光 → `d2-htb-night.jpg`｜來源：[Flickr](https://www.flickr.com/photos/shotabiphotos/55304955641/)
 
-- https://commons.wikimedia.org/wiki/Special:FilePath/Takeo_Onsen_Shin-kan.jpg?width=1100: Direct file not found; Commons search had no usable result: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Takeo_Onsen_Shin-kan.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Miyazaki_coastline.jpg?width=1100: Search terms too broad; avoid an unrelated replacement image
+## D3 太宰府・柳川・熊本
+- 太宰府天滿宮 → `d3-dazaifu-honden.jpg`｜來源：[Flickr](https://www.flickr.com/photos/jpellgen/55675404154/)
+- 太宰府・神牛像 → `d3-dazaifu-ox.jpg`｜來源：[Flickr](https://www.flickr.com/photos/ludo_vic/8691775178/)
+- 柳川・護城河遊船 → `d3-yanagawa-boat.jpg`｜來源：[Flickr](https://www.flickr.com/photos/ysakai2012/48370574222/)
+- 熊本城・天守閣 → `d3-kumamoto-keep.jpg`｜來源：[Japan-Guide](https://www.japan-guide.com/e/e4501.html)
+- 熊本城・石垣與城郭 → `d3-kumamoto-wall.jpg`｜來源：[Japan-Guide](https://www.japan-guide.com/e/e4501.html)
+
+## D3 備選溫泉飯店周邊
+- 阿蘇五岳・大觀峰 → `d3-aso-daikanbo.jpg`｜來源：[Flickr](https://www.flickr.com/photos/wallacefsk/52231292656/)
+- 菊池溪谷 → `d3-kikuchi-gorge.jpg`｜來源：[Flickr](https://www.flickr.com/photos/139758288@N05/54816801508/)
+- 阿蘇・盆地與外輪山景觀 → `d3-aso-kusasenri.jpg`｜來源：[Flickr](https://www.flickr.com/photos/bellchan/55562479838/)
+
+## D4 高千穗・日向・宮崎
+- 高千穗峽・峽谷步道 → `d4-takachiho-falls.jpg`｜來源：[Flickr](https://www.flickr.com/photos/bellchan/55559393357/)
+- 高千穗・山谷雲海 → `d4-takachiho-gorge.jpg`｜來源：[Flickr](https://www.flickr.com/photos/bellchan/55559392192/)
+- 日向岬・馬背海岸 → `d4-hyuga-umagase.jpg`｜來源：[Flickr](https://www.flickr.com/photos/arthurjo/55180038209/)
+- 青島神社 → `d4-aoshima-shrine.jpg`｜來源：[Japan-Guide](https://www.japan-guide.com/e/e8002.html)
+- 宮崎・鬼之洗衣板海岸 → `d4-oni-washboard.jpg`｜來源：[Japan-Guide](https://www.japan-guide.com/e/e8002.html)
+- 日南・鵜戶神宮 → `d4-udo-jingu.jpg`｜來源：[Japan-Guide](https://www.japan-guide.com/e/e8003.html)
+- 宮崎・日南海岸與青島 → `d4-miyazaki-coast.jpg`｜來源：[Flickr](https://www.flickr.com/photos/ted762563/55694276480/)
+- 青島・海岸與神社 → `d4-aoshima-coast.jpg`｜來源：[Flickr](https://www.flickr.com/photos/arthurjo/55137136461/)
