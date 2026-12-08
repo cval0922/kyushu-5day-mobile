@@ -25,10 +25,10 @@
 - [Kikuchi_Gorge_01.jpg](https://commons.wikimedia.org/wiki/Kikuchi_Gorge_01.jpg) → `115af52cfae9aeeb.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
 - [Takachiho-gorge.jpg](https://commons.wikimedia.org/wiki/Takachiho-gorge.jpg) → `9c579c29726ff2f0.webp`; 作者：Takasunrise0921；授權：CC BY 2.5 https://creativecommons.org/licenses/by/2.5; Takasunrise0921
 - [Aoshima jinja, Worship Hall 01.jpg](https://commons.wikimedia.org/wiki/Aoshima_jinja%2C_Worship_Hall_01.jpg) → `f37e633d8a594b9c.webp`; 作者：Naokijp；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
+- [Aoshima Oni no Sentaku ita 200408.jpg](https://commons.wikimedia.org/wiki/Aoshima_Oni_no_Sentaku_ita_200408.jpg) → `d0aa60d43587adc1.webp`; 作者：Suikotei；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
+- [Udo-jingu Main hall 001.jpg](https://commons.wikimedia.org/wiki/Udo-jingu_Main_hall_001.jpg) → `d82187df905a6c0a.webp`; 作者：Naokijp；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
+- [Olkhon Island, Capes, cliffs at sunset, Lake Baikal, Russia.jpg](https://commons.wikimedia.org/wiki/Olkhon_Island%2C_Capes%2C_cliffs_at_sunset%2C_Lake_Baikal%2C_Russia.jpg) → `b3f1db08374dcf5a.webp`; 作者：Vyacheslav Argenberg；授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0; Own work
 
 ## 尚未成功本地化、保留原始外部圖片網址
 
 - https://commons.wikimedia.org/wiki/Special:FilePath/Takeo_Onsen_Shin-kan.jpg?width=1100: Direct file not found; Commons search had no usable result: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Takeo_Onsen_Shin-kan.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Oni_no_sentakuita_Aoshima.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
-- https://commons.wikimedia.org/wiki/Special:FilePath/Udo_Jingu_Miyazaki.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
-- https://commons.wikimedia.org/wiki/Special:FilePath/Miyazaki_coastline.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
