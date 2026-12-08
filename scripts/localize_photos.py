@@ -42,6 +42,9 @@ def get_commons_image(filename):
         # Legacy gallery filenames may not exist. Search Commons by the meaningful title.
         terms=re.sub(r"[_\-.]+"," ",Path(filename).stem)
         terms=re.sub(r"\b(01|2010|2015|2016|2019|japan|miyazaki)\b"," ",terms,flags=re.I)
+        tokens=[t.lower() for t in terms.split() if len(t)>2]
+        if len(tokens)<2:
+            raise RuntimeError("Search terms too broad; avoid an unrelated replacement image")
         params={"action":"query","list":"search","srnamespace":6,"srsearch":terms,"srlimit":5,"format":"json"}
         data=session.get("https://commons.wikimedia.org/w/api.php",params=params,timeout=45).json()
         candidates=data.get("query",{}).get("search",[])
