@@ -271,24 +271,68 @@
     .gallery-card img[complete], .gallery-card img.is-loaded { opacity:1; }
     .gallery-card { contain:content; background-color:#e7edf3; }
     .gallery-card img { content-visibility:auto; }
-    </style>
+    
+/* v3 readability: larger mobile text, adjustable reader scale */
+:root { --reader-scale: 1; }
+body { font-size:17px; }
+.slide :is(p,li) { font-size:calc(clamp(16px,4.15vw,18px) * var(--reader-scale)); line-height:1.78; }
+.slide :is(h2) { font-size:calc(clamp(22px,5.8vw,27px) * var(--reader-scale)); line-height:1.35; }
+.slide :is(h3) { font-size:calc(clamp(18px,4.9vw,21px) * var(--reader-scale)); line-height:1.45; }
+.slide :is(td,th) { font-size:calc(clamp(14px,3.8vw,16px) * var(--reader-scale)); line-height:1.6; }
+.travel-note .note-item { font-size:calc(14px * var(--reader-scale)); line-height:1.75; }
+.travel-note .note-item strong { font-size:calc(14px * var(--reader-scale)); }
+.photo-gallery .gallery-caption { font-size:calc(14px * var(--reader-scale)); }
+.photo-gallery .gallery-credit { font-size:11px; }
+.slide :is(.text-xs) { line-height:1.5; }
+/* compact corner launcher; expanded controls appear only on demand */
+#kyushu-tools-toggle {
+ position:fixed; z-index:10051; right:12px;
+ bottom:calc(14px + env(safe-area-inset-bottom));
+ min-width:54px; height:42px; padding:0 13px;
+ border:1px solid rgba(255,255,255,.35); border-radius:999px;
+ background:rgba(27,54,93,.94); color:#fff;
+ box-shadow:0 4px 16px rgba(0,0,0,.24);
+ font:800 12px/1 system-ui,-apple-system,sans-serif;
+ display:flex; align-items:center; justify-content:center; gap:6px;
+ backdrop-filter:blur(10px);
+}
+#kyushu-tools-toggle .kt-dot { width:7px;height:7px;border-radius:50%;background:#f5c84b; }
+#kyushu-pwa-tools {
+ display:none; position:fixed; z-index:10050;
+ right:12px; left:auto; bottom:calc(64px + env(safe-area-inset-bottom));
+ transform:none; width:min(320px,calc(100vw - 24px));
+ padding:12px; border-radius:16px;
+ background:rgba(20,39,67,.97); color:#fff;
+ border:1px solid rgba(255,255,255,.2);
+ box-shadow:0 10px 30px rgba(0,0,0,.28);
+ font:600 13px/1.5 system-ui,-apple-system,sans-serif;
+ backdrop-filter:blur(14px);
+}
+#kyushu-pwa-tools.open { display:block; }
+#kyushu-pwa-tools .kp-row { display:flex; flex-wrap:wrap; gap:8px; }
+#kyushu-pwa-tools button { border:0; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:800; }
+#kyushu-download-all { flex:1 1 100%; background:#f5c84b; color:#1b365d; }
+#kyushu-install { flex:1; background:#fff; color:#1b365d; }
+#kyushu-progress-wrap { height:5px; background:rgba(255,255,255,.2); border-radius:99px; overflow:hidden; margin-top:10px; }
+#kyushu-progress { height:100%; width:0; background:#f5c84b; transition:width .2s; }
+#kyushu-progress-label { display:flex; justify-content:space-between; gap:8px; margin-top:5px; font-size:11px; color:#e8eef7; }
+#kyushu-reader-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,.16); }
+#kyushu-reader-controls button { min-width:44px; background:rgba(255,255,255,.14); color:#fff; }
+#kyushu-reader-controls span { font-size:12px; color:#e8eef7; }
+#kyushu-tools-close { float:right; background:transparent!important; color:#fff!important; padding:2px 8px!important; font-size:18px!important; }
+@media(min-width:600px) {
+ #kyushu-tools-toggle { right:max(18px,calc((100vw - 480px)/2 - 56px)); }
+ #kyushu-pwa-tools { right:max(18px,calc((100vw - 480px)/2 - 56px)); }
+}
+
+</style>
 
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="九州5日手冊">
 <link rel="apple-touch-icon" href="./assets/icon-192.png">
-<style>
-#kyushu-pwa-tools{position:fixed;z-index:10050;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100vw - 22px));background:rgba(20,39,67,.96);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:600 12px/1.4 system-ui,-apple-system,sans-serif;backdrop-filter:blur(12px)}
-#kyushu-pwa-tools .kp-row{display:flex;align-items:center;gap:8px}
-#kyushu-pwa-tools button{border:0;border-radius:10px;padding:9px 11px;font-weight:800;font-size:12px;cursor:pointer}
-#kyushu-download-all{background:#f5c84b;color:#1b365d;flex:1}
-#kyushu-install{background:#fff;color:#1b365d}
-#kyushu-progress-wrap{height:7px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-top:8px}
-#kyushu-progress{height:100%;width:0;background:#f5c84b;transition:width .2s}
-#kyushu-progress-label{display:flex;justify-content:space-between;gap:8px;margin-top:5px;color:#e8eef7;font-size:11px}
-@media(max-width:360px){#kyushu-pwa-tools{padding:8px}#kyushu-pwa-tools button{padding:8px 9px;font-size:11px}}
-</style>
+<style>/* PWA control layout is defined in the main responsive stylesheet. */</style>
 </head>
 <body>
 <div id="app-shell">
@@ -1578,13 +1622,24 @@
   requestAnimationFrame(() => warmNearbySlides());
 </script>
 
-<div id="kyushu-pwa-tools" role="region" aria-label="離線與安裝工具">
+<button id="kyushu-tools-toggle" type="button" aria-expanded="false" aria-controls="kyushu-pwa-tools"><span class="kt-dot"></span><span id="kyushu-tools-short">離線</span><span id="kyushu-tools-short-pct">0%</span></button>
+<div id="kyushu-pwa-tools" role="region" aria-label="離線與閱讀設定">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
+    <strong>離線與閱讀設定</strong>
+    <button id="kyushu-tools-close" type="button" aria-label="收合">×</button>
+  </div>
   <div class="kp-row">
     <button id="kyushu-download-all" type="button">下載全部行程與照片</button>
     <button id="kyushu-install" type="button">加入主畫面</button>
   </div>
   <div id="kyushu-progress-wrap"><div id="kyushu-progress"></div></div>
   <div id="kyushu-progress-label"><span id="kyushu-progress-text">離線資源尚未下載</span><span id="kyushu-progress-pct">0%</span></div>
+  <div id="kyushu-reader-controls">
+    <span>閱讀字體</span>
+    <button id="kyushu-font-down" type="button" aria-label="縮小字體">A−</button>
+    <span id="kyushu-font-value">100%</span>
+    <button id="kyushu-font-up" type="button" aria-label="放大字體">A＋</button>
+  </div>
 </div>
 <script>
 (() => {
@@ -1593,12 +1648,32 @@
   const $ = id => document.getElementById(id);
   const btn = $('kyushu-download-all'), installBtn = $('kyushu-install');
   const bar = $('kyushu-progress'), pct = $('kyushu-progress-pct'), label = $('kyushu-progress-text');
-  let deferredInstall = null;
+  const panel = $('kyushu-pwa-tools'), toggle = $('kyushu-tools-toggle');
+  const shortPct = $('kyushu-tools-short-pct');
+  let deferredInstall = null, collapseTimer = null;
+  const setPanel = open => {
+    panel.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+  };
+  toggle.addEventListener('click',()=>setPanel(!panel.classList.contains('open')));
+  $('kyushu-tools-close').addEventListener('click',()=>setPanel(false));
   const setProgress = (done,total,msg) => {
     const percent = total ? Math.round(done/total*100) : 0;
     bar.style.width = percent + '%'; pct.textContent = percent + '%';
-    label.textContent = msg || (done + ' / ' + total + ' 張照片已快取');
+    shortPct.textContent = percent + '%';
+    label.textContent = msg || (done + ' / ' + total + ' 項資源已快取');
   };
+  const applyFontScale = scale => {
+    const value=Math.max(.9,Math.min(1.25,scale));
+    document.documentElement.style.setProperty('--reader-scale',String(value));
+    $('kyushu-font-value').textContent=Math.round(value*100)+'%';
+    try { localStorage.setItem('kyushu-reader-scale',String(value)); } catch(e) {}
+  };
+  let currentScale=1;
+  try { currentScale=Number(localStorage.getItem('kyushu-reader-scale'))||1; } catch(e) {}
+  applyFontScale(currentScale);
+  $('kyushu-font-down').addEventListener('click',()=>applyFontScale(currentScale=Math.max(.9,Math.round((currentScale-.05)*100)/100)));
+  $('kyushu-font-up').addEventListener('click',()=>applyFontScale(currentScale=Math.min(1.25,Math.round((currentScale+.05)*100)/100)));
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => navigator.serviceWorker.register(SW_URL).catch(err => {
       label.textContent = '離線功能註冊失敗：' + err.message;
@@ -1631,6 +1706,8 @@
   btn.addEventListener('click', async () => {
     if (!('caches' in window)) { label.textContent='此瀏覽器不支援離線快取'; return; }
     btn.disabled = true; btn.textContent = '正在下載…';
+    setPanel(true);
+    if(collapseTimer) clearTimeout(collapseTimer);
     try {
       const cache = await caches.open(CACHE_NAME);
       const urls = [...new Set([...document.images].map(img => img.currentSrc || img.src)
@@ -1650,6 +1727,7 @@
       const photoCount = urls.length;
       label.textContent = failed ? ('完成，但有 ' + failed + ' 項無法下載；請保持網路再試') : ('完成！' + photoCount + ' 張照片與離線頁面已存入瀏覽器快取');
       btn.textContent = failed ? '重新下載失敗項目' : '離線資料已備妥';
+      collapseTimer=setTimeout(()=>setPanel(false),2200);
     } catch(err) {
       label.textContent = '下載失敗：' + err.message;
       btn.textContent = '重新下載全部行程';
