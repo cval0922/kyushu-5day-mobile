@@ -287,8 +287,8 @@ body { font-size:17px; }
 /* compact corner launcher; expanded controls appear only on demand */
 #kyushu-tools-toggle {
  position:fixed; z-index:10051; right:12px;
- bottom:calc(14px + env(safe-area-inset-bottom));
- min-width:54px; height:42px; padding:0 13px;
+ bottom:calc(88px + env(safe-area-inset-bottom));
+ min-width:auto; min-width:48px; height:38px; padding:0 11px;
  border:1px solid rgba(255,255,255,.35); border-radius:999px;
  background:rgba(27,54,93,.94); color:#fff;
  box-shadow:0 4px 16px rgba(0,0,0,.24);
@@ -299,7 +299,7 @@ body { font-size:17px; }
 #kyushu-tools-toggle .kt-dot { width:7px;height:7px;border-radius:50%;background:#f5c84b; }
 #kyushu-pwa-tools {
  display:none; position:fixed; z-index:10050;
- right:12px; left:auto; bottom:calc(64px + env(safe-area-inset-bottom));
+ right:12px; left:auto; bottom:calc(140px + env(safe-area-inset-bottom));
  transform:none; width:min(320px,calc(100vw - 24px));
  padding:12px; border-radius:16px;
  background:rgba(20,39,67,.97); color:#fff;
@@ -323,6 +323,19 @@ body { font-size:17px; }
 @media(min-width:600px) {
  #kyushu-tools-toggle { right:max(18px,calc((100vw - 480px)/2 - 56px)); }
  #kyushu-pwa-tools { right:max(18px,calc((100vw - 480px)/2 - 56px)); }
+}
+
+
+/* v4: keep the floating utility clear of the fixed page navigation */
+#slide-viewport { touch-action: pan-y; }
+footer { min-height:76px; padding-bottom:calc(10px + env(safe-area-inset-bottom)); }
+footer button { font-size:14px !important; min-height:48px; white-space:nowrap; }
+#kyushu-tools-toggle { bottom:calc(88px + env(safe-area-inset-bottom)); }
+#kyushu-pwa-tools { bottom:calc(140px + env(safe-area-inset-bottom)); }
+@media(max-width:380px) {
+ footer { gap:5px; padding-left:8px; padding-right:8px; }
+ footer button { padding-left:9px!important; padding-right:9px!important; font-size:13px!important; }
+ #kyushu-tools-toggle { right:9px; }
 }
 
 </style>
@@ -1507,7 +1520,7 @@ body { font-size:17px; }
     const dx = touchStartX - e.changedTouches[0].screenX;
     const dy = touchStartY - e.changedTouches[0].screenY;
     if (e.target.closest('button, input, label, a, .photo-gallery, #photo-lightbox')) return;
-    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.25) {
       if (dx > 0) stepSlide(1);
       else stepSlide(-1);
     }
@@ -1668,11 +1681,11 @@ body { font-size:17px; }
     const root=document.documentElement.style;
     root.setProperty('--reader-scale',String(value));
     const px=(n)=>((n*value).toFixed(2)+'px');
-    root.setProperty('--reader-body-min',px(16)); root.setProperty('--reader-body-fluid',(4.15*value).toFixed(3)+'vw'); root.setProperty('--reader-body-max',px(18));
-    root.setProperty('--reader-h2-min',px(22)); root.setProperty('--reader-h2-fluid',(5.8*value).toFixed(3)+'vw'); root.setProperty('--reader-h2-max',px(27));
-    root.setProperty('--reader-h3-min',px(18)); root.setProperty('--reader-h3-fluid',(4.9*value).toFixed(3)+'vw'); root.setProperty('--reader-h3-max',px(21));
-    root.setProperty('--reader-table-min',px(14)); root.setProperty('--reader-table-fluid',(3.8*value).toFixed(3)+'vw'); root.setProperty('--reader-table-max',px(16));
-    root.setProperty('--reader-note-size',px(14)); root.setProperty('--reader-caption-size',px(14));
+    root.setProperty('--reader-body-min',px(18)); root.setProperty('--reader-body-fluid',(4.6*value).toFixed(3)+'vw'); root.setProperty('--reader-body-max',px(20));
+    root.setProperty('--reader-h2-min',px(24)); root.setProperty('--reader-h2-fluid',(6.2*value).toFixed(3)+'vw'); root.setProperty('--reader-h2-max',px(29));
+    root.setProperty('--reader-h3-min',px(20)); root.setProperty('--reader-h3-fluid',(5.3*value).toFixed(3)+'vw'); root.setProperty('--reader-h3-max',px(23));
+    root.setProperty('--reader-table-min',px(16)); root.setProperty('--reader-table-fluid',(4.2*value).toFixed(3)+'vw'); root.setProperty('--reader-table-max',px(18));
+    root.setProperty('--reader-note-size',px(16)); root.setProperty('--reader-caption-size',px(16));
     $('kyushu-font-value').textContent=Math.round(value*100)+'%';
     try { localStorage.setItem('kyushu-reader-scale',String(value)); } catch(e) {}
   };
