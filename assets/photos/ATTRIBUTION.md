@@ -15,17 +15,18 @@
 - [Series783-R-HuisTenBosch.jpg](https://commons.wikimedia.org/wiki/Series783-R-HuisTenBosch.jpg) → `9b20c38d3ad9f183.webp`; 作者：MaedaAkihiko；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
 - [Canal in Huis Ten Bosch 20140118-1.JPG](https://commons.wikimedia.org/wiki/Canal_in_Huis_Ten_Bosch_20140118-1.JPG) → `7750cece4dbe079d.webp`; 作者：そらみみ；授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0; Own work
 - [New year illumination - panoramio.jpg](https://commons.wikimedia.org/wiki/New_year_illumination_-_panoramio.jpg) → `9b0802801b57b5eb.webp`; 作者：Masoud Akbari；授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0; https://web.archive.org/web/20161024231917/http://www.panoramio.com/photo/84203881
+- [Dazaifu Tenmangu 12.jpg](https://commons.wikimedia.org/wiki/Dazaifu_Tenmangu_12.jpg) → `d943701584b26417.webp`; 作者：STA3816；授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0; Own work
+- [Surface Japan; short notes of a swift survey (IA surfacejapanshor00seit).pdf](https://commons.wikimedia.org/wiki/Surface_Japan%3B_short_notes_of_a_swift_survey_(IA_surfacejapanshor00seit).pdf) → `741bb979bcd46f46.webp`; 作者：Seitz, Don Carlos, 1862-1935；授權：Public domain ; Internet Archive identifier: surfacejapanshor00seit
+https://archive.org/download/surfacejapanshor00seit/surfacejapanshor00seit.pdf
+- [Kumamoto Castle 02n3200.jpg](https://commons.wikimedia.org/wiki/Kumamoto_Castle_02n3200.jpg) → `3f095de6bc423730.webp`; 作者：663highland；授權：CC BY 2.5 https://creativecommons.org/licenses/by/2.5; Own work
+- [Mt.Aso and caldera01.jpg](https://commons.wikimedia.org/wiki/Mt.Aso_and_caldera01.jpg) → `c089d65bff0ba73b.webp`; 作者：Miya.m；授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0; Own work
+- [Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg](https://commons.wikimedia.org/wiki/Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg) → `c089d65bff0ba73b.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
 
 ## 尚未成功本地化、保留原始外部圖片網址
 
 - https://commons.wikimedia.org/wiki/Special:FilePath/Takeo_Onsen_Shin-kan.jpg?width=1100: Direct file not found; Commons search had no usable result: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Takeo_Onsen_Shin-kan.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Dazaifu_Tenmangu_cow_statue.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
-- https://commons.wikimedia.org/wiki/Special:FilePath/Yanagawa_river_cruise.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
-- https://commons.wikimedia.org/wiki/Special:FilePath/Kumamoto_Castle_2019.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
-- https://commons.wikimedia.org/wiki/Special:FilePath/Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
 - https://commons.wikimedia.org/wiki/Special:FilePath/Kikuchi_Gorge_01.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
 - https://commons.wikimedia.org/wiki/Special:FilePath/Kusasenri_Aso_Kumamoto_Japan.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
-- https://commons.wikimedia.org/wiki/Special:FilePath/Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg?width=800: Expecting value: line 1 column 1 (char 0)
 - https://commons.wikimedia.org/wiki/Special:FilePath/Kikuchi_Gorge_01.jpg?width=800: Expecting value: line 1 column 1 (char 0)
 - https://commons.wikimedia.org/wiki/Special:FilePath/Takachiho_Gorge_2015.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
 - https://commons.wikimedia.org/wiki/Special:FilePath/Aoshima_Shrine_Miyazaki.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
