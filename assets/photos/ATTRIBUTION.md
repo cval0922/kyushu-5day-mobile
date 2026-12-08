@@ -31,3 +31,4 @@
 ## 尚未成功本地化、保留原始外部圖片網址
 
 - https://commons.wikimedia.org/wiki/Special:FilePath/Takeo_Onsen_Shin-kan.jpg?width=1100: Direct file not found; Commons search had no usable result: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Takeo_Onsen_Shin-kan.jpg&width=1400
+- https://commons.wikimedia.org/wiki/Special:FilePath/Miyazaki_coastline.jpg?width=1100: Search terms too broad; avoid an unrelated replacement image
