@@ -77,6 +77,15 @@
       .replace(/'/g, '&#39;');
   }
 
+  function linkifyText(str) {
+    const escaped = escapeHtml(str);
+    return escaped.replace(/(https?:\/\/[^\s<>"']+)/gi, (rawUrl) => {
+      const cleanUrl = rawUrl.replace(/[.,;:!?)\]}、。，；！？）］】]+$/, '');
+      const trail = rawUrl.slice(cleanUrl.length);
+      return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[#0369A1] underline break-all font-bold">${cleanUrl}</a>${trail}`;
+    });
+  }
+
   function toggleGasConfig(forceOpen) {
     const panel = document.getElementById('gas-config-panel');
     if (!panel) return;
@@ -329,7 +338,7 @@
                 <button type="button" onclick="event.preventDefault();event.stopPropagation();deleteCustomCheckItem('${escapeHtml(item.id)}')" class="text-[11px] ${isConfirming ? 'bg-rose-600 text-white rounded px-1.5 py-0.5' : 'text-slate-400 hover:text-rose-600 px-1.5 py-0.5'} font-bold">${isConfirming ? '再點確認' : '刪除'}</button>
               </div>
             </div>
-            ${item.detail ? `<p class="text-xs text-slate-600 mt-1 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.detail)}</p>` : ''}
+            ${item.detail ? `<p class="text-xs text-slate-600 mt-1 leading-relaxed whitespace-pre-wrap break-words">${linkifyText(item.detail)}</p>` : ''}
             <div class="text-[10px] text-slate-400 mt-1.5">✨ 自訂｜${escapeHtml(item.author)}${item.updatedAt ? '・' + escapeHtml(formatShortTime(item.updatedAt)) : ''}</div>
           </div>
         </div>
@@ -517,7 +526,7 @@
           </div>
           <button type="button" onclick="deleteNote('${escapeHtml(n.id)}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5">刪除</button>
         </div>
-        <div class="text-slate-800 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(n.content)}</div>
+        <div class="text-slate-800 leading-relaxed whitespace-pre-wrap break-words">${linkifyText(n.content)}</div>
       </div>
     `).join('');
   }
@@ -608,7 +617,7 @@
                 <strong class="text-slate-900 text-sm">${escapeHtml(item.title)}</strong>
               </div>
               <div class="text-[11px] text-slate-500 mt-1">
-                付款：<strong>${escapeHtml(item.payer || '旅伴')}</strong>${escapeHtml(splitInfo)}${item.note ? '｜' + escapeHtml(item.note) : ''}
+                付款：<strong>${escapeHtml(item.payer || '旅伴')}</strong>${escapeHtml(splitInfo)}${item.note ? '｜' + linkifyText(item.note) : ''}
               </div>
             </div>
             <div class="text-right shrink-0">
