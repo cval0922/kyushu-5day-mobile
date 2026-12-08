@@ -120,3 +120,20 @@ for size in (192,512):
     draw.text((size*.5,size*.79),"九州5日",fill=(27,54,93),anchor="mm",stroke_width=max(1,size//180))
     icon.save(ROOT/"assets"/f"icon-{size}.png",format="PNG",optimize=True)
 print("Generated PWA icons: 192px and 512px")
+
+# Vendor Tailwind's browser build locally so the layout still renders offline.
+vendor=ROOT/"assets"/"vendor"
+vendor.mkdir(parents=True,exist_ok=True)
+tailwind_file=vendor/"tailwindcss.js"
+if not tailwind_file.exists():
+    try:
+        response=session.get("https://cdn.tailwindcss.com",timeout=60)
+        response.raise_for_status()
+        tailwind_file.write_bytes(response.content)
+        print(f"Downloaded local Tailwind runtime ({len(response.content)} bytes)")
+    except Exception as exc:
+        print(f"[WARN] Could not vendor Tailwind runtime: {exc}")
+text=HTML_FILE.read_text(encoding="utf-8")
+text=text.replace('<script src="https://cdn.tailwindcss.com"></script>','<script src="./assets/vendor/tailwindcss.js"></script>')
+text=re.sub(r'<link[^>]+fonts\\.googleapis\\.com[^>]*>','',text,flags=re.I)
+HTML_FILE.write_text(text,encoding="utf-8")
