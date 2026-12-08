@@ -135,5 +135,5 @@ if not tailwind_file.exists():
         print(f"[WARN] Could not vendor Tailwind runtime: {exc}")
 text=HTML_FILE.read_text(encoding="utf-8")
 text=text.replace('<script src="https://cdn.tailwindcss.com"></script>','<script src="./assets/vendor/tailwindcss.js"></script>')
-text=re.sub(r'<link[^>]+fonts\\.googleapis\\.com[^>]*>','',text,flags=re.I)
+text=re.sub(r'<link[^>]+fonts\.googleapis\.com[^>]*>','',text,flags=re.I)
 HTML_FILE.write_text(text,encoding="utf-8")
