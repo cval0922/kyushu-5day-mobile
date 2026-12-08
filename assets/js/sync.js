@@ -275,7 +275,9 @@
     renderExpenses();
   }
 
-  // ==================== P2 自訂雲端檢核項目（新增／編輯／刪除） ====================
+  // ==================== P2 自訂雲端檢核項目（併入階段 1/2/3・LINE 相容） ====================
+  let pendingDeleteChkId = null;
+
   function parseCustomChecklistItems() {
     const items = [];
     (syncState.notes || []).forEach(n => {
@@ -293,60 +295,107 @@
             updatedAt: n.updatedAt || ''
           });
         }
-      } catch (e) {}
+      } catch (err) {}
     });
     return items;
   }
 
-  function renderCustomChecklist() {
-    const listEl = document.getElementById('custom-checklist-list');
-    if (!listEl) return;
-    const items = parseCustomChecklistItems();
-    if (!items.length) {
-      listEl.innerHTML = '<div class="bg-white/80 rounded-2xl p-4 text-center text-xs text-slate-400 border border-dashed border-stone-300">尚未新增自訂檢核項目，點右上角「＋ 新增項目」即可建立並同步給同行旅伴。</div>';
-      return;
+  function resolvePhaseBucket(phase) {
+    const s = String(phase || '');
+    if (s.includes('階段一')) return 'p1';
+    if (s.includes('階段二')) return 'p2';
+    if (s.includes('階段三')) return 'p3';
+    return 'other';
+  }
+
+  function renderCustomCheckCard(item) {
+    let checked = false;
+    if (syncState.checklist && Object.prototype.hasOwnProperty.call(syncState.checklist, item.key)) {
+      checked = !!syncState.checklist[item.key].checked;
+    } else {
+      try { checked = localStorage.getItem(item.key) === '1'; } catch (err) {}
     }
-    listEl.innerHTML = items.map(item => {
-      let checked = false;
-      if (syncState.checklist && Object.prototype.hasOwnProperty.call(syncState.checklist, item.key)) {
-        checked = !!syncState.checklist[item.key].checked;
-      } else {
-        try { checked = localStorage.getItem(item.key) === '1'; } catch (e) {}
-      }
-      return `
-        <label class="check-item block bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 cursor-pointer">
-          <input class="hidden" data-key="${escapeHtml(item.key)}" onchange="saveCheck(this)" type="checkbox" ${checked ? 'checked' : ''}/>
-          <div class="flex items-start gap-3">
-            <div class="check-box-ui w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-full bg-sky-50 text-[#1B365D] font-black text-[10px]">${escapeHtml(item.phase)}</span>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" onclick="event.preventDefault();event.stopPropagation();editCustomCheckItem('${escapeHtml(item.id)}')" class="text-[11px] text-slate-500 hover:text-[#1B365D] font-bold px-1.5 py-0.5 rounded bg-stone-100">編輯</button>
-                  <button type="button" onclick="event.preventDefault();event.stopPropagation();deleteCustomCheckItem('${escapeHtml(item.id)}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5">刪除</button>
-                </div>
+    const isConfirming = pendingDeleteChkId === item.id;
+    return `
+      <label class="check-item block bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 cursor-pointer">
+        <input class="hidden" data-key="${escapeHtml(item.key)}" onchange="saveCheck(this)" type="checkbox" ${checked ? 'checked' : ''}/>
+        <div class="flex items-start gap-3">
+          <div class="check-box-ui w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">✓</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <div class="check-title text-sm font-black text-slate-900">${escapeHtml(item.title)}</div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="event.preventDefault();event.stopPropagation();editCustomCheckItem('${escapeHtml(item.id)}')" class="text-[11px] text-slate-500 hover:text-[#1B365D] font-bold px-1.5 py-0.5 rounded bg-stone-100">編輯</button>
+                <button type="button" onclick="event.preventDefault();event.stopPropagation();deleteCustomCheckItem('${escapeHtml(item.id)}')" class="text-[11px] ${isConfirming ? 'bg-rose-600 text-white rounded px-1.5 py-0.5' : 'text-slate-400 hover:text-rose-600 px-1.5 py-0.5'} font-bold">${isConfirming ? '再點確認' : '刪除'}</button>
               </div>
-              <div class="check-title text-sm font-black text-slate-900 mt-1">${escapeHtml(item.title)}</div>
-              ${item.detail ? `<p class="text-xs text-slate-600 mt-1 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.detail)}</p>` : ''}
-              <div class="text-[10px] text-slate-400 mt-1.5">${escapeHtml(item.author)}${item.updatedAt ? '・' + escapeHtml(formatShortTime(item.updatedAt)) : ''}</div>
             </div>
+            ${item.detail ? `<p class="text-xs text-slate-600 mt-1 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(item.detail)}</p>` : ''}
+            <div class="text-[10px] text-slate-400 mt-1.5">✨ 自訂｜${escapeHtml(item.author)}${item.updatedAt ? '・' + escapeHtml(formatShortTime(item.updatedAt)) : ''}</div>
           </div>
-        </label>
-      `;
-    }).join('');
+        </div>
+      </label>
+    `;
+  }
+
+  function renderCustomChecklist() {
+    const buckets = { p1: [], p2: [], p3: [], other: [] };
+    parseCustomChecklistItems().forEach(item => {
+      buckets[resolvePhaseBucket(item.phase)].push(item);
+    });
+    const el1 = document.getElementById('custom-chk-phase-1');
+    const el2 = document.getElementById('custom-chk-phase-2');
+    const el3 = document.getElementById('custom-chk-phase-3');
+    const elOther = document.getElementById('custom-chk-phase-other');
+    const wrapOther = document.getElementById('custom-chk-phase-other-wrap');
+
+    if (el1) el1.innerHTML = buckets.p1.map(renderCustomCheckCard).join('');
+    if (el2) el2.innerHTML = buckets.p2.map(renderCustomCheckCard).join('');
+    if (el3) el3.innerHTML = buckets.p3.map(renderCustomCheckCard).join('');
+    if (elOther && wrapOther) {
+      elOther.innerHTML = buckets.other.map(renderCustomCheckCard).join('');
+      const hasOther = buckets.other.length > 0;
+      wrapOther.classList.toggle('hidden', !hasOther);
+      wrapOther.style.display = hasOther ? 'block' : 'none';
+    }
+  }
+
+  function showCustomCheckMsg(msg) {
+    const el = document.getElementById('custom-chk-msg');
+    if (!el) return;
+    if (msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.style.display = 'block';
+    } else {
+      el.textContent = '';
+      el.classList.add('hidden');
+      el.style.display = 'none';
+    }
   }
 
   function toggleCustomCheckForm(forceOpen) {
     const form = document.getElementById('custom-chk-form');
     if (!form) return;
-    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : form.classList.contains('hidden');
+    const isHidden = form.classList.contains('hidden') || form.style.display === 'none';
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : isHidden;
     form.classList.toggle('hidden', !willOpen);
+    form.style.display = willOpen ? 'block' : 'none';
+    showCustomCheckMsg('');
     if (!willOpen) {
       resetCustomCheckForm();
     } else {
       prefillAuthorFields();
-      setTimeout(() => document.getElementById('custom-chk-title')?.focus(), 50);
+      try { form.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (err) {}
     }
+  }
+
+  function openCustomCheckForPhase(phaseName) {
+    resetCustomCheckForm();
+    const phaseEl = document.getElementById('custom-chk-phase');
+    if (phaseEl && phaseName) phaseEl.value = phaseName;
+    toggleCustomCheckForm(true);
+    const vp = document.getElementById('slide-viewport');
+    if (vp) vp.scrollTop = 0;
   }
 
   function resetCustomCheckForm() {
@@ -361,9 +410,10 @@
     if (keyEl) keyEl.value = '';
     if (titleEl) titleEl.value = '';
     if (detailEl) detailEl.value = '';
-    if (phaseEl) phaseEl.value = '自訂待辦';
+    if (phaseEl) phaseEl.value = '階段一：行前3~4週';
     if (headingEl) headingEl.textContent = '✏️ 新增自訂檢核項目';
     if (btnEl) btnEl.textContent = '＋ 新增並同步至檢核表';
+    showCustomCheckMsg('');
   }
 
   function editCustomCheckItem(id) {
@@ -386,17 +436,21 @@
     if (authorEl && item.author) authorEl.value = item.author;
     if (headingEl) headingEl.textContent = '✏️ 編輯自訂檢核項目';
     if (btnEl) btnEl.textContent = '💾 儲存修改並同步';
-    document.getElementById('custom-chk-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const vp = document.getElementById('slide-viewport');
+    if (vp) vp.scrollTop = 0;
   }
 
   async function submitCustomCheckItem() {
     const editId = (document.getElementById('custom-chk-edit-id')?.value || '').trim();
     const editKey = (document.getElementById('custom-chk-edit-key')?.value || '').trim();
-    const phase = document.getElementById('custom-chk-phase')?.value || '自訂待辦';
+    const phase = document.getElementById('custom-chk-phase')?.value || '階段一：行前3~4週';
     const author = (document.getElementById('custom-chk-author')?.value || '').trim() || getGasUser();
     const title = (document.getElementById('custom-chk-title')?.value || '').trim();
     const detail = (document.getElementById('custom-chk-detail')?.value || '').trim();
-    if (!title) { alert('請先輸入檢核項目名稱'); return; }
+    if (!title) {
+      showCustomCheckMsg('⚠️ 請先輸入檢核項目名稱');
+      return;
+    }
 
     const itemKey = editKey || ('chk_u_' + Date.now() + '_' + Math.floor(Math.random() * 1000));
     const content = JSON.stringify({ key: itemKey, phase, title, detail });
@@ -423,7 +477,19 @@
   }
 
   async function deleteCustomCheckItem(id) {
-    if (!confirm('確定要刪除這個檢核項目嗎？')) return;
+    // 兩段式點擊確認，避免 LINE 內建瀏覽器封鎖 window.confirm() 導致無法刪除
+    if (pendingDeleteChkId !== id) {
+      pendingDeleteChkId = id;
+      renderCustomChecklist();
+      setTimeout(() => {
+        if (pendingDeleteChkId === id) {
+          pendingDeleteChkId = null;
+          renderCustomChecklist();
+        }
+      }, 4000);
+      return;
+    }
+    pendingDeleteChkId = null;
     syncState.notes = syncState.notes.filter(n => n.id !== id);
     persistLocalCaches();
     renderCustomChecklist();

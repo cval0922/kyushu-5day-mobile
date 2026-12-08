@@ -146,8 +146,40 @@
   <p class="text-[11px] text-slate-500 leading-relaxed">提示：部署 <code class="bg-stone-100 px-1 rounded">gas/Code.gs</code> 後貼上網址並按「儲存並立即同步」即可啟用；若主辦人已於 <code class="bg-stone-100 px-1 rounded">assets/js/sync.js</code> 寫入預設網址，所有旅伴開啟網頁即會自動連線。</p>
 </div>
 <div class="p-4 space-y-3" id="checklist-container">
+<!-- 新增自訂檢核項目工具列與表單（置頂方便操作） -->
+<div class="flex items-center justify-between gap-2 bg-white rounded-2xl px-3.5 py-2.5 shadow-sm border border-stone-200">
+  <span class="text-xs font-black text-[#1B365D]">✨ 自由增修各階段待辦（雲端同步）</span>
+  <button type="button" id="btn-toggle-custom-chk" onclick="toggleCustomCheckForm()" class="shrink-0 px-3 py-1.5 rounded-xl bg-[#1B365D] text-white text-xs font-black active:scale-95 transition">＋ 新增項目</button>
+</div>
+<div id="custom-chk-form" style="display:none" class="hidden bg-white rounded-2xl p-3.5 shadow-sm border-2 border-[#1B365D]/40 space-y-2.5 text-xs">
+  <div class="flex items-center justify-between">
+    <strong id="custom-chk-form-title" class="text-[#1B365D]">✏️ 新增自訂檢核項目</strong>
+    <button type="button" onclick="toggleCustomCheckForm(false)" class="text-slate-400 font-bold px-2 py-0.5">✕</button>
+  </div>
+  <input type="hidden" id="custom-chk-edit-id" value=""/>
+  <input type="hidden" id="custom-chk-edit-key" value=""/>
+  <div class="grid grid-cols-2 gap-2">
+    <select id="custom-chk-phase" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-slate-800">
+      <option value="階段一：行前3~4週">📅 階段一：行前3~4週</option>
+      <option value="階段二：行前1週">📱 階段二：行前1週</option>
+      <option value="階段三：打包與現金">🧳 階段三：打包與現金</option>
+      <option value="自訂待辦">📌 其他自訂待辦</option>
+    </select>
+    <input id="custom-chk-author" type="text" maxlength="20" placeholder="建立者（預設：旅伴）" class="px-3 py-2 rounded-xl border border-stone-300 text-xs"/>
+  </div>
+  <input id="custom-chk-title" type="text" maxlength="80" placeholder="項目名稱（例如：找煙火、帶相機）" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold focus:outline-none focus:border-[#1B365D]"/>
+  <textarea id="custom-chk-detail" rows="2" maxlength="300" placeholder="補充說明（選填，如時間、裝備或備註）" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs leading-relaxed focus:outline-none focus:border-[#1B365D]"></textarea>
+  <div id="custom-chk-msg" class="hidden text-[11px] font-bold text-rose-600"></div>
+  <div class="flex items-center gap-2">
+    <button type="button" id="btn-submit-custom-chk" onclick="submitCustomCheckItem()" class="flex-1 py-2.5 rounded-xl bg-[#1B365D] text-white font-black active:scale-95 transition">＋ 新增並同步至檢核表</button>
+    <button type="button" onclick="toggleCustomCheckForm(false)" class="px-3 py-2.5 rounded-xl bg-stone-100 text-slate-600 font-bold">取消</button>
+  </div>
+</div>
 <!-- 階段一：出發前 3~4 週（前期規劃重點） -->
-<div class="text-xs font-black text-[#C84B31] tracking-wider uppercase px-1">📅 階段一：出發前 3～4 週（前期規劃關鍵）</div>
+<div class="flex items-center justify-between px-1">
+  <div class="text-xs font-black text-[#C84B31] tracking-wider uppercase">📅 階段一：出發前 3～4 週（前期規劃關鍵）</div>
+  <button type="button" onclick="openCustomCheckForPhase('階段一：行前3~4週')" class="text-[11px] font-black text-[#C84B31] bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-lg">＋ 新增</button>
+</div>
 <label class="check-item block bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 cursor-pointer">
 <input class="hidden" data-key="chk_wagyu_res" onchange="saveCheck(this)" type="checkbox"/>
 <div class="flex items-start gap-3">
@@ -186,8 +218,13 @@
 </div>
 </div>
 </label>
+<!-- 階段一自訂項目自動併入此處 -->
+<div id="custom-chk-phase-1" class="space-y-2.5"></div>
 <!-- 階段二：出發前 1 週（數位與交通票券） -->
-<div class="text-xs font-black text-[#1B365D] tracking-wider uppercase px-1 pt-1">📱 階段二：出發前 1 週（數位與交通準備）</div>
+<div class="flex items-center justify-between px-1 pt-1">
+  <div class="text-xs font-black text-[#1B365D] tracking-wider uppercase">📱 階段二：出發前 1 週（數位與交通準備）</div>
+  <button type="button" onclick="openCustomCheckForPhase('階段二：行前1週')" class="text-[11px] font-black text-[#1B365D] bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-lg">＋ 新增</button>
+</div>
 <label class="check-item block bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 cursor-pointer">
 <input class="hidden" data-key="chk_apps" onchange="saveCheck(this)" type="checkbox"/>
 <div class="flex items-start gap-3">
@@ -212,8 +249,13 @@
 </div>
 </div>
 </label>
+<!-- 階段二自訂項目自動併入此處 -->
+<div id="custom-chk-phase-2" class="space-y-2.5"></div>
 <!-- 階段三：行李打包與現金準備 -->
-<div class="text-xs font-black text-[#2D5A27] tracking-wider uppercase px-1 pt-1">🧳 階段三：打包與日幣現金準備</div>
+<div class="flex items-center justify-between px-1 pt-1">
+  <div class="text-xs font-black text-[#2D5A27] tracking-wider uppercase">🧳 階段三：打包與日幣現金準備</div>
+  <button type="button" onclick="openCustomCheckForPhase('階段三：打包與現金')" class="text-[11px] font-black text-[#2D5A27] bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-lg">＋ 新增</button>
+</div>
 <label class="check-item block bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 cursor-pointer">
 <input class="hidden" data-key="chk_pack" onchange="saveCheck(this)" type="checkbox"/>
 <div class="flex items-start gap-3">
@@ -226,38 +268,12 @@
 </div>
 </div>
 </label>
-<!-- 自訂雲端檢核項目區（可直接新增／編輯／刪除並與旅伴同步） -->
-<div class="pt-2 space-y-2.5">
-  <div class="flex items-center justify-between px-1">
-    <span class="text-xs font-black text-[#1B365D] tracking-wider">✨ 自訂檢核項目（雲端即時同步）</span>
-    <button type="button" id="btn-toggle-custom-chk" onclick="toggleCustomCheckForm()" class="px-2.5 py-1 rounded-lg bg-[#1B365D] text-white text-[11px] font-black active:scale-95 transition">＋ 新增項目</button>
-  </div>
-  <!-- 新增／編輯表單 -->
-  <div id="custom-chk-form" class="hidden bg-white rounded-2xl p-3.5 shadow-sm border border-[#1B365D]/30 space-y-2.5 text-xs">
-    <div class="flex items-center justify-between">
-      <strong id="custom-chk-form-title" class="text-[#1B365D]">✏️ 新增自訂檢核項目</strong>
-      <button type="button" onclick="toggleCustomCheckForm(false)" class="text-slate-400 font-bold px-1.5">✕</button>
-    </div>
-    <input type="hidden" id="custom-chk-edit-id" value=""/>
-    <input type="hidden" id="custom-chk-edit-key" value=""/>
-    <div class="grid grid-cols-2 gap-2">
-      <select id="custom-chk-phase" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-slate-800">
-        <option value="階段一：行前3~4週">📅 階段一：行前3~4週</option>
-        <option value="階段二：行前1週">📱 階段二：行前1週</option>
-        <option value="階段三：打包與現金">🧳 階段三：打包與現金</option>
-        <option value="自訂待辦" selected>📌 自訂待辦</option>
-      </select>
-      <input id="custom-chk-author" type="text" maxlength="20" placeholder="建立者（預設：旅伴）" class="px-3 py-2 rounded-xl border border-stone-300 text-xs"/>
-    </div>
-    <input id="custom-chk-title" type="text" maxlength="80" placeholder="項目名稱（例如：確認護照效期、預約機場接送）" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold focus:outline-none focus:border-[#1B365D]"/>
-    <textarea id="custom-chk-detail" rows="2" maxlength="300" placeholder="補充說明（選填，如時間、提醒或備註）" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs leading-relaxed focus:outline-none focus:border-[#1B365D]"></textarea>
-    <div class="flex items-center gap-2">
-      <button type="button" id="btn-submit-custom-chk" onclick="submitCustomCheckItem()" class="flex-1 py-2.5 rounded-xl bg-[#1B365D] text-white font-black active:scale-95 transition">＋ 新增並同步至檢核表</button>
-      <button type="button" onclick="toggleCustomCheckForm(false)" class="px-3 py-2.5 rounded-xl bg-stone-100 text-slate-600 font-bold">取消</button>
-    </div>
-  </div>
-  <!-- 自訂項目清單 -->
-  <div id="custom-checklist-list" class="space-y-2.5"></div>
+<!-- 階段三自訂項目自動併入此處 -->
+<div id="custom-chk-phase-3" class="space-y-2.5"></div>
+<!-- 其他自訂待辦（僅有項目時顯示） -->
+<div id="custom-chk-phase-other-wrap" class="hidden space-y-2.5 pt-1">
+  <div class="text-xs font-black text-slate-600 tracking-wider uppercase px-1">📌 其他自訂待辦</div>
+  <div id="custom-chk-phase-other" class="space-y-2.5"></div>
 </div>
 </div>
 </section>
@@ -1194,7 +1210,7 @@
     <button id="kyushu-font-up" type="button" aria-label="放大字體">A＋</button>
   </div>
 </div>
-<script src="./assets/js/sync.js"></script>
-<script src="./assets/js/app.js"></script>
+<script src="./assets/js/sync.js?v=10"></script>
+<script src="./assets/js/app.js?v=10"></script>
 </body>
 </html>

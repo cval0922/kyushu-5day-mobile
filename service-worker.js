@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'kyushu-travel-';
-const CACHE_VERSION = 'kyushu-travel-v9';
-const CORE = ['./','./index.html','./manifest.webmanifest','./offline.html','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/vendor/tailwindcss.js','./assets/css/styles.css','./assets/js/sync.js','./assets/js/app.js'];
+const CACHE_VERSION = 'kyushu-travel-v10';
+const CORE = ['./','./index.html','./manifest.webmanifest','./offline.html','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/vendor/tailwindcss.js','./assets/css/styles.css','./assets/js/sync.js?v=10','./assets/js/app.js?v=10'];
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE_VERSION);
@@ -29,6 +29,19 @@ self.addEventListener('fetch', event => {
         return fresh;
       } catch {
         return (await caches.match(req)) || (await caches.match('./index.html')) || (await caches.match('./offline.html'));
+      }
+    })());
+    return;
+  }
+  // JS / CSS 採網路優先，避免 LINE 內建瀏覽器或手機載到舊版程式造成功能失效
+  if(/\.(js|css)$/i.test(url.pathname)){
+    event.respondWith((async()=>{
+      try {
+        const fresh=await fetch(req);
+        if(fresh.ok){ const cache=await caches.open(CACHE_VERSION); cache.put(req,fresh.clone()); }
+        return fresh;
+      } catch {
+        return (await caches.match(req)) || Response.error();
       }
     })());
     return;
