@@ -332,6 +332,16 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
  #kyushu-tools-toggle { right:9px; }
 }
 
+/* v5: unified cloud sync and offline download controls */
+#kyushu-sync-card { margin:0 0 12px; padding:10px; border-radius:13px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.15); }
+#kyushu-sync-card .ks-title { font-size:12px; font-weight:900; color:#fff; }
+#kyushu-sync-card .ks-actions { display:flex; gap:7px; margin-top:8px; }
+#kyushu-sync-card button { flex:1; padding:8px 9px; border-radius:9px; font-size:12px; font-weight:800; }
+#kyushu-sync-now { background:#d8f3e3; color:#14532d; }
+#kyushu-sync-settings { background:rgba(255,255,255,.16); color:#fff; }
+#kyushu-sync-card .js-sync-status { display:block; margin-top:5px; font-size:11px; line-height:1.45; color:#fef3c7; }
+#kyushu-download-heading { margin:3px 0 8px; font-size:12px; font-weight:900; color:#fff; }
+
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2186,6 +2196,13 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
   loadChecks();
   renderSlide();
   syncFromCloud(true);
+  // 共用狀態背景更新：每 20 秒檢查一次；切回前景時立即同步。
+  window.setInterval(() => {
+    if (document.visibilityState === 'visible' && navigator.onLine) syncFromCloud(false);
+  }, 20000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && navigator.onLine) syncFromCloud(true);
+  });
 
   // 初次開啟先暖機封面附近頁面，後續由 renderSlide 接手。
   requestAnimationFrame(() => warmNearbySlides());
@@ -2197,6 +2214,15 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
     <strong>離線與閱讀設定</strong>
     <button id="kyushu-tools-close" type="button" aria-label="收合">×</button>
   </div>
+  <div id="kyushu-sync-card">
+    <div class="ks-title">☁️ 雲端同步</div>
+    <span class="js-sync-status">正在檢查雲端連線…</span>
+    <div class="ks-actions">
+      <button id="kyushu-sync-now" type="button" onclick="syncFromCloud(true)">↻ 立即同步</button>
+      <button id="kyushu-sync-settings" type="button" onclick="openGasConfigFromTools()">⚙️ 同步設定</button>
+    </div>
+  </div>
+  <div id="kyushu-download-heading">📥 離線下載與安裝</div>
   <div class="kp-row">
     <button id="kyushu-download-all" type="button">下載全部行程與照片</button>
     <button id="kyushu-install" type="button">加入主畫面</button>
