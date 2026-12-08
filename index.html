@@ -1,10 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
 <html lang="zh-TW">
 <head>
 <meta charset="utf-8"/>
@@ -463,6 +457,9 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <button class="w-full flex justify-between items-center p-2 rounded-xl hover:bg-stone-50 border border-stone-100 text-left" onclick="goToSlide(8)">
 <span><strong class="text-[#1B365D]">09. Day 5 (3/01)</strong> 宮崎返台流程 ＆ 免稅酒類打包規範</span><span>›</span>
 </button>
+<button class="w-full flex justify-between items-center p-2 rounded-xl bg-emerald-50/80 border border-emerald-200 text-left font-bold text-emerald-950" onclick="goToSlide(9)">
+<span><strong class="text-[#2D5A27]">10. 共用筆記 ＆ 旅遊記帳單</strong>（雲端即時同步）</span><span>›</span>
+</button>
 </div>
 </div>
 </section>
@@ -471,7 +468,34 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div class="bg-[#1B365D] text-white p-4">
 <span class="text-[11px] font-bold tracking-widest text-amber-300 uppercase">Pre-Trip Planning &amp; Checklist</span>
 <h2 class="font-serif-jp text-xl font-black mt-0.5">旅遊前期規劃注意事項 ＆ 檢核表</h2>
-<p class="text-xs text-slate-200 mt-1">點擊打勾自動儲存進度｜按時間軸分階段完成準備</p>
+<p class="text-xs text-slate-200 mt-1">點擊打勾自動儲存並同步給同行親友｜按時間軸分階段完成準備</p>
+<div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-white/10 rounded-xl px-3 py-2 text-xs">
+  <span class="js-sync-status font-bold text-amber-200">⚪ 本機模式（尚未設定雲端網址）</span>
+  <div class="flex items-center gap-1.5">
+    <button type="button" onclick="syncFromCloud(true)" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold">↻ 同步</button>
+    <button type="button" onclick="toggleGasConfig()" class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#1B365D] font-black">⚙️ 設定</button>
+  </div>
+</div>
+</div>
+<!-- 雲端同步設定面板（展開時顯示） -->
+<div id="gas-config-panel" class="hidden mx-4 mt-3 bg-white rounded-2xl p-3.5 shadow-sm border border-amber-300 space-y-2.5 text-xs">
+  <div class="flex items-center justify-between">
+    <strong class="text-[#1B365D]">☁️ Google Apps Script 雲端同步設定</strong>
+    <button type="button" onclick="toggleGasConfig(false)" class="text-slate-400 font-bold px-1.5">✕</button>
+  </div>
+  <div>
+    <label class="block text-slate-600 font-bold mb-1">GAS 網頁應用程式網址（Web App URL）</label>
+    <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:border-[#1B365D]"/>
+  </div>
+  <div>
+    <label class="block text-slate-600 font-bold mb-1">你的顯示暱稱（選填，記錄誰更新）</label>
+    <input id="gas-user-input" type="text" maxlength="20" placeholder="例如：小明、媽媽（預設：旅伴）" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:border-[#1B365D]"/>
+  </div>
+  <div class="flex items-center gap-2 pt-1">
+    <button type="button" onclick="saveGasConfig()" class="flex-1 py-2 rounded-xl bg-[#1B365D] text-white font-black">儲存並立即同步</button>
+    <button type="button" onclick="clearGasConfig()" class="px-3 py-2 rounded-xl bg-stone-100 text-slate-600 font-bold">清除</button>
+  </div>
+  <p class="text-[11px] text-slate-500 leading-relaxed">提示：部署 <code class="bg-stone-100 px-1 rounded">gas/Code.gs</code> 後貼上網址即可測試；若將網址寫入 <code class="bg-stone-100 px-1 rounded">index.html</code> 的 <code class="bg-stone-100 px-1 rounded">DEFAULT_GAS_URL</code>，所有旅伴開啟網頁就會自動連線。</p>
 </div>
 <div class="p-4 space-y-3" id="checklist-container">
 <!-- 階段一：出發前 3~4 週（前期規劃重點） -->
@@ -1312,6 +1336,114 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 </div>
 </div>
 </section>
+<!-- ==================== SLIDE 10: 共用筆記與旅遊記帳單 ==================== -->
+<section class="slide" data-label="共用筆記・記帳">
+<div class="bg-[#1B365D] text-white p-4">
+  <span class="text-[11px] font-bold tracking-widest text-amber-300 uppercase">Cloud Sync • Notes &amp; Expenses</span>
+  <h2 class="font-serif-jp text-xl font-black mt-0.5">共用筆記 ＆ 旅遊記帳單</h2>
+  <p class="text-xs text-slate-200 mt-1">訂位代號、行程備忘與花費紀錄｜全員即時同步</p>
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-white/10 rounded-xl px-3 py-2 text-xs">
+    <span class="js-sync-status font-bold text-amber-200">⚪ 本機模式（尚未設定雲端網址）</span>
+    <div class="flex items-center gap-1.5">
+      <button type="button" onclick="syncFromCloud(true)" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold">↻ 同步</button>
+      <button type="button" onclick="openGasConfigFromTools()" class="px-2.5 py-1 rounded-lg bg-amber-400 text-[#1B365D] font-black">⚙️ 設定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 分頁切換列 -->
+<div class="px-4 pt-3">
+  <div class="grid grid-cols-2 gap-2 bg-stone-200/80 p-1 rounded-2xl text-xs font-black">
+    <button id="btn-tab-notes" type="button" onclick="switchSyncTab('notes')" class="py-2 rounded-xl bg-[#1B365D] text-white shadow-sm transition">📝 共用筆記／備註</button>
+    <button id="btn-tab-expenses" type="button" onclick="switchSyncTab('expenses')" class="py-2 rounded-xl text-slate-700 transition">💰 旅遊記帳單</button>
+  </div>
+</div>
+
+<!-- 分頁一：共用筆記／備註 -->
+<div id="panel-sync-notes" class="p-4 space-y-3">
+  <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-2.5 text-xs">
+    <div class="font-black text-[#1B365D]">✏️ 新增共用筆記／備註</div>
+    <div class="grid grid-cols-2 gap-2">
+      <select id="note-category" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-slate-800">
+        <option value="訂位確認碼">📌 訂位確認碼</option>
+        <option value="行前準備">📋 行前準備</option>
+        <option value="交通票券">🚆 交通票券</option>
+        <option value="行程備忘">🗺️ 行程備忘</option>
+        <option value="購物清單">🛍️ 購物清單</option>
+        <option value="其他">💬 其他</option>
+      </select>
+      <input id="note-author" type="text" maxlength="20" placeholder="填寫人（預設：旅伴）" class="px-3 py-2 rounded-xl border border-stone-300 text-xs"/>
+    </div>
+    <textarea id="note-content" rows="3" maxlength="800" placeholder="輸入訂位編號、飯店地址、集合時間、必買清單或任何備忘..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs leading-relaxed focus:outline-none focus:border-[#1B365D]"></textarea>
+    <button id="btn-add-note" type="button" onclick="submitNote()" class="w-full py-2.5 rounded-xl bg-[#1B365D] text-white font-black active:scale-95 transition">＋ 新增並同步筆記</button>
+  </div>
+  <div id="notes-list" class="space-y-2.5"></div>
+</div>
+
+<!-- 分頁二：旅遊記帳單 -->
+<div id="panel-sync-expenses" class="hidden p-4 space-y-3">
+  <!-- 統計摘要卡 -->
+  <div class="bg-[#1B365D] text-white rounded-2xl p-3.5 shadow-sm space-y-2 text-xs">
+    <div class="flex items-center justify-between">
+      <span class="font-black text-amber-300">📊 總支出統計</span>
+      <label class="flex items-center gap-1 text-[11px] text-slate-200">
+        匯率 ¥1 = NT$
+        <input id="fx-rate-input" type="number" step="0.001" min="0.05" max="1" value="0.215" onchange="updateFxRate(this.value)" class="w-16 px-1.5 py-0.5 rounded bg-white/15 text-white font-bold text-right border border-white/25"/>
+      </label>
+    </div>
+    <div class="grid grid-cols-3 gap-2 pt-1">
+      <div class="bg-white/10 rounded-xl p-2">
+        <div class="text-[11px] text-slate-300">日幣合計</div>
+        <div id="exp-sum-jpy" class="font-black text-sm text-white mt-0.5">¥0</div>
+      </div>
+      <div class="bg-white/10 rounded-xl p-2">
+        <div class="text-[11px] text-slate-300">台幣合計</div>
+        <div id="exp-sum-twd" class="font-black text-sm text-white mt-0.5">NT$0</div>
+      </div>
+      <div class="bg-amber-400/20 border border-amber-300/40 rounded-xl p-2">
+        <div class="text-[11px] text-amber-200">折合台幣總計</div>
+        <div id="exp-sum-all" class="font-black text-sm text-amber-300 mt-0.5">NT$0</div>
+      </div>
+    </div>
+    <div id="exp-payer-summary" class="flex flex-wrap gap-1.5 pt-1 text-[11px]"></div>
+  </div>
+
+  <!-- 新增記帳表單 -->
+  <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-2.5 text-xs">
+    <div class="font-black text-[#1B365D]">🧾 記一筆花費</div>
+    <div class="grid grid-cols-2 gap-2">
+      <select id="exp-date" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-slate-800">
+        <option value="行前">📅 行前支出</option>
+        <option value="D1 2/25">D1 (2/25 佐賀)</option>
+        <option value="D2 2/26">D2 (2/26 豪斯登堡)</option>
+        <option value="D3 2/27">D3 (2/27 熊本)</option>
+        <option value="D4 2/28">D4 (2/28 宮崎)</option>
+        <option value="D5 3/01">D5 (3/01 返台)</option>
+      </select>
+      <input id="exp-title" type="text" maxlength="60" placeholder="品項（如：季樂和牛、JR車票）" class="px-3 py-2 rounded-xl border border-stone-300 text-xs"/>
+    </div>
+    <div class="grid grid-cols-3 gap-2">
+      <input id="exp-amount" type="number" inputmode="decimal" min="1" step="any" placeholder="金額" class="col-span-2 px-3 py-2 rounded-xl border border-stone-300 text-xs font-bold"/>
+      <select id="exp-currency" class="px-2 py-2 rounded-xl border border-stone-300 bg-white text-xs font-black text-slate-800">
+        <option value="JPY">JPY ¥</option>
+        <option value="TWD">TWD NT$</option>
+      </select>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <input id="exp-payer" type="text" maxlength="20" placeholder="付款人（預設：旅伴）" class="px-3 py-2 rounded-xl border border-stone-300 text-xs"/>
+      <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-stone-300 bg-stone-50">
+        <span class="text-slate-500 whitespace-nowrap">平分人數</span>
+        <input id="exp-split" type="number" min="1" max="20" value="1" class="w-full bg-transparent text-right font-black text-slate-900 focus:outline-none"/>
+      </div>
+    </div>
+    <input id="exp-note" type="text" maxlength="120" placeholder="備註（選填，如：刷卡／現金／分帳說明）" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs"/>
+    <button id="btn-add-expense" type="button" onclick="submitExpense()" class="w-full py-2.5 rounded-xl bg-[#2D5A27] text-white font-black active:scale-95 transition">＋ 記一筆並同步</button>
+  </div>
+
+  <!-- 記帳明細清單 -->
+  <div id="expenses-list" class="space-y-2"></div>
+</div>
+</section>
 </main>
 <!-- 底部固定導航欄 -->
 <footer class="bg-white border-t border-stone-200 px-3 py-2.5 flex items-center justify-between gap-2 shrink-0 z-20 select-none">
@@ -1370,7 +1502,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 
     const item = document.createElement('button');
     item.className = 'w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition border border-stone-100 hover:bg-stone-50';
-    item.innerHTML = `<span><strong class="text-[#C84B31] mr-2">0${i + 1}</strong>${label}</span><span class="text-slate-400">→</span>`;
+    item.innerHTML = `<span><strong class="text-[#C84B31] mr-2">${String(i + 1).padStart(2, '0')}</strong>${label}</span><span class="text-slate-400">→</span>`;
     item.onclick = () => {
       goToSlide(i);
       toggleToc(false);
@@ -1441,6 +1573,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
     btnNext.disabled = activeIdx === slides.length - 1;
     viewport.scrollTop = 0;
     warmNearbySlides();
+    if (activeIdx === 1 || activeIdx === 9) syncFromCloud(false);
   }
 
   function stepSlide(delta) {
@@ -1490,22 +1623,444 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
     }
   }
 
-  // 行前檢核表 localStorage 狀態儲存與載入
-  function saveCheck(checkbox) {
+  // ==================== Google Apps Script 雲端同步（檢核表＋筆記＋記帳） ====================
+  // 若已部署 gas/Code.gs，將產生的 Web App URL 貼入下方 DEFAULT_GAS_URL，所有人開啟就會自動連線同步：
+  const DEFAULT_GAS_URL = '';
+
+  const LS_GAS_URL = 'kyushu_gas_url_v1';
+  const LS_GAS_USER = 'kyushu_gas_user_v1';
+  const LS_NOTES = 'kyushu_notes_cache_v1';
+  const LS_EXPENSES = 'kyushu_expenses_cache_v1';
+  const LS_FX_RATE = 'kyushu_fx_rate_v1';
+
+  let syncState = { notes: [], expenses: [], lastSyncAt: 0, busy: false };
+
+  function getGasUrl() {
     try {
-      localStorage.setItem(checkbox.getAttribute('data-key'), checkbox.checked ? '1' : '0');
+      const saved = (localStorage.getItem(LS_GAS_URL) || '').trim();
+      return saved || DEFAULT_GAS_URL.trim();
+    } catch (e) {
+      return DEFAULT_GAS_URL.trim();
+    }
+  }
+
+  function getGasUser() {
+    try {
+      return (localStorage.getItem(LS_GAS_USER) || '').trim() || '旅伴';
+    } catch (e) {
+      return '旅伴';
+    }
+  }
+
+  function getFxRate() {
+    try {
+      const v = Number(localStorage.getItem(LS_FX_RATE));
+      return (v && v > 0.05 && v < 1) ? v : 0.215;
+    } catch (e) {
+      return 0.215;
+    }
+  }
+
+  function updateFxRate(val) {
+    const n = Number(val);
+    if (!n || n <= 0.05 || n >= 1) return;
+    try { localStorage.setItem(LS_FX_RATE, String(n)); } catch (e) {}
+    renderExpenses();
+  }
+
+  function setSyncStatus(text, tone) {
+    document.querySelectorAll('.js-sync-status').forEach(el => {
+      el.textContent = text;
+      el.className = 'js-sync-status font-bold ' + (
+        tone === 'ok' ? 'text-emerald-300' :
+        tone === 'busy' ? 'text-sky-200' :
+        tone === 'err' ? 'text-rose-300' : 'text-amber-200'
+      );
+    });
+  }
+
+  function formatShortTime(isoStr) {
+    if (!isoStr) return '';
+    try {
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return '';
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${mm}/${dd} ${hh}:${mi}`;
+    } catch (e) { return ''; }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function toggleGasConfig(forceOpen) {
+    const panel = document.getElementById('gas-config-panel');
+    if (!panel) return;
+    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+    panel.classList.toggle('hidden', !willOpen);
+    if (willOpen) {
+      const urlInput = document.getElementById('gas-url-input');
+      const userInput = document.getElementById('gas-user-input');
+      if (urlInput) urlInput.value = getGasUrl();
+      if (userInput) {
+        try { userInput.value = localStorage.getItem(LS_GAS_USER) || ''; } catch (e) {}
+      }
+    }
+  }
+
+  function openGasConfigFromTools() {
+    goToSlide(1);
+    toggleGasConfig(true);
+  }
+
+  function saveGasConfig() {
+    const url = (document.getElementById('gas-url-input')?.value || '').trim();
+    const user = (document.getElementById('gas-user-input')?.value || '').trim();
+    if (url && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(url)) {
+      alert('網址格式看起來不太對，請確認為 https://script.google.com/macros/s/.../exec');
+      return;
+    }
+    try {
+      if (url) localStorage.setItem(LS_GAS_URL, url);
+      else localStorage.removeItem(LS_GAS_URL);
+      if (user) localStorage.setItem(LS_GAS_USER, user);
+      else localStorage.removeItem(LS_GAS_USER);
     } catch (e) {}
+    prefillAuthorFields();
+    toggleGasConfig(false);
+    if (getGasUrl()) {
+      syncFromCloud(true);
+    } else {
+      setSyncStatus('⚪ 本機模式（尚未設定雲端網址）', 'idle');
+    }
+  }
+
+  function clearGasConfig() {
+    try { localStorage.removeItem(LS_GAS_URL); } catch (e) {}
+    const urlInput = document.getElementById('gas-url-input');
+    if (urlInput) urlInput.value = DEFAULT_GAS_URL;
+    setSyncStatus(getGasUrl() ? '🔄 切換為預設雲端網址' : '⚪ 本機模式（尚未設定雲端網址）', 'idle');
+  }
+
+  function prefillAuthorFields() {
+    const u = getGasUser();
+    const na = document.getElementById('note-author');
+    const ep = document.getElementById('exp-payer');
+    if (na && !na.value && u !== '旅伴') na.value = u;
+    if (ep && !ep.value && u !== '旅伴') ep.value = u;
+  }
+
+  function switchSyncTab(tab) {
+    const isNotes = tab === 'notes';
+    document.getElementById('panel-sync-notes').classList.toggle('hidden', !isNotes);
+    document.getElementById('panel-sync-expenses').classList.toggle('hidden', isNotes);
+    const bn = document.getElementById('btn-tab-notes');
+    const be = document.getElementById('btn-tab-expenses');
+    bn.className = 'py-2 rounded-xl transition ' + (isNotes ? 'bg-[#1B365D] text-white shadow-sm' : 'text-slate-700');
+    be.className = 'py-2 rounded-xl transition ' + (!isNotes ? 'bg-[#1B365D] text-white shadow-sm' : 'text-slate-700');
+  }
+
+  function persistLocalCaches() {
+    try {
+      localStorage.setItem(LS_NOTES, JSON.stringify(syncState.notes));
+      localStorage.setItem(LS_EXPENSES, JSON.stringify(syncState.expenses));
+    } catch (e) {}
+  }
+
+  function applyCloudState(data) {
+    if (!data || !data.ok) return;
+    if (data.checklist && typeof data.checklist === 'object') {
+      document.querySelectorAll('#checklist-container input[type="checkbox"]').forEach(cb => {
+        const key = cb.getAttribute('data-key');
+        if (key && Object.prototype.hasOwnProperty.call(data.checklist, key)) {
+          const checked = !!data.checklist[key].checked;
+          cb.checked = checked;
+          try { localStorage.setItem(key, checked ? '1' : '0'); } catch (e) {}
+        }
+      });
+    }
+    if (Array.isArray(data.notes)) syncState.notes = data.notes;
+    if (Array.isArray(data.expenses)) syncState.expenses = data.expenses;
+    syncState.lastSyncAt = Date.now();
+    persistLocalCaches();
+    renderNotes();
+    renderExpenses();
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mi = String(now.getMinutes()).padStart(2, '0');
+    setSyncStatus(`🟢 已與雲端同步 (${hh}:${mi})`, 'ok');
+  }
+
+  async function syncFromCloud(force = false) {
+    const url = getGasUrl();
+    if (!url) {
+      setSyncStatus('⚪ 本機模式（點⚙️設定雲端網址）', 'idle');
+      return;
+    }
+    if (!navigator.onLine) {
+      setSyncStatus('🟠 離線模式（顯示快取資料）', 'idle');
+      return;
+    }
+    if (syncState.busy) return;
+    if (!force && Date.now() - syncState.lastSyncAt < 8000) return;
+
+    syncState.busy = true;
+    setSyncStatus('🔄 正在同步雲端資料...', 'busy');
+    try {
+      const sep = url.includes('?') ? '&' : '?';
+      const resp = await fetch(`${url}${sep}t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      if (!data.ok) throw new Error(data.error || '同步失敗');
+      applyCloudState(data);
+    } catch (err) {
+      setSyncStatus('⚠️ 雲端連線失敗（改用本機快取）', 'err');
+    } finally {
+      syncState.busy = false;
+    }
+  }
+
+  async function postToCloud(payload) {
+    const url = getGasUrl();
+    if (!url) {
+      setSyncStatus('⚪ 已存於本機（設定⚙️網址可同步雲端）', 'idle');
+      return null;
+    }
+    if (!navigator.onLine) {
+      setSyncStatus('🟠 離線暫存本機（恢復網路後請再操作）', 'idle');
+      return null;
+    }
+    setSyncStatus('🔄 正在寫入雲端...', 'busy');
+    try {
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      if (!data.ok) throw new Error(data.error || '寫入失敗');
+      applyCloudState(data);
+      return data;
+    } catch (err) {
+      setSyncStatus('⚠️ 雲端寫入失敗（已保留本機紀錄）', 'err');
+      return null;
+    }
+  }
+
+  // 行前檢核表 localStorage + 雲端同步
+  function saveCheck(checkbox) {
+    const key = checkbox.getAttribute('data-key');
+    const checked = checkbox.checked;
+    try {
+      localStorage.setItem(key, checked ? '1' : '0');
+    } catch (e) {}
+    postToCloud({
+      action: 'toggle_check',
+      key: key,
+      checked: checked,
+      updatedBy: getGasUser()
+    });
   }
 
   function loadChecks() {
     document.querySelectorAll('#checklist-container input[type="checkbox"]').forEach(cb => {
       try {
-        if (localStorage.getItem(cb.getAttribute('data-key')) === '1') {
-          cb.checked = true;
-        }
+        cb.checked = localStorage.getItem(cb.getAttribute('data-key')) === '1';
       } catch (e) {}
     });
+    try {
+      syncState.notes = JSON.parse(localStorage.getItem(LS_NOTES) || '[]');
+      if (!Array.isArray(syncState.notes)) syncState.notes = [];
+    } catch (e) { syncState.notes = []; }
+    try {
+      syncState.expenses = JSON.parse(localStorage.getItem(LS_EXPENSES) || '[]');
+      if (!Array.isArray(syncState.expenses)) syncState.expenses = [];
+    } catch (e) { syncState.expenses = []; }
+
+    const fxInput = document.getElementById('fx-rate-input');
+    if (fxInput) fxInput.value = getFxRate();
+    prefillAuthorFields();
+    renderNotes();
+    renderExpenses();
   }
+
+  // 共用筆記渲染與操作
+  function renderNotes() {
+    const listEl = document.getElementById('notes-list');
+    if (!listEl) return;
+    if (!syncState.notes.length) {
+      listEl.innerHTML = '<div class="bg-white rounded-2xl p-5 text-center text-xs text-slate-400 border border-dashed border-stone-300">目前還沒有共用筆記，在上方輸入訂位代號或行程備忘吧！</div>';
+      return;
+    }
+    listEl.innerHTML = syncState.notes.map(n => `
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-1.5 text-xs">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-black text-[11px]">${escapeHtml(n.category || '其他')}</span>
+            <span class="font-bold text-slate-700">${escapeHtml(n.author || '旅伴')}</span>
+            <span class="text-[11px] text-slate-400">${escapeHtml(formatShortTime(n.updatedAt))}</span>
+          </div>
+          <button type="button" onclick="deleteNote('${escapeHtml(n.id)}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5">刪除</button>
+        </div>
+        <div class="text-slate-800 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(n.content)}</div>
+      </div>
+    `).join('');
+  }
+
+  async function submitNote() {
+    const contentEl = document.getElementById('note-content');
+    const category = document.getElementById('note-category')?.value || '其他';
+    const author = (document.getElementById('note-author')?.value || '').trim() || getGasUser();
+    const content = (contentEl?.value || '').trim();
+    if (!content) { alert('請先輸入筆記內容'); return; }
+
+    const tempNote = {
+      id: 'local_' + Date.now(),
+      category,
+      content,
+      author,
+      updatedAt: new Date().toISOString()
+    };
+    syncState.notes.unshift(tempNote);
+    persistLocalCaches();
+    renderNotes();
+    contentEl.value = '';
+
+    await postToCloud({ action: 'add_note', category, content, author });
+  }
+
+  async function deleteNote(id) {
+    if (!confirm('確定要刪除這則筆記嗎？')) return;
+    syncState.notes = syncState.notes.filter(n => n.id !== id);
+    persistLocalCaches();
+    renderNotes();
+    await postToCloud({ action: 'delete_note', id });
+  }
+
+  // 旅遊記帳單渲染與操作
+  function renderExpenses() {
+    const listEl = document.getElementById('expenses-list');
+    if (!listEl) return;
+    const fx = getFxRate();
+    let sumJpy = 0;
+    let sumTwd = 0;
+    const byPayer = {};
+
+    syncState.expenses.forEach(item => {
+      const amt = Number(item.amount) || 0;
+      const isTwd = item.currency === 'TWD';
+      if (isTwd) sumTwd += amt;
+      else sumJpy += amt;
+      const twdVal = isTwd ? amt : Math.round(amt * fx);
+      const payer = item.payer || '旅伴';
+      byPayer[payer] = (byPayer[payer] || 0) + twdVal;
+    });
+
+    const totalTwd = Math.round(sumTwd + sumJpy * fx);
+    const elJpy = document.getElementById('exp-sum-jpy');
+    const elTwd = document.getElementById('exp-sum-twd');
+    const elAll = document.getElementById('exp-sum-all');
+    if (elJpy) elJpy.textContent = '¥' + Math.round(sumJpy).toLocaleString();
+    if (elTwd) elTwd.textContent = 'NT$' + Math.round(sumTwd).toLocaleString();
+    if (elAll) elAll.textContent = 'NT$' + totalTwd.toLocaleString();
+
+    const payerEl = document.getElementById('exp-payer-summary');
+    if (payerEl) {
+      const entries = Object.entries(byPayer);
+      payerEl.innerHTML = entries.length
+        ? entries.map(([name, val]) => `<span class="px-2 py-0.5 rounded-full bg-white/15 text-slate-100">${escapeHtml(name)} 先付約 NT$${val.toLocaleString()}</span>`).join('')
+        : '<span class="text-slate-300">尚未有花費紀錄</span>';
+    }
+
+    if (!syncState.expenses.length) {
+      listEl.innerHTML = '<div class="bg-white rounded-2xl p-5 text-center text-xs text-slate-400 border border-dashed border-stone-300">目前還沒有記帳明細，在上方記下第一筆九州花費吧！</div>';
+      return;
+    }
+
+    listEl.innerHTML = syncState.expenses.map(item => {
+      const amt = Number(item.amount) || 0;
+      const isTwd = item.currency === 'TWD';
+      const split = Math.max(1, Number(item.splitCount) || 1);
+      const mainAmt = isTwd ? `NT$${Math.round(amt).toLocaleString()}` : `¥${Math.round(amt).toLocaleString()}`;
+      const subAmt = isTwd ? '' : `約 NT$${Math.round(amt * fx).toLocaleString()}`;
+      const splitInfo = split > 1 ? `｜每人 ${isTwd ? 'NT$' : '¥'}${Math.round(amt / split).toLocaleString()} (${split}人)` : '';
+      return `
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full bg-stone-100 text-slate-700 font-bold text-[11px]">${escapeHtml(item.date || '行程')}</span>
+                <strong class="text-slate-900 text-sm">${escapeHtml(item.title)}</strong>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">
+                付款：<strong>${escapeHtml(item.payer || '旅伴')}</strong>${escapeHtml(splitInfo)}${item.note ? '｜' + escapeHtml(item.note) : ''}
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-black text-sm ${isTwd ? 'text-[#2D5A27]' : 'text-[#C84B31]'}">${mainAmt}</div>
+              ${subAmt ? `<div class="text-[11px] text-slate-400">${subAmt}</div>` : ''}
+              <button type="button" onclick="deleteExpense('${escapeHtml(item.id)}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold mt-0.5">刪除</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function submitExpense() {
+    const date = document.getElementById('exp-date')?.value || '行前';
+    const titleEl = document.getElementById('exp-title');
+    const amountEl = document.getElementById('exp-amount');
+    const currency = document.getElementById('exp-currency')?.value || 'JPY';
+    const payer = (document.getElementById('exp-payer')?.value || '').trim() || getGasUser();
+    const splitCount = Math.max(1, Number(document.getElementById('exp-split')?.value) || 1);
+    const noteEl = document.getElementById('exp-note');
+
+    const title = (titleEl?.value || '').trim();
+    const amount = Number(amountEl?.value);
+    const note = (noteEl?.value || '').trim();
+    if (!title) { alert('請輸入花費品項'); return; }
+    if (!amount || amount <= 0) { alert('請輸入大於 0 的金額'); return; }
+
+    const tempItem = {
+      id: 'local_' + Date.now(),
+      date,
+      title,
+      amount,
+      currency,
+      payer,
+      splitCount,
+      note,
+      updatedAt: new Date().toISOString()
+    };
+    syncState.expenses.unshift(tempItem);
+    persistLocalCaches();
+    renderExpenses();
+    titleEl.value = '';
+    amountEl.value = '';
+    noteEl.value = '';
+
+    await postToCloud({ action: 'add_expense', date, title, amount, currency, payer, splitCount, note });
+  }
+
+  async function deleteExpense(id) {
+    if (!confirm('確定要刪除這筆花費紀錄嗎？')) return;
+    syncState.expenses = syncState.expenses.filter(e => e.id !== id);
+    persistLocalCaches();
+    renderExpenses();
+    await postToCloud({ action: 'delete_expense', id });
+  }
+
+  window.addEventListener('online', () => syncFromCloud(true));
 
   // 手機觸控左右滑動換頁
   let touchStartX = 0;
@@ -1519,7 +2074,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
   viewport.addEventListener('touchend', e => {
     const dx = touchStartX - e.changedTouches[0].screenX;
     const dy = touchStartY - e.changedTouches[0].screenY;
-    if (e.target.closest('button, input, label, a, .photo-gallery, #photo-lightbox')) return;
+    if (e.target.closest('button, input, textarea, select, label, a, .photo-gallery, #photo-lightbox')) return;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.25) {
       if (dx > 0) stepSlide(1);
       else stepSlide(-1);
@@ -1630,6 +2185,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 
   loadChecks();
   renderSlide();
+  syncFromCloud(true);
 
   // 初次開啟先暖機封面附近頁面，後續由 renderSlide 接手。
   requestAnimationFrame(() => warmNearbySlides());
@@ -1657,7 +2213,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <script>
 (() => {
   const SW_URL = './service-worker.js';
-  const CACHE_NAME = 'kyushu-travel-assets-v3';
+  const CACHE_NAME = 'kyushu-travel-assets-v4';
   const $ = id => document.getElementById(id);
   const btn = $('kyushu-download-all'), installBtn = $('kyushu-install');
   const bar = $('kyushu-progress'), pct = $('kyushu-progress-pct'), label = $('kyushu-progress-text');
