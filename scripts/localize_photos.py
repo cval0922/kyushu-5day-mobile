@@ -1,66 +1,109 @@
 #!/usr/bin/env python3
-"""Download Commons photos referenced by index.html, convert to WebP, and localize URLs."""
+"""Localize Wikimedia Commons photos as WebP; use Commons search when legacy filenames are missing."""
 from __future__ import annotations
-import hashlib, html, io, re, sys, time
+import hashlib, html, io, re
 from pathlib import Path
 from urllib.parse import urlparse, unquote, quote
 import requests
 from PIL import Image, ImageOps
+from html.parser import HTMLParser
 
-ROOT = Path(__file__).resolve().parents[1]
-HTML_FILE = ROOT / "index.html"
-OUT = ROOT / "assets" / "photos"
-OUT.mkdir(parents=True, exist_ok=True)
-text = HTML_FILE.read_text(encoding="utf-8")
-srcs = re.findall(r'\bsrc=["\']([^"\']+)["\']', text, flags=re.I)
-urls = []
+ROOT=Path(__file__).resolve().parents[1]
+HTML_FILE=ROOT/"index.html"
+OUT=ROOT/"assets"/"photos"
+OUT.mkdir(parents=True,exist_ok=True)
+ATTR=OUT/"ATTRIBUTION.md"
+text=HTML_FILE.read_text(encoding="utf-8")
+srcs=re.findall(r'\bsrc=["\']([^"\']+)["\']',text,flags=re.I)
+urls=[]
 for raw in srcs:
-    u = html.unescape(raw)
-    if "commons.wikimedia.org/wiki/Special:FilePath/" in u:
-        if u not in urls: urls.append(u)
-print(f"Found {len(urls)} unique Wikimedia image URLs")
-session = requests.Session()
-session.headers.update({"User-Agent":"KyushuTravelPWA/1.0 (personal travel handbook; contact: repository owner)"})
-converted = {}
-attributions = []
-failed = []
-for index, source in enumerate(urls, 1):
-    parsed = urlparse(source)
-    filename = unquote(parsed.path.split("/Special:FilePath/",1)[-1])
-    filename = filename.split("/")[-1]
+    u=html.unescape(raw)
+    if "commons.wikimedia.org/wiki/Special:FilePath/" in u and u not in urls:
+        urls.append(u)
+print(f"Found {len(urls)} remaining Wikimedia image URLs")
+session=requests.Session()
+session.headers.update({"User-Agent":"KyushuTravelPWA/1.1 (personal travel handbook; contact repository owner)"})
+converted={}
+failed=[]
+new_attr=[]
+old_attr=[]
+if ATTR.exists():
+    old_text=ATTR.read_text(encoding="utf-8")
+    old_attr=[line for line in old_text.splitlines() if line.startswith("- [")]
+def safe_text(value):
+    return re.sub(r"<[^>]+>","",html.unescape(str(value or ""))).strip()
+def get_commons_image(filename):
+    # Try exact file path first.
+    direct="https://commons.wikimedia.org/wiki/Special:FilePath/"+quote(filename)+"?width=1400"
+    try:
+        r=session.get(direct,timeout=45); r.raise_for_status()
+        return r.content, filename, None
+    except Exception as direct_error:
+        # Legacy gallery filenames may not exist. Search Commons by the meaningful title.
+        terms=re.sub(r"[_\-.]+"," ",Path(filename).stem)
+        terms=re.sub(r"\b(01|2010|2015|2016|2019|japan|miyazaki)\b"," ",terms,flags=re.I)
+        params={"action":"query","list":"search","srnamespace":6,"srsearch":terms,"srlimit":5,"format":"json"}
+        data=session.get("https://commons.wikimedia.org/w/api.php",params=params,timeout=45).json()
+        candidates=data.get("query",{}).get("search",[])
+        for candidate in candidates:
+            title=candidate.get("title","")
+            info_params={"action":"query","titles":title,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":1400,"format":"json"}
+            payload=session.get("https://commons.wikimedia.org/w/api.php",params=info_params,timeout=45).json()
+            pages=payload.get("query",{}).get("pages",{})
+            for page in pages.values():
+                infos=page.get("imageinfo",[])
+                if not infos: continue
+                info=infos[0]
+                thumb=info.get("thumburl") or info.get("url")
+                if not thumb: continue
+                image_response=session.get(thumb,timeout=45); image_response.raise_for_status()
+                meta=info.get("extmetadata",{})
+                artist=safe_text(meta.get("Artist",{}).get("value",""))
+                license_name=safe_text(meta.get("LicenseShortName",{}).get("value",""))
+                license_url=safe_text(meta.get("LicenseUrl",{}).get("value",""))
+                credit=safe_text(meta.get("Credit",{}).get("value",""))
+                return image_response.content,title,{"artist":artist,"license":license_name,"license_url":license_url,"credit":credit}
+        raise RuntimeError(f"Direct file not found; Commons search had no usable result: {direct_error}")
+for source in urls:
+    parsed=urlparse(source)
+    filename=unquote(parsed.path.split("/Special:FilePath/",1)[-1]).split("/")[-1]
     if not filename:
         failed.append((source,"missing filename")); continue
-    key = filename.lower()
-    target_name = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16] + ".webp"
-    target = OUT / target_name
-    if not target.exists():
-        fetch_url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + quote(filename) + "?width=1400"
-        try:
-            response = session.get(fetch_url, timeout=60)
-            response.raise_for_status()
-            image = Image.open(io.BytesIO(response.content))
-            image = ImageOps.exif_transpose(image)
-            if image.width > 1400:
-                height = round(image.height * 1400 / image.width)
-                image = image.resize((1400,height),Image.Resampling.LANCZOS)
+    key=filename.lower()
+    target_name=hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]+".webp"
+    target=OUT/target_name
+    try:
+        metadata=None
+        if not target.exists():
+            raw,actual_title,metadata=get_commons_image(filename)
+            image=ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
+            if image.width>1400:
+                h=round(image.height*1400/image.width)
+                image=image.resize((1400,h),Image.Resampling.LANCZOS)
             if image.mode not in ("RGB","RGBA"):
-                image = image.convert("RGBA" if "transparency" in image.info else "RGB")
-            image.save(target, "WEBP", quality=82, method=6)
-        except Exception as exc:
-            failed.append((source,str(exc)))
-            print(f"[WARN] {filename}: {exc}")
-            continue
-    converted[source] = "assets/photos/" + target_name
-    attributions.append(f"- [{filename}](https://commons.wikimedia.org/wiki/File:{quote(filename)}) → `{target_name}` (請以原始 Commons 檔案頁所列授權與作者資訊為準)")
-for source, local in converted.items():
-    text = text.replace(source, local)
-HTML_FILE.write_text(text, encoding="utf-8")
-(OUT / "ATTRIBUTION.md").write_text(
-    "# 九州行程照片來源與授權\n\n以下照片由 Wikimedia Commons 下載並轉為 WebP。各檔案的作者、授權條款與署名要求請以原始檔案頁為準。\n\n" +
-    "\n".join(dict.fromkeys(attributions)) + "\n\n"
-    + ("## 下載失敗、仍保留原始外部來源\n" + "\n".join(f"- {u}: {e}" for u,e in failed) if failed else "所有圖片來源均已成功轉換。"),
-    encoding="utf-8"
-)
-print(f"Converted {len(converted)} image URL variants; {len(set(converted.values()))} unique WebP files; {len(failed)} failed.")
-if not converted:
-    print("No images were localized; keeping remote image URLs.")
+                image=image.convert("RGBA" if "transparency" in image.info else "RGB")
+            image.save(target,"WEBP",quality=82,method=6)
+        else:
+            actual_title=filename
+        converted[source]="assets/photos/"+target_name
+        title=actual_title.replace("File:","")
+        commons_link="https://commons.wikimedia.org/wiki/"+quote(title.replace(" ","_"),safe=":/()")
+        if metadata:
+            new_attr.append(f"- [{title}]({commons_link}) → `{target_name}`; 作者：{metadata['artist'] or '請見原始頁'}；授權：{metadata['license'] or '請見原始頁'} {metadata['license_url'] or ''}; {metadata['credit']}")
+        else:
+            new_attr.append(f"- [{filename}]({commons_link}) → `{target_name}` (請以原始 Commons 檔案頁所列授權與作者資訊為準)")
+        print(f"[OK] {filename} -> {target_name} ({title})")
+    except Exception as exc:
+        failed.append((source,str(exc)))
+        print(f"[WARN] {filename}: {exc}")
+for source,local in converted.items():
+    text=text.replace(source,local)
+HTML_FILE.write_text(text,encoding="utf-8")
+all_attr=list(dict.fromkeys(old_attr+new_attr))
+report=["# 九州行程照片來源與授權","","已下載並轉為 WebP 的景點照片。各圖作者與授權資訊依 Commons 原始檔案頁為準。",""]+all_attr
+if failed:
+    report += ["","## 尚未成功本地化、保留原始外部圖片網址",""]+[f"- {u}: {err}" for u,err in failed]
+else:
+    report += ["","目前 HTML 中沒有剩餘的 Wikimedia Special:FilePath 圖片網址。"]
+ATTR.write_text("\n".join(report)+"\n",encoding="utf-8")
+print(f"Localized {len(converted)} URL variants; {len(set(converted.values()))} new/used WebP targets; {len(failed)} failed.")
