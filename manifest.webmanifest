@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "九州5日手機互動旅遊手冊",
+  "short_name": "九州5日手冊",
+  "description": "九州五日行程、景點照片與離線旅遊手冊",
+  "lang": "zh-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1B365D",
+  "icons": [
+    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
