@@ -282,7 +282,7 @@ const slides = Array.from(document.querySelectorAll('.slide'));
 
 (() => {
   const SW_URL = './service-worker.js';
-  const CACHE_NAME = 'kyushu-travel-v8';
+  const CACHE_NAME = 'kyushu-travel-v9';
   const $ = id => document.getElementById(id);
   const btn = $('kyushu-download-all'), installBtn = $('kyushu-install');
   const bar = $('kyushu-progress'), pct = $('kyushu-progress-pct'), label = $('kyushu-progress-text');
@@ -302,7 +302,7 @@ const slides = Array.from(document.querySelectorAll('.slide'));
     label.textContent = msg || (done + ' / ' + total + ' 項資源已快取');
   };
   const applyFontScale = scale => {
-    const value=Math.max(.9,Math.min(1.25,scale));
+    const value=Math.max(.9,Math.min(3,scale));
     const root=document.documentElement.style;
     root.setProperty('--reader-scale',String(value));
     const px=(n)=>((n*value).toFixed(2)+'px');
@@ -317,8 +317,8 @@ const slides = Array.from(document.querySelectorAll('.slide'));
   let currentScale=1;
   try { currentScale=Number(localStorage.getItem('kyushu-reader-scale'))||1; } catch(e) {}
   applyFontScale(currentScale);
-  $('kyushu-font-down').addEventListener('click',()=>applyFontScale(currentScale=Math.max(.9,Math.round((currentScale-.05)*100)/100)));
-  $('kyushu-font-up').addEventListener('click',()=>applyFontScale(currentScale=Math.min(1.25,Math.round((currentScale+.05)*100)/100)));
+  $('kyushu-font-down').addEventListener('click',()=>applyFontScale(currentScale=Math.max(.9,Math.round((currentScale-.1)*100)/100)));
+  $('kyushu-font-up').addEventListener('click',()=>applyFontScale(currentScale=Math.min(3,Math.round((currentScale+.1)*100)/100)));
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => navigator.serviceWorker.register(SW_URL).catch(err => {
       label.textContent = '離線功能註冊失敗：' + err.message;
