@@ -1,6 +1,6 @@
 # 九州行程照片來源與授權
 
-以下照片由 Wikimedia Commons 下載並轉為 WebP。各檔案的作者、授權條款與署名要求請以原始檔案頁為準。
+已下載並轉為 WebP 的景點照片。各圖作者與授權資訊依 Commons 原始檔案頁為準。
 
 - [Mifuneyama-rakuen_01.jpg](https://commons.wikimedia.org/wiki/File:Mifuneyama-rakuen_01.jpg) → `d62e64517e49a51d.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
 - [Gate_of_Mifuneyama-rakuen.jpg](https://commons.wikimedia.org/wiki/File:Gate_of_Mifuneyama-rakuen.jpg) → `2078c793f7ae0895.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
@@ -11,23 +11,24 @@
 - [Takachiho_Gorge_(52133238863).jpg](https://commons.wikimedia.org/wiki/File:Takachiho_Gorge_%2852133238863%29.jpg) → `30ec0513accab44e.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
 - [Umagase_Hyuga_2010.JPG](https://commons.wikimedia.org/wiki/File:Umagase_Hyuga_2010.JPG) → `88b2d7f4da37c659.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
 - [Aoshima_Miyazaki_Japan.jpg](https://commons.wikimedia.org/wiki/File:Aoshima_Miyazaki_Japan.jpg) → `d0ebb8646459825b.webp` (請以原始 Commons 檔案頁所列授權與作者資訊為準)
+- [Takeo Onsen Romon 20230510.jpg](https://commons.wikimedia.org/wiki/Takeo_Onsen_Romon_20230510.jpg) → `b7d0684d3b92faa6.webp`; 作者：Viy4092；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
+- [Series783-R-HuisTenBosch.jpg](https://commons.wikimedia.org/wiki/Series783-R-HuisTenBosch.jpg) → `9b20c38d3ad9f183.webp`; 作者：MaedaAkihiko；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
+- [Canal in Huis Ten Bosch 20140118-1.JPG](https://commons.wikimedia.org/wiki/Canal_in_Huis_Ten_Bosch_20140118-1.JPG) → `7750cece4dbe079d.webp`; 作者：そらみみ；授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0; Own work
+- [New year illumination - panoramio.jpg](https://commons.wikimedia.org/wiki/New_year_illumination_-_panoramio.jpg) → `9b0802801b57b5eb.webp`; 作者：Masoud Akbari；授權：CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0; https://web.archive.org/web/20161024231917/http://www.panoramio.com/photo/84203881
 
-## 下載失敗、仍保留原始外部來源
-- https://commons.wikimedia.org/wiki/Special:FilePath/Takeo_Onsen_Romon.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Takeo_Onsen_Romon.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Takeo_Onsen_Shin-kan.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Takeo_Onsen_Shin-kan.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Huis_Ten_Bosch_2016.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Huis_Ten_Bosch_2016.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Huis_Ten_Bosch_canal.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Huis_Ten_Bosch_canal.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Huis_Ten_Bosch_illumination.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Huis_Ten_Bosch_illumination.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Dazaifu_Tenmangu_cow_statue.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Dazaifu_Tenmangu_cow_statue.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Yanagawa_river_cruise.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Yanagawa_river_cruise.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Kumamoto_Castle_2019.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Kumamoto_Castle_2019.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Kikuchi_Gorge_01.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Kikuchi_Gorge_01.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Kusasenri_Aso_Kumamoto_Japan.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Kusasenri_Aso_Kumamoto_Japan.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg?width=800: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Kikuchi_Gorge_01.jpg?width=800: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Kikuchi_Gorge_01.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Takachiho_Gorge_2015.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Takachiho_Gorge_2015.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Aoshima_Shrine_Miyazaki.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Aoshima_Shrine_Miyazaki.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Oni_no_sentakuita_Aoshima.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Oni_no_sentakuita_Aoshima.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Udo_Jingu_Miyazaki.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Udo_Jingu_Miyazaki.jpg&width=1400
-- https://commons.wikimedia.org/wiki/Special:FilePath/Miyazaki_coastline.jpg?width=1100: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Miyazaki_coastline.jpg&width=1400
+## 尚未成功本地化、保留原始外部圖片網址
+
+- https://commons.wikimedia.org/wiki/Special:FilePath/Takeo_Onsen_Shin-kan.jpg?width=1100: Direct file not found; Commons search had no usable result: 404 Client Error: Not Found for url: https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Takeo_Onsen_Shin-kan.jpg&width=1400
+- https://commons.wikimedia.org/wiki/Special:FilePath/Dazaifu_Tenmangu_cow_statue.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Yanagawa_river_cruise.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Kumamoto_Castle_2019.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Kikuchi_Gorge_01.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Kusasenri_Aso_Kumamoto_Japan.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Aso_Caldera_and_Mount_Aso_from_Daikanbo.jpg?width=800: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Kikuchi_Gorge_01.jpg?width=800: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Takachiho_Gorge_2015.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Aoshima_Shrine_Miyazaki.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Oni_no_sentakuita_Aoshima.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Udo_Jingu_Miyazaki.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
+- https://commons.wikimedia.org/wiki/Special:FilePath/Miyazaki_coastline.jpg?width=1100: Expecting value: line 1 column 1 (char 0)
