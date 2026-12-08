@@ -181,10 +181,32 @@ body {
   }
 }
 
-/* 閱讀字體縮放（完整相容 app.js 寫入的 --reader-* 變數） */
-.slide :is(p, li) {
+/* 閱讀字體縮放（完整相容 app.js 寫入的 --reader-* 變數，包含 P2/P10 動態新增項目與表單） */
+.slide :is(p, li),
+.slide .check-title,
+.slide .flow-step > div:first-of-type,
+#notes-list > div,
+#notes-list .whitespace-pre-wrap,
+#expenses-list > div,
+#expenses-list strong,
+#expenses-list .font-black,
+#custom-chk-phase-1 .check-title,
+#custom-chk-phase-2 .check-title,
+#custom-chk-phase-3 .check-title,
+#custom-chk-phase-other .check-title {
   font-size: clamp(var(--reader-body-min, 16px), var(--reader-body-fluid, 4.15vw), var(--reader-body-max, 18px));
-  line-height: 1.78;
+  line-height: 1.68;
+  overflow-wrap: anywhere;
+}
+
+#notes-list span,
+#expenses-list .text-slate-500,
+#expenses-list .text-slate-400,
+#panel-sync-notes :is(input, select, textarea, button),
+#panel-sync-expenses :is(input, select, textarea, button),
+#custom-chk-form :is(input, select, textarea, button) {
+  font-size: clamp(var(--reader-table-min, 14px), var(--reader-table-fluid, 3.8vw), var(--reader-table-max, 16px));
+  line-height: 1.5;
 }
 
 .slide :is(h2) {
