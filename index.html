@@ -275,13 +275,13 @@
 /* v3 readability: larger mobile text, adjustable reader scale */
 :root { --reader-scale: 1; }
 body { font-size:17px; }
-.slide :is(p,li) { font-size:calc(clamp(16px,4.15vw,18px) * var(--reader-scale)); line-height:1.78; }
-.slide :is(h2) { font-size:calc(clamp(22px,5.8vw,27px) * var(--reader-scale)); line-height:1.35; }
-.slide :is(h3) { font-size:calc(clamp(18px,4.9vw,21px) * var(--reader-scale)); line-height:1.45; }
-.slide :is(td,th) { font-size:calc(clamp(14px,3.8vw,16px) * var(--reader-scale)); line-height:1.6; }
-.travel-note .note-item { font-size:calc(14px * var(--reader-scale)); line-height:1.75; }
-.travel-note .note-item strong { font-size:calc(14px * var(--reader-scale)); }
-.photo-gallery .gallery-caption { font-size:calc(14px * var(--reader-scale)); }
+.slide :is(p,li) { font-size:clamp(var(--reader-body-min,16px),var(--reader-body-fluid,4.15vw),var(--reader-body-max,18px)); line-height:1.78; }
+.slide :is(h2) { font-size:clamp(var(--reader-h2-min,22px),var(--reader-h2-fluid,5.8vw),var(--reader-h2-max,27px)); line-height:1.35; }
+.slide :is(h3) { font-size:clamp(var(--reader-h3-min,18px),var(--reader-h3-fluid,4.9vw),var(--reader-h3-max,21px)); line-height:1.45; }
+.slide :is(td,th) { font-size:clamp(var(--reader-table-min,14px),var(--reader-table-fluid,3.8vw),var(--reader-table-max,16px)); line-height:1.6; }
+.travel-note .note-item { font-size:var(--reader-note-size,14px); line-height:1.75; }
+.travel-note .note-item strong { font-size:var(--reader-note-size,14px); }
+.photo-gallery .gallery-caption { font-size:var(--reader-caption-size,14px); }
 .photo-gallery .gallery-credit { font-size:11px; }
 .slide :is(.text-xs) { line-height:1.5; }
 /* compact corner launcher; expanded controls appear only on demand */
@@ -1665,7 +1665,14 @@ body { font-size:17px; }
   };
   const applyFontScale = scale => {
     const value=Math.max(.9,Math.min(1.25,scale));
-    document.documentElement.style.setProperty('--reader-scale',String(value));
+    const root=document.documentElement.style;
+    root.setProperty('--reader-scale',String(value));
+    const px=(n)=>((n*value).toFixed(2)+'px');
+    root.setProperty('--reader-body-min',px(16)); root.setProperty('--reader-body-fluid',(4.15*value).toFixed(3)+'vw'); root.setProperty('--reader-body-max',px(18));
+    root.setProperty('--reader-h2-min',px(22)); root.setProperty('--reader-h2-fluid',(5.8*value).toFixed(3)+'vw'); root.setProperty('--reader-h2-max',px(27));
+    root.setProperty('--reader-h3-min',px(18)); root.setProperty('--reader-h3-fluid',(4.9*value).toFixed(3)+'vw'); root.setProperty('--reader-h3-max',px(21));
+    root.setProperty('--reader-table-min',px(14)); root.setProperty('--reader-table-fluid',(3.8*value).toFixed(3)+'vw'); root.setProperty('--reader-table-max',px(16));
+    root.setProperty('--reader-note-size',px(14)); root.setProperty('--reader-caption-size',px(14));
     $('kyushu-font-value').textContent=Math.round(value*100)+'%';
     try { localStorage.setItem('kyushu-reader-scale',String(value)); } catch(e) {}
   };
