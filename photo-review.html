@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1B365D"><title>九州五日｜照片重新挑選</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2eb;color:#172b45;font:16px/1.55 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#1b365d;color:white;padding:16px max(16px,calc((100vw - 980px)/2));box-shadow:0 4px 18px #0f172a22}
+h1{font-size:22px;margin:0 0 4px}.sub{font-size:13px;color:#d9e4f3}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{border:0;border-radius:10px;padding:10px 13px;font-weight:800;background:#f5c84b;color:#1b365d}
+main{max-width:980px;margin:0 auto;padding:16px}.hint{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:13px;margin-bottom:14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{background:white;border:2px solid transparent;border-radius:15px;overflow:hidden;box-shadow:0 3px 14px #0f172a0d}
+.card.selected{border-color:#c84b31;box-shadow:0 0 0 2px #c84b3120}
+.card img{width:100%;height:170px;object-fit:cover;display:block;background:#dce4ed}
+.info{padding:11px}.name{font-weight:900}.path{font-size:11px;color:#64748b;overflow-wrap:anywhere;margin-top:5px}
+.choose{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:800;color:#9b3f2b}
+.choose input{width:19px;height:19px;accent-color:#c84b31}
+footer{max-width:980px;margin:auto;padding:0 16px 28px;color:#64748b;font-size:12px}
+#output{width:100%;min-height:140px;margin-top:12px;border:1px solid #cbd5e1;border-radius:10px;padding:10px;display:none}
+</style></head><body>
+<header><h1>九州五日｜照片重新挑選</h1><div class="sub">勾選想更換的照片，最後複製清單回傳即可。此頁不會直接修改正式網站。</div>
+<div class="toolbar"><button id="copy">複製更換清單</button><button id="all">全部標記為重選</button><button id="clear">清除勾選</button><span id="count" style="align-self:center;font-size:13px">已標記 0 張</span></div></header>
+<main><div class="hint">挑選建議：優先選「景點辨識度高、季節接近 2 月底、橫式構圖、光線清楚」的照片。勾選後按「複製更換清單」，把文字貼回 ChatGPT；我會依照清單逐張替換，並保留原本行程內容。</div>
+<div class="grid" id="grid"></div><textarea id="output" readonly></textarea></main>
+<footer>照片來源目前以 GitHub 本地 WebP 為主；外部來源若仍在使用會顯示線上圖片。勾選狀態只保存在目前瀏覽器。</footer>
+<script>
+const photos=[{"alt":"佐賀御船山樂園","src":"assets/photos/d62e64517e49a51d.webp"},{"alt":"御船山樂園・入口","src":"assets/photos/2078c793f7ae0895.webp"},{"alt":"武雄溫泉樓門","src":"assets/photos/b7d0684d3b92faa6.webp"},{"alt":"武雄溫泉新館","src":"https://commons.wikimedia.org/wiki/Special:FilePath/Takeo_Onsen_Shin-kan.jpg?width=1100"},{"alt":"佐賀・早春庭園","src":"assets/photos/505b90b49590a6f4.webp"},{"alt":"長崎豪斯登堡","src":"assets/photos/ecf092cb962c11fc.webp"},{"alt":"豪斯登堡・園區景觀","src":"assets/photos/9b20c38d3ad9f183.webp"},{"alt":"豪斯登堡・運河與建築","src":"assets/photos/7750cece4dbe079d.webp"},{"alt":"豪斯登堡・夜間燈光","src":"assets/photos/9b0802801b57b5eb.webp"},{"alt":"太宰府天滿宮","src":"assets/photos/93566ebdd54938c4.webp"},{"alt":"太宰府・神牛像","src":"assets/photos/d943701584b26417.webp"},{"alt":"柳川・護城河遊船","src":"assets/photos/741bb979bcd46f46.webp"},{"alt":"熊本城・天守閣","src":"assets/photos/f144d91a3969421d.webp"},{"alt":"熊本城・石垣與城郭","src":"assets/photos/3f095de6bc423730.webp"},{"alt":"阿蘇五岳・大觀峰","src":"assets/photos/c089d65bff0ba73b.webp"},{"alt":"菊池溪谷","src":"assets/photos/115af52cfae9aeeb.webp"},{"alt":"阿蘇・草原景觀","src":"assets/photos/c9a56d55dae86e9c.webp"},{"alt":"高千穗峽・真名井瀑布","src":"assets/photos/30ec0513accab44e.webp"},{"alt":"高千穗峽・峽谷景觀","src":"assets/photos/9c579c29726ff2f0.webp"},{"alt":"日向・馬背（Umagase）","src":"assets/photos/88b2d7f4da37c659.webp"},{"alt":"青島神社","src":"assets/photos/f37e633d8a594b9c.webp"},{"alt":"宮崎・鬼之洗衣板海岸","src":"assets/photos/d0aa60d43587adc1.webp"},{"alt":"日南・鵜戶神宮","src":"assets/photos/d82187df905a6c0a.webp"},{"alt":"宮崎市・海岸風景","src":"https://commons.wikimedia.org/wiki/Special:FilePath/Miyazaki_coastline.jpg?width=1100"},{"alt":"青島・海岸與神社","src":"assets/photos/d0ebb8646459825b.webp"}];
+const key='kyushu-photo-review-v1';
+let chosen={};try{chosen=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+const grid=document.getElementById('grid'),count=document.getElementById('count'),output=document.getElementById('output');
+function draw(){
+ grid.innerHTML=photos.map((p,i)=>{const checked=!!chosen[i];const src=p.src.startsWith('http')?p.src:'./'+p.src.replace(/^\.\//,'');return `<article class="card ${checked?'selected':''}"><img loading="lazy" src="${src}" alt="${p.alt}"><div class="info"><div class="name">${p.alt}</div><div class="path">${p.src}</div><label class="choose"><input type="checkbox" data-i="${i}" ${checked?'checked':''}> 想重新挑選這張</label></div></article>`}).join('');
+ grid.querySelectorAll('input').forEach(el=>el.addEventListener('change',()=>{chosen[el.dataset.i]=el.checked;save();draw()}));
+ count.textContent='已標記 '+Object.values(chosen).filter(Boolean).length+' 張';
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(chosen))}catch(e){}}
+document.getElementById('all').onclick=()=>{photos.forEach((p,i)=>chosen[i]=true);save();draw()};
+document.getElementById('clear').onclick=()=>{chosen={};save();draw();output.style.display='none'};
+document.getElementById('copy').onclick=async()=>{
+ const selected=photos.map((p,i)=>chosen[i]?`- ${p.alt}｜目前：${p.src}｜請重新挑選`:null).filter(Boolean);
+ const text=selected.length?'請重新挑選以下景點照片，其他照片保留：\\n'+selected.join('\\n'):'目前沒有勾選任何照片。';
+ output.value=text;output.style.display='block';output.select();
+ try{await navigator.clipboard.writeText(text);alert('已複製 '+selected.length+' 張照片的重選清單')}catch(e){alert('清單已顯示在下方，請手動複製')}
+};
+draw();
+</script></body></html>
