@@ -27,7 +27,6 @@
 - [Aoshima jinja, Worship Hall 01.jpg](https://commons.wikimedia.org/wiki/Aoshima_jinja%2C_Worship_Hall_01.jpg) → `f37e633d8a594b9c.webp`; 作者：Naokijp；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
 - [Aoshima Oni no Sentaku ita 200408.jpg](https://commons.wikimedia.org/wiki/Aoshima_Oni_no_Sentaku_ita_200408.jpg) → `d0aa60d43587adc1.webp`; 作者：Suikotei；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
 - [Udo-jingu Main hall 001.jpg](https://commons.wikimedia.org/wiki/Udo-jingu_Main_hall_001.jpg) → `d82187df905a6c0a.webp`; 作者：Naokijp；授權：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0; Own work
-- [Olkhon Island, Capes, cliffs at sunset, Lake Baikal, Russia.jpg](https://commons.wikimedia.org/wiki/Olkhon_Island%2C_Capes%2C_cliffs_at_sunset%2C_Lake_Baikal%2C_Russia.jpg) → `b3f1db08374dcf5a.webp`; 作者：Vyacheslav Argenberg；授權：CC BY 4.0 https://creativecommons.org/licenses/by/4.0; Own work
 
 ## 尚未成功本地化、保留原始外部圖片網址
 
