@@ -800,6 +800,60 @@ body {
   animation: fadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+#kyushu-sync-card {
+  margin: 0 0 12px;
+  padding: 10px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#kyushu-sync-card .ks-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+#kyushu-sync-card .ks-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+#kyushu-sync-card button {
+  flex: 1;
+  padding: 8px 9px;
+  min-height: 38px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#kyushu-sync-now {
+  background: #D8F3E3;
+  color: #14532D;
+}
+
+#kyushu-sync-settings {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+#kyushu-sync-card .js-sync-status {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #FEF3C7;
+}
+
+#kyushu-download-heading {
+  margin: 3px 0 8px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
 #kyushu-pwa-tools .kp-row {
   display: flex;
   flex-wrap: wrap;

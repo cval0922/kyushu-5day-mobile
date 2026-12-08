@@ -269,6 +269,14 @@ const slides = Array.from(document.querySelectorAll('.slide'));
   renderSlide();
   syncFromCloud(true);
 
+  // 共用狀態背景更新：每 20 秒檢查一次；切回前景時立即同步。
+  window.setInterval(() => {
+    if (document.visibilityState === 'visible' && navigator.onLine) syncFromCloud(false);
+  }, 20000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && navigator.onLine) syncFromCloud(true);
+  });
+
   // 初次開啟先暖機封面附近頁面，後續由 renderSlide 接手。
   requestAnimationFrame(() => warmNearbySlides());
 

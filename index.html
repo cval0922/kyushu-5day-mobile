@@ -1160,6 +1160,15 @@
     <strong>離線與閱讀設定</strong>
     <button id="kyushu-tools-close" type="button" aria-label="收合">×</button>
   </div>
+  <div id="kyushu-sync-card">
+    <div class="ks-title">☁️ 雲端同步</div>
+    <span class="js-sync-status">正在檢查雲端連線…</span>
+    <div class="ks-actions">
+      <button id="kyushu-sync-now" type="button" onclick="syncFromCloud(true)">↻ 立即同步</button>
+      <button id="kyushu-sync-settings" type="button" onclick="openGasConfigFromTools()">⚙️ 同步設定</button>
+    </div>
+  </div>
+  <div id="kyushu-download-heading">📥 離線下載與安裝</div>
   <div class="kp-row">
     <button id="kyushu-download-all" type="button">下載全部行程與照片</button>
     <button id="kyushu-install" type="button">加入主畫面</button>
