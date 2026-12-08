@@ -272,6 +272,23 @@
     .gallery-card { contain:content; background-color:#e7edf3; }
     .gallery-card img { content-visibility:auto; }
     </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="九州5日手冊">
+<link rel="apple-touch-icon" href="./assets/icon.svg">
+<style>
+#kyushu-pwa-tools{position:fixed;z-index:10050;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100vw - 22px));background:rgba(20,39,67,.96);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:600 12px/1.4 system-ui,-apple-system,sans-serif;backdrop-filter:blur(12px)}
+#kyushu-pwa-tools .kp-row{display:flex;align-items:center;gap:8px}
+#kyushu-pwa-tools button{border:0;border-radius:10px;padding:9px 11px;font-weight:800;font-size:12px;cursor:pointer}
+#kyushu-download-all{background:#f5c84b;color:#1b365d;flex:1}
+#kyushu-install{background:#fff;color:#1b365d}
+#kyushu-progress-wrap{height:7px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-top:8px}
+#kyushu-progress{height:100%;width:0;background:#f5c84b;transition:width .2s}
+#kyushu-progress-label{display:flex;justify-content:space-between;gap:8px;margin-top:5px;color:#e8eef7;font-size:11px}
+@media(max-width:360px){#kyushu-pwa-tools{padding:8px}#kyushu-pwa-tools button{padding:8px 9px;font-size:11px}}
+</style>
 </head>
 <body>
 <div id="app-shell">
@@ -1559,6 +1576,91 @@
 
   // 初次開啟先暖機封面附近頁面，後續由 renderSlide 接手。
   requestAnimationFrame(() => warmNearbySlides());
+</script>
+
+<div id="kyushu-pwa-tools" role="region" aria-label="離線與安裝工具">
+  <div class="kp-row">
+    <button id="kyushu-download-all" type="button">下載全部行程與照片</button>
+    <button id="kyushu-install" type="button">加入主畫面</button>
+  </div>
+  <div id="kyushu-progress-wrap"><div id="kyushu-progress"></div></div>
+  <div id="kyushu-progress-label"><span id="kyushu-progress-text">離線資源尚未下載</span><span id="kyushu-progress-pct">0%</span></div>
+</div>
+<script>
+(() => {
+  const SW_URL = './service-worker.js';
+  const CACHE_NAME = 'kyushu-travel-assets-v3';
+  const $ = id => document.getElementById(id);
+  const btn = $('kyushu-download-all'), installBtn = $('kyushu-install');
+  const bar = $('kyushu-progress'), pct = $('kyushu-progress-pct'), label = $('kyushu-progress-text');
+  let deferredInstall = null;
+  const setProgress = (done,total,msg) => {
+    const percent = total ? Math.round(done/total*100) : 0;
+    bar.style.width = percent + '%'; pct.textContent = percent + '%';
+    label.textContent = msg || (done + ' / ' + total + ' 張照片已快取');
+  };
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register(SW_URL).catch(err => {
+      label.textContent = '離線功能註冊失敗：' + err.message;
+    }));
+  } else {
+    label.textContent = '請透過 HTTPS 網址開啟以使用離線功能';
+  }
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault(); deferredInstall = event; installBtn.textContent = '安裝旅遊手冊';
+  });
+  installBtn.addEventListener('click', async () => {
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      await deferredInstall.userChoice;
+      deferredInstall = null;
+      installBtn.textContent = '加入主畫面';
+    } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+      alert('請使用 Safari 開啟本網站，點選「分享」→「加入主畫面」。');
+    } else if (window.matchMedia('(display-mode: standalone)').matches) {
+      alert('九州旅遊手冊已安裝在主畫面。');
+    } else {
+      alert('若瀏覽器支援安裝，請從瀏覽器選單選擇「安裝應用程式」或「加到主畫面」。');
+    }
+  });
+  async function downloadOne(cache,url) {
+    const response = await fetch(url,{cache:'reload'});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    await cache.put(url,response.clone());
+  }
+  btn.addEventListener('click', async () => {
+    if (!('caches' in window)) { label.textContent='此瀏覽器不支援離線快取'; return; }
+    btn.disabled = true; btn.textContent = '正在下載…';
+    try {
+      const cache = await caches.open(CACHE_NAME);
+      const urls = [...new Set([...document.images].map(img => img.currentSrc || img.src)
+        .filter(url => url && new URL(url,location.href).origin === location.origin))];
+      const core = ['./','./index.html','./manifest.webmanifest','./offline.html','./assets/icon.svg'].map(x=>new URL(x,location.href).href);
+      const all = [...new Set([...core,...urls])];
+      let done=0, failed=0, cursor=0;
+      setProgress(0,all.length,'準備下載離線資源…');
+      async function worker(){
+        while(cursor<all.length){
+          const url=all[cursor++];
+          try { await downloadOne(cache,url); } catch(e) { failed++; }
+          done++; setProgress(done,all.length,failed ? ('已處理 ' + done + ' 項，失敗 ' + failed + ' 項') : ('已下載 ' + done + ' / ' + all.length + ' 項'));
+        }
+      }
+      await Promise.all(Array.from({length:3},worker));
+      const photoCount = urls.length;
+      label.textContent = failed ? ('完成，但有 ' + failed + ' 項無法下載；請保持網路再試') : ('完成！' + photoCount + ' 張照片與離線頁面已存入瀏覽器快取');
+      btn.textContent = failed ? '重新下載失敗項目' : '離線資料已備妥';
+    } catch(err) {
+      label.textContent = '下載失敗：' + err.message;
+      btn.textContent = '重新下載全部行程';
+    } finally { btn.disabled = false; }
+  });
+  if (navigator.onLine) {
+    caches.open(CACHE_NAME).then(cache => cache.match(new URL('./index.html',location.href).href))
+      .then(hit => { if(hit && bar.style.width==='0%') label.textContent='離線快取已存在；可按「下載全部行程與照片」更新'; })
+      .catch(()=>{});
+  }
+})();
 </script>
 </body>
 </html>
