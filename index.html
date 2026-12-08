@@ -4,342 +4,17 @@
 <meta charset="utf-8"/>
 <meta content="#1B365D" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
-<title>九州5日隨身互動手冊｜2027/02/25出發</title>
+<title>九州 5 日隨身互動手冊｜2027/02/25 出發</title>
 <script src="./assets/vendor/tailwindcss.js"></script>
 
-<style>
-    :root {
-      --bg-washi: #FAF7F2;
-      --indigo: #1B365D;
-      --vermilion: #C84B31;
-      --matcha: #2D5A27;
-      --gold: #C59B27;
-    }
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    body {
-      font-family: 'Noto Sans TC', sans-serif;
-      background-color: #0F172A;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      overflow: hidden;
-    }
-    .font-serif-jp {
-      font-family: 'Noto Serif TC', serif;
-    }
-    /* 9:16 手機螢幕比例外框 */
-    #app-shell {
-      width: 100vw;
-      height: 100dvh;
-      max-width: 480px;
-      background-color: var(--bg-washi);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
-    }
-    @media (min-width: 500px) {
-      #app-shell {
-        height: 94vh;
-        max-height: 920px;
-        border-radius: 36px;
-        border: 8px solid #1E293B;
-      }
-    }
-    .slide-viewport {
-      flex: 1;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 84px;
-    }
-    .slide-viewport::-webkit-scrollbar {
-      display: none;
-    }
-    .slide {
-      display: none;
-      animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .slide.active {
-      display: block;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    /* 照片容器與無網路備援樣式 */
-    .photo-box {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1B365D 0%, #334155 100%);
-    }
-    .photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .photo-fallback {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #1B365D 0%, #7C2D12 100%);
-      color: #FAF7F2;
-      padding: 0.75rem;
-      text-align: center;
-    }
-    /* 路線流程圖垂直連接線 */
-    .flow-step {
-      position: relative;
-      padding-left: 24px;
-    }
-    .flow-step::before {
-      content: '';
-      position: absolute;
-      left: 7px;
-      top: 18px;
-      bottom: -14px;
-      width: 2px;
-      background: repeating-linear-gradient(to bottom, #94A3B8 0, #94A3B8 4px, transparent 4px, transparent 8px);
-    }
-    .flow-step:last-child::before {
-      display: none;
-    }
-    .flow-dot {
-      position: absolute;
-      left: 0;
-      top: 4px;
-      width: 16px;
-      height: 16px;
-      border-radius: 9999px;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 0 0 1.5px #1B365D;
-    }
-    /* 檢核表樣式 */
-    .check-item input:checked + div .check-title {
-      text-decoration: line-through;
-      color: #94A3B8;
-    }
-    .check-item input:checked + div .check-box-ui {
-      background-color: #C84B31;
-      border-color: #C84B31;
-      color: white;
-    }
-    /* 樓層切換按鈕 */
-    .floor-btn {
-      padding: 6px 12px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 800;
-      border: 1.5px solid #CBD5E1;
-      background: #FFFFFF;
-      color: #334155;
-      transition: all 0.15s;
-    }
-    .floor-btn.active {
-      background: #1B365D;
-      color: #FFFFFF;
-      border-color: #1B365D;
-    }
-    /* 目錄抽屜 */
-    #toc-drawer {
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
-    }
-    #toc-drawer.closed {
-      transform: translateY(100%);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Mobile-first refinements */
-    html { min-height: 100%; background: #0F172A; }
-    body { min-height: 100svh; min-height: 100dvh; overscroll-behavior: none; }
-    #app-shell { height: 100svh; height: 100dvh; }
-    .slide-viewport { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
-    footer { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
-    header { padding-top: calc(12px + env(safe-area-inset-top)); }
-    .slide img { -webkit-user-drag: none; }
-    .photo-box { border-radius: 16px; isolation: isolate; }
-    .photo-box img { transition: transform .45s ease; }
-    .photo-box:active img { transform: scale(1.025); }
-    .photo-gallery {
-      display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 9px; margin: 0 16px 2px;
-    }
-    .photo-gallery .gallery-card {
-      position: relative; height: 142px; border-radius: 15px;
-      overflow: hidden; background: #1B365D; cursor: zoom-in;
-      box-shadow: 0 3px 12px rgba(15,23,42,.10);
-    }
-    .photo-gallery .gallery-card:first-child { grid-column: span 2; height: 205px; }
-    .photo-gallery img { width:100%; height:100%; object-fit:cover; display:block; }
-    .photo-gallery .gallery-caption {
-      position:absolute; inset:auto 0 0; padding:22px 10px 9px;
-      color:#fff; font-size:12px; font-weight:900;
-      background:linear-gradient(transparent,rgba(15,23,42,.82));
-    }
-    .photo-gallery .gallery-credit {
-      display:block; font-size:9px; font-weight:500; opacity:.82; margin-top:2px;
-    }
-    .photo-gallery .gallery-fallback {
-      position:absolute; inset:0; display:none; align-items:center;
-      justify-content:center; color:#fff; text-align:center;
-      padding:12px; font-size:12px; font-weight:800;
-      background:linear-gradient(135deg,#1B365D,#64748B);
-    }
-    #photo-lightbox {
-      position:fixed; inset:0; z-index:100; display:none; align-items:center;
-      justify-content:center; background:rgba(2,6,23,.96); padding:18px;
-    }
-    #photo-lightbox.open { display:flex; }
-    #photo-lightbox img { max-width:100%; max-height:78dvh; object-fit:contain; border-radius:12px; }
-    #photo-lightbox .lb-caption {
-      position:absolute; left:18px; right:18px; bottom:calc(22px + env(safe-area-inset-bottom));
-      color:white; text-align:center; font-size:13px; font-weight:800;
-    }
-    #photo-lightbox button {
-      position:absolute; border:1px solid rgba(255,255,255,.25);
-      background:rgba(15,23,42,.72); color:white; border-radius:999px;
-      width:42px; height:42px; font-size:22px; display:grid; place-items:center;
-    }
-    #lb-close { top:calc(18px + env(safe-area-inset-top)); right:18px; }
-    #lb-prev { left:12px; top:50%; transform:translateY(-50%); }
-    #lb-next { right:12px; top:50%; transform:translateY(-50%); }
-    .slide button, footer button { touch-action: manipulation; }
-    @media (max-width:360px) {
-      .photo-gallery { gap:7px; margin-left:12px; margin-right:12px; }
-      .photo-gallery .gallery-card { height:118px; }
-      .photo-gallery .gallery-card:first-child { height:170px; }
-      footer button { padding-left:9px!important; padding-right:9px!important; }
-    }
-    @media (min-width:500px) {
-      #app-shell { height:94dvh; }
-      .slide-viewport { scrollbar-width:thin; }
-    }
-
-  
-    /* v2 mobile refinement */
-    .photo-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap:10px; margin:0 14px 14px; }
-    .photo-gallery .gallery-card, .photo-gallery .gallery-card:first-child {
-      grid-column:auto; height:clamp(148px, 42vw, 190px); border-radius:17px;
-      background:linear-gradient(145deg,#24466f,#17283f); box-shadow:0 5px 16px rgba(15,23,42,.13);
-    }
-    .photo-gallery .gallery-card:first-child { grid-column:span 2; height:clamp(180px, 52vw, 235px); }
-    .photo-gallery .gallery-caption { font-size:13px; line-height:1.45; padding:30px 11px 10px; }
-    .photo-gallery .gallery-credit { font-size:10px; opacity:.9; margin-top:2px; }
-    .gallery-fallback { padding:12px; text-align:center; line-height:1.55; font-size:12px; }
-    .slide { padding-bottom:calc(28px + env(safe-area-inset-bottom)); }
-    .slide h2, .slide h3 { line-height:1.35; letter-spacing:.01em; }
-    .slide p, .slide li { line-height:1.65; }
-    .travel-note { margin:14px 15px; padding:14px; border:1px solid #e6e8ed; border-radius:17px; background:#fff; box-shadow:0 3px 12px rgba(15,23,42,.045); }
-    .travel-note h3 { margin:0 0 9px; font-size:15px; color:#183b61; font-weight:900; }
-    .travel-note .note-grid { display:grid; grid-template-columns:1fr; gap:9px; }
-    .travel-note .note-item { padding:10px 11px; border-radius:12px; background:#f6f8fb; font-size:12px; line-height:1.6; color:#334155; }
-    .travel-note .note-item strong { color:#9a4b22; display:block; margin-bottom:3px; font-size:12px; }
-    .travel-note .local-food { background:#fff8eb; }
-    @media(min-width:600px) {
-      .travel-note .note-grid { grid-template-columns:1fr 1fr; }
-      .photo-gallery .gallery-card, .photo-gallery .gallery-card:first-child { height:205px; }
-      .photo-gallery .gallery-card:first-child { grid-column:auto; }
-    }
-    @media(max-width:360px) {
-      .photo-gallery { gap:7px; margin-left:10px; margin-right:10px; }
-      .photo-gallery .gallery-card, .photo-gallery .gallery-card:first-child { height:138px; }
-      .photo-gallery .gallery-card:first-child { grid-column:span 2; height:175px; }
-    }
-
-
-    /* 圖片漸進顯示與載入佔位 */
-    .gallery-card img { opacity:0; transition:opacity .22s ease; }
-    .gallery-card img[complete], .gallery-card img.is-loaded { opacity:1; }
-    .gallery-card { contain:content; background-color:#e7edf3; }
-    .gallery-card img { content-visibility:auto; }
-    
-/* v3 readability: larger mobile text, adjustable reader scale */
-:root { --reader-scale: 1; }
-body { font-size:17px; }
-.slide :is(p,li) { font-size:clamp(var(--reader-body-min,16px),var(--reader-body-fluid,4.15vw),var(--reader-body-max,18px)); line-height:1.78; }
-.slide :is(h2) { font-size:clamp(var(--reader-h2-min,22px),var(--reader-h2-fluid,5.8vw),var(--reader-h2-max,27px)); line-height:1.35; }
-.slide :is(h3) { font-size:clamp(var(--reader-h3-min,18px),var(--reader-h3-fluid,4.9vw),var(--reader-h3-max,21px)); line-height:1.45; }
-.slide :is(td,th) { font-size:clamp(var(--reader-table-min,14px),var(--reader-table-fluid,3.8vw),var(--reader-table-max,16px)); line-height:1.6; }
-.travel-note .note-item { font-size:var(--reader-note-size,14px); line-height:1.75; }
-.travel-note .note-item strong { font-size:var(--reader-note-size,14px); }
-.photo-gallery .gallery-caption { font-size:var(--reader-caption-size,14px); }
-.photo-gallery .gallery-credit { font-size:11px; }
-.slide :is(.text-xs) { line-height:1.5; }
-/* compact corner launcher; expanded controls appear only on demand */
-#kyushu-tools-toggle {
- position:fixed; z-index:10051; right:12px;
- bottom:calc(88px + env(safe-area-inset-bottom));
- min-width:auto; min-width:48px; height:38px; padding:0 11px;
- border:1px solid rgba(255,255,255,.35); border-radius:999px;
- background:rgba(27,54,93,.94); color:#fff;
- box-shadow:0 4px 16px rgba(0,0,0,.24);
- font:800 12px/1 system-ui,-apple-system,sans-serif;
- display:flex; align-items:center; justify-content:center; gap:6px;
- backdrop-filter:blur(10px);
-}
-#kyushu-tools-toggle .kt-dot { width:7px;height:7px;border-radius:50%;background:#f5c84b; }
-#kyushu-pwa-tools {
- display:none; position:fixed; z-index:10050;
- right:12px; left:auto; bottom:calc(140px + env(safe-area-inset-bottom));
- transform:none; width:min(320px,calc(100vw - 24px));
- padding:12px; border-radius:16px;
- background:rgba(20,39,67,.97); color:#fff;
- border:1px solid rgba(255,255,255,.2);
- box-shadow:0 10px 30px rgba(0,0,0,.28);
- font:600 13px/1.5 system-ui,-apple-system,sans-serif;
- backdrop-filter:blur(14px);
-}
-#kyushu-pwa-tools.open { display:block; }
-#kyushu-pwa-tools .kp-row { display:flex; flex-wrap:wrap; gap:8px; }
-#kyushu-pwa-tools button { border:0; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:800; }
-#kyushu-download-all { flex:1 1 100%; background:#f5c84b; color:#1b365d; }
-#kyushu-install { flex:1; background:#fff; color:#1b365d; }
-#kyushu-progress-wrap { height:5px; background:rgba(255,255,255,.2); border-radius:99px; overflow:hidden; margin-top:10px; }
-#kyushu-progress { height:100%; width:0; background:#f5c84b; transition:width .2s; }
-#kyushu-progress-label { display:flex; justify-content:space-between; gap:8px; margin-top:5px; font-size:11px; color:#e8eef7; }
-#kyushu-reader-controls { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,.16); }
-#kyushu-reader-controls button { min-width:44px; background:rgba(255,255,255,.14); color:#fff; }
-#kyushu-reader-controls span { font-size:12px; color:#e8eef7; }
-#kyushu-tools-close { float:right; background:transparent!important; color:#fff!important; padding:2px 8px!important; font-size:18px!important; }
-@media(min-width:600px) {
- #kyushu-tools-toggle { right:max(18px,calc((100vw - 480px)/2 - 56px)); }
- #kyushu-pwa-tools { right:max(18px,calc((100vw - 480px)/2 - 56px)); }
-}
-
-
-/* v4: keep the floating utility clear of the fixed page navigation */
-#slide-viewport { touch-action: pan-y; }
-footer { min-height:76px; padding-bottom:calc(10px + env(safe-area-inset-bottom)); }
-footer button { font-size:14px !important; min-height:48px; white-space:nowrap; }
-#kyushu-tools-toggle { bottom:calc(88px + env(safe-area-inset-bottom)); }
-#kyushu-pwa-tools { bottom:calc(140px + env(safe-area-inset-bottom)); }
-@media(max-width:380px) {
- footer { gap:5px; padding-left:8px; padding-right:8px; }
- footer button { padding-left:9px!important; padding-right:9px!important; font-size:13px!important; }
- #kyushu-tools-toggle { right:9px; }
-}
-
-</style>
+<link rel="stylesheet" href="./assets/css/styles.css"/>
 
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="九州5日手冊">
 <link rel="apple-touch-icon" href="./assets/icon-192.png">
-<style>/* PWA control layout is defined in the main responsive stylesheet. */</style>
+
 </head>
 <body>
 <div id="app-shell">
@@ -352,10 +27,10 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 </div>
 <div class="flex items-center gap-2">
 <span class="text-[11px] font-bold text-slate-200" id="header-tag">封面總覽</span>
-<span class="text-xs font-mono font-bold bg-slate-900/60 border border-slate-600 px-2 py-0.5 rounded-full text-amber-300" id="page-counter">1/9</span>
+<span class="text-xs font-mono font-bold bg-slate-900/60 border border-slate-600 px-2 py-0.5 rounded-full text-amber-300" id="page-counter">1/10</span>
 </div>
 </div>
-<div class="grid grid-cols-9 gap-1" id="progress-track"></div>
+<div class="grid grid-cols-10 gap-1" id="progress-track"></div>
 </header>
 <!-- 主內容滑動區 -->
 <main class="slide-viewport" id="slide-viewport">
@@ -375,7 +50,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <span>縱貫九州不回頭</span>
 </div>
 <h1 class="font-serif-jp text-2xl font-black leading-tight">小資玩九州 5 日隨身手冊</h1>
-<p class="text-xs text-slate-200 mt-1">2027/02/25 (四) － 03/01 (一)｜適逢 228 連假</p>
+<p class="text-xs text-slate-200 mt-1">2027/02/25（四）— 03/01（一）｜適逢 228 連假</p>
 </div>
 </div>
 <div class="p-4 space-y-3.5">
@@ -420,45 +95,45 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <!-- 航班與氣候摘要 -->
 <div class="grid grid-cols-2 gap-2.5 text-xs">
 <div class="bg-white p-3 rounded-2xl border border-stone-200 shadow-sm">
-<div class="text-[11px] font-bold text-[#1B365D]">✈ 去程 2/25 (四) IT246</div>
+<div class="text-[11px] font-bold text-[#1B365D]">✈ 去程 2/25（四）IT246｜桃園→佐賀</div>
 <div class="text-base font-black text-slate-900 mt-0.5">07:10 → 10:35</div>
-<div class="text-[11px] text-[#C84B31] font-bold mt-1">04:30 桃園機場集合</div>
+<div class="text-[11px] text-[#C84B31] font-bold mt-1">04:30 桃園集合（抵達為日本時間）</div>
 </div>
 <div class="bg-white p-3 rounded-2xl border border-stone-200 shadow-sm">
-<div class="text-[11px] font-bold text-[#1B365D]">✈ 回程 3/01 (一) IT743</div>
+<div class="text-[11px] font-bold text-[#1B365D]">✈ 回程 3/01（一）IT743｜宮崎→桃園</div>
 <div class="text-base font-black text-slate-900 mt-0.5">10:20 → 11:50</div>
-<div class="text-[11px] text-slate-500 mt-1">D5 早餐後直奔宮崎機場</div>
+<div class="text-[11px] text-slate-500 mt-1">D5 早餐後赴機場（抵達為台灣時間）</div>
 </div>
 </div>
 <!-- 每日快速導覽 -->
 <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-2 text-xs">
 <div class="font-black text-[#1B365D] mb-1">📑 點擊章節直接跳轉</div>
 <button class="w-full flex justify-between items-center p-2 rounded-xl bg-amber-50/80 border border-amber-200 text-left font-bold text-amber-950" onclick="goToSlide(1)">
-<span>02. 旅遊前期規劃 ＆ 行前檢核表（可打勾）</span><span>›</span>
+<span>02. 前期規劃檢核｜行前預約 ＆ 打包清單（可打勾）</span><span>›</span>
 </button>
 <button class="w-full flex justify-between items-center p-2 rounded-xl hover:bg-stone-50 border border-stone-100 text-left" onclick="goToSlide(2)">
-<span><strong class="text-[#1B365D]">03. Day 1 (2/25)</strong> 御船山・武雄・候選飯店與晚餐</span><span>›</span>
+<span><strong class="text-[#1B365D]">03. D1 佐賀・武雄（2/25 四）</strong>｜御船山、候選飯店與晚餐</span><span>›</span>
 </button>
 <button class="w-full flex justify-between items-center p-2 rounded-xl bg-rose-50/70 border border-rose-200 text-left" onclick="goToSlide(3)">
-<span><strong class="text-[#C84B31]">04. Day 2 (2/26)</strong> 豪斯登堡車次表＋EVA 8K＋Outlet備案</span><span>›</span>
+<span><strong class="text-[#C84B31]">04. D2 豪斯登堡＋EVA（2/26 五）</strong>｜車次表與 Outlet 備案</span><span>›</span>
 </button>
 <button class="w-full flex justify-between items-center p-2 rounded-xl hover:bg-stone-50 border border-stone-100 text-left" onclick="goToSlide(4)">
-<span><strong class="text-[#1B365D]">05. Day 3 (2/27)</strong> 太宰府・柳川・熊本城與自理午餐</span><span>›</span>
+<span><strong class="text-[#1B365D]">05. D3 太宰府・熊本（2/27 六）</strong>｜柳川遊船與自理午餐</span><span>›</span>
 </button>
 <button class="w-full flex justify-between items-center p-2 rounded-xl hover:bg-stone-50 border border-stone-100 text-left" onclick="goToSlide(5)">
-<span><strong class="text-[#2D5A27]">06. D3 備選溫泉飯店</strong> 6間實景評比 ＆ 大浴場地圖</span><span>›</span>
+<span><strong class="text-[#2D5A27]">06. D3 備選溫泉飯店</strong>｜5 間溫泉評比 ＆ 大浴場地圖</span><span>›</span>
 </button>
 <button class="w-full flex justify-between items-center p-2 rounded-xl hover:bg-stone-50 border border-stone-100 text-left" onclick="goToSlide(6)">
-<span><strong class="text-[#1B365D]">07. Day 4 (2/28)</strong> 高千穗峽・十字海 ＆ 宮崎市晚餐</span><span>›</span>
+<span><strong class="text-[#1B365D]">07. D4 高千穗・宮崎（2/28 日）</strong>｜十字海、採買與晚餐</span><span>›</span>
 </button>
 <button class="w-full flex justify-between items-center p-2 rounded-xl bg-purple-50/70 border border-purple-200 text-left" onclick="goToSlide(7)">
-<span><strong class="text-purple-900">08. AEON 永旺夢樂城宮崎</strong> 樓層地圖・扭蛋・地酒清單</span><span>›</span>
+<span><strong class="text-purple-900">08. AEON 宮崎專頁</strong>｜樓層地圖、扭蛋與地酒清單</span><span>›</span>
 </button>
 <button class="w-full flex justify-between items-center p-2 rounded-xl hover:bg-stone-50 border border-stone-100 text-left" onclick="goToSlide(8)">
-<span><strong class="text-[#1B365D]">09. Day 5 (3/01)</strong> 宮崎返台流程 ＆ 免稅酒類打包規範</span><span>›</span>
+<span><strong class="text-[#1B365D]">09. D5 返台與打包（3/01 一）</strong>｜機場流程、免稅與緊急聯絡</span><span>›</span>
 </button>
 <button class="w-full flex justify-between items-center p-2 rounded-xl bg-emerald-50/80 border border-emerald-200 text-left font-bold text-emerald-950" onclick="goToSlide(9)">
-<span><strong class="text-[#2D5A27]">10. 共用筆記 ＆ 旅遊記帳單</strong>（雲端即時同步）</span><span>›</span>
+<span><strong class="text-[#2D5A27]">10. 共用筆記・記帳</strong>｜訂位代號與分帳紀錄（雲端同步）</span><span>›</span>
 </button>
 </div>
 </div>
@@ -467,8 +142,8 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <section class="slide" data-label="前期規劃檢核">
 <div class="bg-[#1B365D] text-white p-4">
 <span class="text-[11px] font-bold tracking-widest text-amber-300 uppercase">Pre-Trip Planning &amp; Checklist</span>
-<h2 class="font-serif-jp text-xl font-black mt-0.5">旅遊前期規劃注意事項 ＆ 檢核表</h2>
-<p class="text-xs text-slate-200 mt-1">點擊打勾自動儲存並同步給同行親友｜按時間軸分階段完成準備</p>
+<h2 class="font-serif-jp text-xl font-black mt-0.5">旅遊前期規劃 ＆ 行前檢核表</h2>
+<p class="text-xs text-slate-200 mt-1">點選項目即可打勾自動儲存｜設定雲端同步後同行親友會即時更新</p>
 <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-white/10 rounded-xl px-3 py-2 text-xs">
   <span class="js-sync-status font-bold text-amber-200">⚪ 本機模式（尚未設定雲端網址）</span>
   <div class="flex items-center gap-1.5">
@@ -495,7 +170,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
     <button type="button" onclick="saveGasConfig()" class="flex-1 py-2 rounded-xl bg-[#1B365D] text-white font-black">儲存並立即同步</button>
     <button type="button" onclick="clearGasConfig()" class="px-3 py-2 rounded-xl bg-stone-100 text-slate-600 font-bold">清除</button>
   </div>
-  <p class="text-[11px] text-slate-500 leading-relaxed">提示：部署 <code class="bg-stone-100 px-1 rounded">gas/Code.gs</code> 後貼上網址即可測試；若將網址寫入 <code class="bg-stone-100 px-1 rounded">index.html</code> 的 <code class="bg-stone-100 px-1 rounded">DEFAULT_GAS_URL</code>，所有旅伴開啟網頁就會自動連線。</p>
+  <p class="text-[11px] text-slate-500 leading-relaxed">提示：部署 <code class="bg-stone-100 px-1 rounded">gas/Code.gs</code> 後貼上網址並按「儲存並立即同步」即可啟用；若主辦人已於 <code class="bg-stone-100 px-1 rounded">assets/js/sync.js</code> 寫入預設網址，所有旅伴開啟網頁即會自動連線。</p>
 </div>
 <div class="p-4 space-y-3" id="checklist-container">
 <!-- 階段一：出發前 3~4 週（前期規劃重點） -->
@@ -509,7 +184,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <p class="text-xs text-slate-600 mt-1 leading-relaxed">
                 • <strong>D1 晚餐（2/25 週四）</strong>：佐賀牛名店「季樂（Kira）本店」<br/>
                 • <strong>D4 晚餐（2/28 週日）</strong>：宮崎牛名店「橘通 ミヤチク（Miyachiku）」<br/>
-                連假與週末日本當地聚餐多，務必提前 3～4 週透過官網或 TableCheck 訂位。
+                連假與週末日本當地聚餐多，務必提前 3～4 週透過官網或 TableCheck 訂位，並將訂位編號記在第 10 頁「共用筆記」。
               </p>
 </div>
 </div>
@@ -521,7 +196,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div>
 <div class="check-title text-sm font-black text-slate-900">線上預購「豪斯登堡 1 日護照」電子票</div>
 <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                於 Klook / KKday 購票刷 QR Code 入園省排隊。<strong>已包含 EVA 8K 設施</strong>，無需額外購票或抽整理券；若怕人多可評估加購 Express Pass。
+                於 Klook / KKday 購票，現場刷 QR Code 入園省排隊。<strong>已包含 EVA 8K 設施</strong>，無需額外購票或抽整理券；若擔心排隊可評估加購 Express Pass。
               </p>
 </div>
 </div>
@@ -533,7 +208,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div>
 <div class="check-title text-sm font-black text-slate-900">行前說明會確認最終飯店名單 ＆ 旅平險</div>
 <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                出發前 3～7 天取得說明會資料，確認 D1 住<strong>佐賀站前</strong>還是<strong>鳥栖</strong>（影響 D2 早上搭車時間），並加保含海外突發疾病與班機延誤之旅平險。
+                出發前 3～7 天取得行前說明會資料，確認 D1 住<strong>佐賀站前</strong>還是<strong>鳥栖</strong>（會影響 D2 早上搭車時間），並加保含海外突發疾病與班機延誤的旅平險。
               </p>
 </div>
 </div>
@@ -547,7 +222,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div>
 <div class="check-title text-sm font-black text-slate-900">填寫 Visit Japan Web ＆ 下載乘換案內 App</div>
 <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                完成 VJW 並截圖海關 QR Code；購買日本漫遊/eSIM（D2 查車班極需網路）；下載「<strong>Yahoo! 乗換案內</strong>」與 PayPay/Google 翻譯。
+                完成 VJW 登錄並截圖海關 QR Code；購買日本漫遊／eSIM（D2 查車班必備）；先下載「<strong>Yahoo! 乗換案內</strong>」、PayPay 與 Google 翻譯。
               </p>
 </div>
 </div>
@@ -559,7 +234,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div>
 <div class="check-title text-sm font-black text-slate-900">筆記：D1 抵達佐賀站先買「JR 特急來回票」</div>
 <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                手機綁定 Suica 無法直接搭 JR 特急！D1 抵達佐賀站時，先用綠色窗口或售票機買好「<strong>佐賀 ⇄ ハウステンボス 自由席來回票</strong>」。
+                手機綁定 Suica 無法直接搭 JR 特急！D1 抵達佐賀站時，先到綠色窗口或售票機買好「<strong>佐賀 ⇄ ハウステンボス（豪斯登堡）自由席來回票</strong>」，省去 D2 早上排隊風險。
               </p>
 </div>
 </div>
@@ -573,7 +248,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div>
 <div class="check-title text-sm font-black text-slate-900">洋蔥式保暖衣物、防滑鞋與日幣百元硬幣</div>
 <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                2月底九州 <strong>4°C～13°C</strong>（阿蘇與高千穗 <strong>0°C～5°C</strong>）：備發熱衣、羽絨外套、毛帽手套、<strong>防滑運動鞋</strong>與輕便雨衣；另備足額日幣現金（含領隊小費 NT$1,500）與 ¥100 硬幣轉扭蛋。
+                2 月底九州約 <strong>4°C～13°C</strong>（阿蘇與高千穗低至 <strong>0°C～5°C</strong>）：必備發熱衣、羽絨外套、毛帽手套、<strong>防滑運動鞋</strong>與輕便雨衣；另備日幣現金（含領隊小費 NT$1,500）及 ¥100 硬幣轉扭蛋。
               </p>
 </div>
 </div>
@@ -584,8 +259,8 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <section class="slide" data-label="D1 佐賀・武雄">
 <div class="bg-[#1B365D] text-white px-4 py-3.5">
 <div class="flex items-center justify-between">
-<span class="text-xs font-black text-amber-300">DAY 1 • 2/25 (週四)</span>
-<span class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full">連住2晚免收行李</span>
+<span class="text-xs font-black text-amber-300">DAY 1 • 2/25（週四）</span>
+<span class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full">連住 2 晚免收行李</span>
 </div>
 <h2 class="font-serif-jp text-lg font-black mt-0.5">佐賀抵達 → 御船山樂園 → 武雄溫泉</h2>
 </div>
@@ -614,7 +289,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <img alt="佐賀・早春庭園" data-retried="0" data-search="Kyushu Japan scenic attraction" decoding="async" fetchpriority="auto" loading="lazy" onerror="galleryImageError(this)" onload="this.classList.add('is-loaded')" src="assets/photos/505b90b49590a6f4.webp"/>
 <div class="gallery-fallback">📷<br/>佐賀・早春庭園<br/><small>照片暫時無法載入</small></div>
 <div class="gallery-caption">佐賀・早春庭園<span class="gallery-credit">Wikimedia Commons｜點擊放大</span></div>
-</div></div><div class="travel-note"><h3>📌 D1｜移動與現場提醒</h3><div class="note-grid"><div class="note-item"><strong>交通節奏</strong>佐賀機場入境、取車／接駁與領行李都要預留緩衝；導航目的地建議輸入日文正式名稱，並先確認停車場入口。</div><div class="note-item"><strong>御船山樂園</strong>園區步道有坡度與碎石路，穿好走、防滑的鞋；雨後留意濕滑。花況、夜間活動與開園時間依當日公告，不要只依舊照片判斷。</div><div class="note-item"><strong>武雄溫泉</strong>泡湯前先確認毛巾、置物櫃與入浴規則；公共浴場通常需自備或購買毛巾，刺青規定及營業時間先查官方公告。</div><div class="note-item"><strong>佐賀在地味</strong>可留意佐賀牛、嬉野茶、溫泉湯豆腐與小城羊羹；熱門牛肉餐廳建議事先訂位，連假當天不要把晚餐安排得太緊。</div></div></div>
+</div></div><div class="travel-note"><h3>📌 D1｜移動與現場提醒</h3><div class="note-grid"><div class="note-item"><strong>通關與搭車</strong>佐賀機場入境與領行李需預留緩衝，跟隨領隊指示搭專車，記得先拍下車牌與確認集合點。</div><div class="note-item"><strong>御船山樂園</strong>園區步道有坡度與碎石路，請穿好走、防滑的鞋；雨後留意濕滑。花況與開放時間以當日現場公告為準。</div><div class="note-item"><strong>武雄溫泉</strong>參觀樓門免門票；若想現場泡湯，公共浴場多需自備或購買毛巾，刺青與入場規定請依現場公告。</div><div class="note-item"><strong>佐賀在地味</strong>可留意佐賀牛、嬉野茶、溫泉湯豆腐與小城羊羹；熱門和牛餐廳務必提前訂位，避免連假客滿。</div></div></div>
 <!-- 資訊塊 1：景點流程圖與相對位置圖 -->
 <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-3">
 <div class="flex items-center justify-between">
@@ -645,7 +320,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div class="space-y-2.5 text-xs pt-1">
 <div class="flow-step">
 <div class="flow-dot bg-[#1B365D]"></div>
-<div class="font-black text-slate-900">10:35 抵達佐賀空港 ➔ 專車前往武雄（約 45 分鐘）</div>
+<div class="font-black text-slate-900">10:35 抵達佐賀機場 ➔ 專車前往武雄（約 45 分鐘）</div>
 <p class="text-slate-600 mt-0.5">07:10 桃園起飛，通關後搭旅遊巴士前往武雄市區。</p>
 </div>
 <div class="flow-step">
@@ -691,7 +366,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
             </p>
 </div>
 <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
-<div class="font-black text-rose-950">⚠️ 鳥栖 ANA 假日酒店（ANA Crowne Plaza Tosu）</div>
+<div class="font-black text-rose-950">⚠️ 鳥栖 ANA 皇冠假日飯店（ANA Crowne Plaza Tosu）</div>
 <p class="text-rose-900 mt-0.5 leading-relaxed">
               國際連鎖品牌、房間較寬敞安靜，但<strong>不在車站旁</strong>（無大浴場）。若住此間，D2 早上需請櫃檯叫計程車至 JR 鳥栖站（車程約 10 分鐘）。
             </p>
@@ -710,7 +385,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 </div>
 <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
 <strong class="text-slate-900">2. 佐賀拉麵｜いちげん / 車站美食街</strong>
-<p class="text-slate-700 mt-0.5">特色為溫潤豚骨湯頭加入「生蛋黃」與有明海産烤海苔，口感滑順不死鹹。</p>
+<p class="text-slate-700 mt-0.5">特色為溫潤豚骨湯頭加入「生蛋黃」與有明海產烤海苔，口感滑順不死鹹。</p>
 </div>
 <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
 <strong class="text-slate-900">3. 西西里飯（シシリアンライス）＆ 嬉野溫泉湯豆腐</strong>
@@ -731,7 +406,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div class="absolute inset-0 bg-gradient-to-t from-[#1B365D] via-[#1B365D]/40 to-transparent"></div>
 <div class="absolute bottom-3 left-4 right-4 text-white">
 <span class="inline-block bg-purple-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full mb-1">全日自由活動 • 2026新開幕 EVA 8K</span>
-<h2 class="font-serif-jp text-lg font-black">Day 2 (2/26 週五) 豪斯登堡精準車次攻略</h2>
+<h2 class="font-serif-jp text-lg font-black">Day 2（2/26 週五）豪斯登堡精準車次攻略</h2>
 </div>
 </div>
 <div class="p-4 space-y-3.5">
@@ -754,7 +429,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <img alt="豪斯登堡・夜間燈光" data-retried="0" data-search="Huis Ten Bosch Nagasaki Japan" decoding="async" fetchpriority="auto" loading="lazy" onerror="galleryImageError(this)" onload="this.classList.add('is-loaded')" src="assets/photos/9b0802801b57b5eb.webp"/>
 <div class="gallery-fallback">📷<br/>豪斯登堡・夜間燈光<br/><small>照片暫時無法載入</small></div>
 <div class="gallery-caption">豪斯登堡・夜間燈光<span class="gallery-credit">Wikimedia Commons｜點擊放大</span></div>
-</div></div><div class="travel-note"><h3>📌 D2｜豪斯登堡一日攻略</h3><div class="note-grid"><div class="note-item"><strong>入園與排隊</strong>先確認門票是否含指定設施、EVA活動是否需另行預約／整理券；入園後先處理限時或熱門設施，再安排拍照與散步。</div><div class="note-item"><strong>步行與天候</strong>園區範圍大，建議穿舒適鞋、帶行動電源與雨具；海風與夜間體感溫度可能偏低，日落後加一層外套。</div><div class="note-item"><strong>返程風險</strong>回程車次與末班交通請以當日官方時刻表為準；大型活動散場會增加步行與排隊時間，至少預留一班車的緩衝。</div><div class="note-item local-food"><strong>長崎特色</strong>可留意長崎蛋糕（カステラ）、佐世保漢堡、檸檬牛奶甜點；豪斯登堡園區餐飲價格通常較市區高，可先決定正餐與點心預算。</div></div></div>
+</div></div><div class="travel-note"><h3>📌 D2｜豪斯登堡一日攻略</h3><div class="note-grid"><div class="note-item"><strong>入園與動線</strong>1 日護照已含 EVA 8K，出發前再確認當日開園時間與營運狀態；入園後先衝熱門設施，再安排拍照與散步。</div><div class="note-item"><strong>步行與保暖</strong>園區腹地廣大，建議穿好走的鞋、備行動電源與雨具；海風與夜間體感溫度偏低，日落後記得加外套。</div><div class="note-item"><strong>返程緩衝</strong>回程車次與末班車以當日 JR 官方時刻表為準；夜間燈光秀散場人潮多，建議至少預留一班車的緩衝。</div><div class="note-item local-food"><strong>長崎特色</strong>可留意長崎蛋糕（カステラ）、佐世保漢堡與檸檬牛排；園內餐飲價格較市區高，建議 19:30 前先在園內用完晚餐。</div></div></div>
 <!-- 早上出發與回程班次時刻表 -->
 <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-2.5 text-xs">
 <div class="flex items-center justify-between">
@@ -785,10 +460,10 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
               • <strong>方案 A（直達免轉車・最推薦）</strong>：搭 JR 特急「豪斯登堡號」<br/>
               　<strong class="text-sm text-[#1B365D]">09:20 佐賀站出發 ➔ 10:22 抵達豪斯登堡站</strong>（62 分鐘）<br/>
               • <strong>方案 B（提早排隊）</strong>：08:16 佐賀搭特急綠號 ➔ 09:08 早岐站轉大村線 ➔ <strong>09:15 抵達</strong>。<br/>
-              • <strong>住鳥栖 ANA 假日注意</strong>：07:45 搭計程車至 JR 鳥栖站，搭 <strong>08:45 鳥栖發車</strong>之直達特急（會經佐賀站一車到底）。
+              • <strong>住鳥栖 ANA 皇冠假日飯店注意</strong>：07:45 搭計程車至 JR 鳥栖站，搭 <strong>08:45 鳥栖發車</strong>之直達特急（會經佐賀站一車到底）。
             </p>
 <div class="bg-white text-[#C84B31] font-bold p-2 rounded-lg border border-rose-200">
-              ⚠️ 乘車防呆：直達車在「早岐站」會拆分車廂！務必上標示『ハウステンボス』的 1～4 號車廂，坐錯會被載往佐世保！
+              ⚠️ 乘車防呆：直達車在「早岐站」會拆分車廂！務必上標示「ハウステンボス」的 1～4 號車廂，坐錯會被載往佐世保！（當日請以 Yahoo! 乗換案內即時班次為準）
             </div>
 </div>
 <!-- 回程時機與班次 -->
@@ -808,7 +483,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <span class="text-[10px] font-bold bg-purple-100 text-purple-900 px-2 py-0.5 rounded-full">免抽整理券</span>
 </div>
 <div class="space-y-1.5 text-slate-700 leading-relaxed">
-<div><strong class="text-purple-900">10:15 – 11:00｜一入園直衝 EVANGELION THE RIDE - 8K -</strong>：位於「娛樂設施城」，體驗約 30 分鐘；出口必逛限定店「Vondel」與「NERV 佐世保支部移動餐車」。</div>
+<div><strong class="text-purple-900">10:00 – 11:00（依抵達班次調整）｜一入園直衝 EVANGELION THE RIDE - 8K -</strong>：位於「娛樂設施城」，體驗約 30 分鐘；出口必逛限定店「Vondel」與「NERV 佐世保支部移動餐車」。</div>
 <div class="border-t border-stone-100 pt-1"><strong class="text-slate-900">11:00 – 12:15｜花朵道路 ＆ 娛樂設施城</strong>：拍 70 萬株鬱金香與三大風車、玩光之幻想城。</div>
 <div class="border-t border-stone-100 pt-1"><strong class="text-slate-900">12:15 – 17:30｜高塔城午餐 ➔ 港口城遊船 ➔ 阿姆斯特丹城</strong>：17:00 前登德姆特倫高塔看黃昏亮燈。</div>
 </div>
@@ -822,7 +497,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
             若當日遇大雨或不想長途搭車，可改往集結約 170 間日系與國際品牌的<strong>鳥栖 Outlet</strong>：<br/>
             • <strong>從佐賀站出發</strong>：搭 JR 長崎本線至「鳥栖站」（約 20 分鐘），轉乘路線巴士約 15 分鐘直達（單程總計約 40 分鐘）。<br/>
             • <strong>從鳥栖飯店出發</strong>：搭路線巴士或計程車僅 <strong>10～15 分鐘</strong>。<br/>
-            • <strong>省錢貼士</strong>：先至服務中心（Information）出示護照領取外國人專屬折扣券，指定店鋪滿 ¥5,000（未稅）可享免稅。
+            • <strong>省錢小撇步</strong>：先至服務中心（Information）出示護照領取外國人專屬折扣券，指定店舖滿 ¥5,000（未稅）可享免稅。
           </p>
 </div>
 </div>
@@ -830,7 +505,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <!-- ==================== SLIDE 5: DAY 3 景點流程與自理午餐 ==================== -->
 <section class="slide" data-label="D3 太宰府・熊本">
 <div class="bg-[#1B365D] text-white px-4 py-3.5">
-<span class="text-xs font-black text-amber-300">DAY 3 • 2/27 (週六)</span>
+<span class="text-xs font-black text-amber-300">DAY 3 • 2/27（週六）</span>
 <h2 class="font-serif-jp text-lg font-black mt-0.5">太宰府天滿宮 → 柳川遊船 → 熊本城</h2>
 </div>
 <div class="p-4 space-y-3.5">
@@ -858,7 +533,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <img alt="熊本城・石垣與城郭" data-retried="0" data-search="Kumamoto Castle Japan" decoding="async" fetchpriority="auto" loading="lazy" onerror="galleryImageError(this)" onload="this.classList.add('is-loaded')" src="assets/photos/3f095de6bc423730.webp"/>
 <div class="gallery-fallback">📷<br/>熊本城・石垣與城郭<br/><small>照片暫時無法載入</small></div>
 <div class="gallery-caption">熊本城・石垣與城郭<span class="gallery-credit">Wikimedia Commons｜點擊放大</span></div>
-</div></div><div class="travel-note"><h3>📌 D3｜太宰府、柳川、熊本提醒</h3><div class="note-grid"><div class="note-item"><strong>人潮與時間</strong>週末太宰府參道與天滿宮周邊容易擁擠；先確認停車／接駁點，集合時約定明確地標，避免在人潮中找人。</div><div class="note-item"><strong>柳川遊船</strong>船班可能受天候、水位與營運安排影響；確認乘船處、最後一班與是否需現場排隊，船上注意保暖及防水收納。</div><div class="note-item"><strong>熊本城</strong>城內有階梯與戶外步行，穿好走的鞋；部分區域可能因修復工程調整開放範圍，當天依現場公告。</div><div class="note-item local-food"><strong>熊本與太宰府美食</strong>太宰府可試梅枝餅；柳川代表料理是鰻魚蒸籠飯；熊本可留意辛子蓮藕、赤牛與熊本拉麵，生食馬肉（馬刺し）依個人飲食習慣選擇。</div></div></div>
+</div></div><div class="travel-note"><h3>📌 D3｜太宰府、柳川、熊本提醒</h3><div class="note-grid"><div class="note-item"><strong>人潮與集合</strong>週六太宰府參道與天滿宮人潮眾多，下車先記下遊覽車停靠處與領隊集合地標，避免在人潮中走散。</div><div class="note-item"><strong>柳川遊船</strong>船班受天候與水位影響；乘船時水上風勢較涼，建議穿保暖外套並將手機、相機做好防水收納。</div><div class="note-item"><strong>熊本城</strong>城內有階梯與戶外步行路段，請穿好走的鞋；部分區域可能因修復工程調整開放範圍，依現場動線指示參觀。</div><div class="note-item local-food"><strong>沿途美食</strong>太宰府必吃現烤梅枝餅；柳川名產為鰻魚蒸籠飯；熊本可留意辛子蓮藕、赤牛與熊本拉麵，生食馬肉（馬刺し）依個人習慣斟酌。</div></div></div>
 <!-- 雙景點實景照片 -->
 <div class="grid grid-cols-2 gap-2.5">
 <div class="photo-box h-32 rounded-2xl shadow-sm">
@@ -914,7 +589,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div class="flow-step">
 <div class="flow-dot bg-[#0369A1]"></div>
 <div class="font-black text-slate-900">3. 柳川遊船（車程約 50 分鐘／乘船約 30～40 分鐘）</div>
-<p class="text-slate-600 mt-0.5">搭乘傳統「どんこ船」沿護城河順流而下，聆聽船夫吟唱民謠、欣賞兩岸垂柳與紅磚倉庫。</p>
+<p class="text-slate-600 mt-0.5">搭乘傳統平底搖櫓船「どんこ船」沿護城河順流而下，聆聽船夫吟唱民謠、欣賞兩岸垂柳與紅磚倉庫。</p>
 </div>
 <div class="flow-step">
 <div class="flow-dot bg-[#2D5A27]"></div>
@@ -942,7 +617,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div class="font-black text-amber-950">✨ 太宰府參道推薦美食（出餐快、好拍照）</div>
 <p class="text-amber-900 leading-relaxed">
               • <strong>一蘭拉麵 太宰府參道店</strong>：全日本唯一使用五角形「合格」拉麵碗，湯頭順口、翻桌率高。<br/>
-              • <strong>現烤梅枝餅（推薦「かさの家」）</strong>：外皮微脆、內餡紅豆綿密不膩，熱騰騰吃最美味（約 ¥150/個）。<br/>
+              • <strong>現烤梅枝餅（推薦「かさの家」）</strong>：外皮微脆、內餡紅豆綿密不膩，熱騰騰吃最美味（約 ¥150～¥180／個）。<br/>
               • <strong>明太子茶泡飯 / 九州地雞烏龍麵</strong>：參道兩旁有多間老字號茶屋，暖胃又快速。
             </p>
 </div>
@@ -970,7 +645,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <img alt="阿蘇・草原景觀" data-retried="0" data-search="Mount Aso Daikanbo Kusasenri Japan" decoding="async" fetchpriority="auto" loading="lazy" onerror="galleryImageError(this)" onload="this.classList.add('is-loaded')" src="assets/photos/c9a56d55dae86e9c.webp"/>
 <div class="gallery-fallback">📷<br/>阿蘇・草原景觀<br/><small>照片暫時無法載入</small></div>
 <div class="gallery-caption">阿蘇・草原景觀<span class="gallery-credit">Wikimedia Commons｜點擊放大</span></div>
-</div></div><div class="travel-note"><h3>📌 D3住宿備案｜入住前確認</h3><div class="note-grid"><div class="note-item"><strong>先確認入住條件</strong>確認飯店地址、晚餐最晚報到時間、是否含晚餐／早餐、停車費與入住截止時間；若行程延誤，提早聯絡飯店。</div><div class="note-item"><strong>溫泉禮儀</strong>進浴池前先沖洗身體，毛巾不要放入池中；有紋身、兒童同行或需要無障礙設施時，先向飯店確認規定。</div><div class="note-item"><strong>山區備品</strong>阿蘇一帶夜晚可能比市區冷，準備外套；山區加油站與便利商店較分散，離開市區前補足燃油、飲水與零食。</div><div class="note-item local-food"><strong>住宿周邊特色</strong>可留意阿蘇赤牛、阿蘇高原乳製品、馬肉料理與地元野菜；若飯店是一泊二食，先確認晚餐時間，避免外出用餐錯過供餐。</div></div></div>
+</div></div><div class="travel-note"><h3>📌 D3 溫泉住宿｜入住與泡湯提醒</h3><div class="note-grid"><div class="note-item"><strong>入住與供餐</strong>抵飯店後先確認晚餐入場時間、大浴場開放時段與隔日集合時間，避免錯過一泊二食供餐或泡湯。</div><div class="note-item"><strong>溫泉禮儀</strong>入浴池前務必先沖洗身體，毛巾不可浸入池水；有刺青、兒童同行或需無障礙設施時，請先向櫃檯確認規定。</div><div class="note-item"><strong>山區備品</strong>阿蘇與山區夜晚氣溫偏低，備好保暖外套；飯店周邊便利商店較分散，離開市區前可先買好飲水與宵夜零食。</div><div class="note-item local-food"><strong>在地特色</strong>飯店晚餐常提供阿蘇赤牛料理、阿蘇高原乳製品、馬肉與在地時蔬；若有喜歡也可於大廳伴手禮店逛逛。</div></div></div>
 <!-- 實景照片雙拼（龜之井阿蘇 / 阿蘇外輪山溫泉景觀） -->
 <div class="grid grid-cols-2 gap-2.5">
 <div class="photo-box h-28 rounded-2xl shadow-sm">
@@ -1022,7 +697,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <!-- 大浴場特色與樓層位置速查表 -->
 <div class="grid grid-cols-1 gap-2 text-xs">
 <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
-<div class="font-black text-emerald-950">1. 龜之井酒店 阿蘇公園度假村（原：阿蘇格蘭／阿蘇之司）</div>
+<div class="font-black text-emerald-950">1. 龜之井飯店 阿蘇公園度假村（原：阿蘇格蘭／阿蘇之司）</div>
 <p class="text-emerald-900 mt-0.5 leading-relaxed">
                 • <strong>兩者為同一間飯店</strong>！2024 年 12 月品牌重塑並翻新部分客房與餐廳，名單中硬體最新。<br/>
                 • <strong>大浴場位置</strong>：本館 1F 天然溫泉大浴場＋露天風呂，浴池寬敞並設有三溫暖。
@@ -1049,13 +724,13 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200">
 <div class="font-black text-rose-950">5. SEKIA 度假飯店（南關町・歐風城堡外觀）</div>
 <p class="text-rose-900 mt-0.5 leading-relaxed">
-                • <strong>大浴場特色</strong>：1997 年開業、客房坪數大（26㎡以上），設有天然溫泉「<strong>風之湯</strong>」與森林露天風呂，唯位置偏北、D4 早上需提早出發拉車。
+                • <strong>大浴場特色</strong>：1997 年開業、客房坪數大（26㎡／約 8 坪以上），設有天然溫泉「<strong>風之湯</strong>」與森林露天風呂，唯位置偏北、D4 早上需提早出發拉車。
               </p>
 </div>
 </div>
 <!-- 晚餐內容說明 -->
 <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-950">
-<strong>🥩 晚餐提示</strong>：主打熊本鄉土料理（辛子蓮根、太平燕、赤牛咖哩）與現煎日本國產牛排／烤牛肉，<strong>無</strong>常駐黑毛和牛或松葉蟹腳吃到飽（可現場自費加點阿蘇赤牛排）。
+<strong>🥩 晚餐提示</strong>：主打熊本鄉土料理（辛子蓮藕、太平燕、赤牛咖哩）與現煎日本國產牛排／烤牛肉，<strong>無</strong>常駐黑毛和牛或松葉蟹腳吃到飽（可現場自費加點阿蘇赤牛排）。
           </div>
 </div>
 </div>
@@ -1063,7 +738,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <!-- ==================== SLIDE 7: DAY 4 高千穗峽・十字海與宮崎市晚餐 ==================== -->
 <section class="slide" data-label="D4 高千穗・宮崎">
 <div class="bg-[#1B365D] text-white px-4 py-3.5">
-<span class="text-xs font-black text-amber-300">DAY 4 • 2/28 (週日)</span>
+<span class="text-xs font-black text-amber-300">DAY 4 • 2/28（週日）</span>
 <h2 class="font-serif-jp text-lg font-black mt-0.5">高千穗峽 → 日向十字海・馬背 → 宮崎市</h2>
 </div>
 <div class="p-4 space-y-3.5">
@@ -1095,7 +770,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div aria-label="放大照片：日南・鵜戶神宮" class="gallery-card" onclick="openPhotoGallery(this)" onkeydown="if(event.key==='Enter')openPhotoGallery(this)" role="button" tabindex="0">
 <img alt="日南・鵜戶神宮" data-retried="0" data-search="Kyushu Japan scenic attraction" decoding="async" fetchpriority="auto" loading="lazy" onerror="galleryImageError(this)" onload="this.classList.add('is-loaded')" src="assets/photos/d82187df905a6c0a.webp"/>
 <div class="gallery-fallback">📷<br/>日南・鵜戶神宮<br/><small>照片暫時無法載入</small></div>
-<div class="gallery-caption">日南・鵜戶神宮<span class="gallery-credit">Wikimedia Commons｜點擊放大</span></div></div></div><div class="travel-note"><h3>📌 D4｜高千穗峽與日向海岸提醒</h3><div class="note-grid"><div class="note-item"><strong>高千穗峽</strong>划船受水位、風雨與安全管制影響，不能保證現場一定能租到船；若船票是重點，出發前確認官方預約與取消規則。</div><div class="note-item"><strong>步道與停車</strong>峽谷步道、觀景台及馬背周邊可能有階梯、坡道與狹窄路段；假日停車可能排隊，預留步行及轉場時間。</div><div class="note-item"><strong>海岸安全</strong>日向馬背為海蝕地形，風大時避免靠近懸崖邊緣；不要跨越護欄，雨後岩面濕滑，依現場封閉指示行動。</div><div class="note-item local-food"><strong>宮崎特色</strong>宮崎名物包括雞南蠻、宮崎牛、炭烤地雞、芒果與日向夏；雞南蠻是當地代表料理，想吃名店建議避開尖峰或先訂位。</div></div></div>
+<div class="gallery-caption">日南・鵜戶神宮<span class="gallery-credit">Wikimedia Commons｜點擊放大</span></div></div></div><div class="travel-note"><h3>📌 D4｜高千穗峽與日向海岸提醒</h3><div class="note-grid"><div class="note-item"><strong>高千穗峽</strong>手划小船受水位、風雨與安全管制影響，跟團停留時間有限亦無法保證划船；沿步道賞真名井瀑布同樣壯觀。</div><div class="note-item"><strong>步道與集合</strong>峽谷步道、觀景台及馬背周邊多階梯與坡道；週日遊客較多，下車請先記清遊覽車位置並預留步行往返時間。</div><div class="note-item"><strong>海岸安全</strong>日向馬背為海蝕斷崖，風大時切勿靠近懸崖邊緣或跨越護欄；雨後岩面濕滑，請務必依現場指示行走。</div><div class="note-item local-food"><strong>宮崎特色</strong>必吃南蠻炸雞、宮崎牛、炭烤地雞、芒果甜點與日向夏；熱門餐廳週日晚間容易客滿，建議提早訂位或避開尖峰。</div></div></div>
 <!-- 雙實景照 -->
 <div class="grid grid-cols-2 gap-2.5">
 <div class="photo-box h-32 rounded-2xl shadow-sm">
@@ -1166,7 +841,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-2 text-xs">
 <h3 class="text-sm font-black text-[#C84B31]">🔥 資訊塊 2：最後採買黃金點 ＆ 宮崎市區晚餐推薦</h3>
 <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950">
-<strong>⚠️ 採買黃金提醒</strong>：D5 返台之<strong>宮崎機場規模極小</strong>，免稅店僅有基本點心與煙酒，<strong>所有藥妝、零食、電器與地酒請務必在今天（AEON 宮崎或橘通藥妝店）全部買齊！</strong>
+<strong>⚠️ 採買黃金提醒</strong>：D5 返台之<strong>宮崎機場規模極小</strong>，免稅店僅有基本點心與菸酒，<strong>所有藥妝、零食、電器與地酒請務必在今天（AEON 宮崎或橘通藥妝店）全部買齊！</strong>
 </div>
 <div class="space-y-1.5 text-slate-700 leading-relaxed pt-1">
 <div><strong class="text-slate-900">1. 宮崎牛鐵板燒／燒肉｜ミヤチク（Miyachiku）橘通店</strong>：多次奪得日本和牛奧運冠軍的頂級宮崎牛（建議預約）。</div>
@@ -1218,7 +893,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <!-- 中間 South Mall -->
 <rect fill="#FEF2F2" height="82" rx="10" stroke="#C84B31" stroke-width="1.5" width="102" x="122" y="15"></rect>
 <text fill="#C84B31" font-size="10" font-weight="900" x="132" y="33">South Mall 1F</text>
-<text fill="#7F1D1D" font-size="8.5" x="132" y="48">• UNIQLO 優衣庫</text>
+<text fill="#7F1D1D" font-size="8.5" x="132" y="48">• UNIQLO</text>
 <text fill="#7F1D1D" font-size="8.5" x="132" y="61">• H&amp;M</text>
 <text fill="#7F1D1D" font-size="8.5" x="132" y="74">• DAISO 大創</text>
 <text fill="#7F1D1D" font-size="8.5" x="132" y="87">• Standard Products</text>
@@ -1235,7 +910,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <p class="text-slate-700 leading-relaxed">
               • <strong>藥妝＆日用品</strong>：<strong>AEON 藥妝區（1F 東側）</strong>、<strong>Color Studio（North 1F）</strong>，記得先出示導遊發的 92 折券再辦理免稅結帳。<br/>
               • <strong>服飾＆生活</strong>：<strong>UNIQLO、GU、MUJI 無印良品、Standard Products（大創質感副牌）</strong>集中於 1F 動線兩側。<br/>
-              • <strong>餐飲小憩</strong>：1F 美食街有「廻転寿司 まどか」、「宮崎牛燒肉」與星巴克。
+              • <strong>餐飲小憩</strong>：1F 美食街有「廻転寿司 まどか（迴轉壽司）」、「宮崎牛燒肉」與星巴克。
             </p>
 </div>
 </div>
@@ -1246,7 +921,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <rect fill="#EFF6FF" height="82" rx="10" stroke="#1B365D" stroke-width="1.5" width="105" x="10" y="15"></rect>
 <text fill="#1B365D" font-size="10" font-weight="900" x="20" y="33">North Mall 2F</text>
 <text fill="#1E3A8A" font-size="8.5" x="20" y="48">• Food Forest美食廣場</text>
-<text fill="#1E3A8A" font-size="8.5" x="20" y="61">• 3COINS+plus 百元店</text>
+<text fill="#1E3A8A" font-size="8.5" x="20" y="61">• 3COINS+plus 雜貨</text>
 <text fill="#1E3A8A" font-size="8.5" x="20" y="74">• ABC-MART 鞋店</text>
 <text fill="#1E3A8A" font-size="8.5" x="20" y="87">• 玩具反斗城</text>
 <!-- 中間 South Mall 2F -->
@@ -1269,7 +944,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <p class="text-slate-700 leading-relaxed">
               • <strong>ガチャガチャの森（扭蛋之森）</strong>：2024 年底全新改裝，設置數百台最新萬代動漫、EVA、吉伊卡哇與精密模型扭蛋，館內換幣機充足。<br/>
               • <strong>Loft ＆ 橡子共和國</strong>：文具美妝控必逛 Loft；吉卜力粉絲可直奔橡子共和國（どんぐり共和国）。<br/>
-              • <strong>沿途其他扭蛋備註</strong>：若 D1-D2 住佐賀站前可逛「#C-pla Mallage 佐賀（850台）」；住鳥栖可逛「萬代扭蛋百貨 TSUTAYA 鳥栖店」。
+              • <strong>沿途其他扭蛋備註</strong>：若 D1–D2 住佐賀站前可逛「#C-pla Mallage 佐賀（850 台）」；住鳥栖可逛「萬代扭蛋百貨 TSUTAYA 鳥栖店」。
             </p>
 </div>
 </div>
@@ -1288,7 +963,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <!-- ==================== SLIDE 9: DAY 5 返台流程與打包速查卡 ==================== -->
 <section class="slide" data-label="D5 返台與打包">
 <div class="bg-[#1B365D] text-white p-4">
-<span class="text-xs font-black text-amber-300">DAY 5 • 3/01 (週一) • 平安賦歸</span>
+<span class="text-xs font-black text-amber-300">DAY 5 • 3/01（週一）• 平安賦歸</span>
 <h2 class="font-serif-jp text-xl font-black mt-0.5">宮崎機場返台流程 ＆ 行李免稅規範</h2>
 </div>
 <div class="p-4 space-y-3.5">
@@ -1307,7 +982,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 </div>
 <div class="flow-step">
 <div class="flow-dot bg-[#C84B31]"></div>
-<div class="font-black text-slate-900">10:20 宮崎機場起飛（IT743）➔ 11:50 抵達桃園機場</div>
+<div class="font-black text-slate-900">10:20 宮崎機場起飛（IT743）➔ 11:50 抵達桃園機場（台灣時間）</div>
 <p class="text-slate-600 mt-0.5">結束充實的九州五日縱貫之旅！</p>
 </div>
 </div>
@@ -1316,22 +991,22 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <h3 class="text-sm font-black text-[#C84B31]">🧳 戰利品打包與台灣入境免稅額度</h3>
 <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 leading-relaxed">
 <strong>1. 酒類免稅額度（每人 1.5 公升）</strong><br/>
-            每位成年旅客可免稅攜帶 <strong>1.5 公升</strong>酒類入境（剛好可帶 <strong>2 瓶 720ml</strong> 清酒或燒酎），結帳時請店員包氣泡紙，放進<strong>託運行李箱中央</strong>並以厚衣物包裹防撞。
+            每位成年旅客（年滿 18 歲）可免稅攜帶 <strong>1.5 公升</strong>酒類入境（剛好可帶 <strong>2 瓶 720ml</strong> 清酒或燒酎），結帳時請店員包氣泡紙，放進<strong>託運行李箱中央</strong>並以厚衣物包裹防撞。
           </div>
 <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 text-slate-700 leading-relaxed">
 <strong>2. 液體與免稅封袋規定</strong><br/>
             • 超過 100ml 之液體（地酒、洗面乳、果凍、布丁）<strong>一律必須託運</strong>，不可手提上機。<br/>
-            • 藥妝店或 AEON 辦理免稅後封裝之透明密封袋，<strong>離開日本前切勿拆封使用</strong>。
+            • 藥妝店或 AEON 辦理免稅後封裝之透明密封袋，<strong>離開日本前切勿拆封使用</strong>。</div><div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 leading-relaxed"><strong>3. 禁帶動植物 ＆ 行動電源規定</strong><br/>• 肉類製品（含地雞肉乾、含肉泡麵、肉鬆）與新鮮水果<strong>嚴禁攜帶入境台灣</strong>，違者將面臨高額罰鍰。<br/>• <strong>行動電源、備用鋰電池一律手提上機</strong>，不可放進託運行李！
           </div>
 </div>
 <!-- 隨身緊急資訊卡 -->
 <div class="bg-slate-900 text-white rounded-2xl p-4 text-xs space-y-1.5">
 <div class="font-black text-amber-300 text-sm">🆘 日本旅遊緊急聯絡速查</div>
 <p class="text-slate-200 leading-relaxed">
-            • <strong>日本報警</strong>：110 ｜ <strong>火警／救護車</strong>：119<br/>
+            • <strong>日本報警</strong>：<strong class="text-amber-300">110</strong> ｜ <strong>火警／救護車</strong>：<strong class="text-amber-300">119</strong><br/>
             • <strong>台北駐福岡經濟文化辦事處（管轄九州全區）</strong>：<br/>
-            　緊急聯絡電話：<strong>090-1922-9740</strong>（日本境內直撥）<br/>
-            • <strong>外交部旅外國人急難救助專線</strong>：+886-800-085-095
+            　緊急聯絡：<strong class="text-amber-300">090-1922-9740</strong>（日本境內直撥，台灣門號撥 <strong class="text-amber-300">+81-90-1922-9740</strong>）<br/>
+            • <strong>外交部旅外國人急難救助專線</strong>：<strong class="text-amber-300">+886-800-085-095</strong><br/>            • <strong>領隊／飯店電話</strong>：出發後可集中記在第 10 頁「共用筆記」，離線也能隨時查閱。
           </p>
 </div>
 </div>
@@ -1341,7 +1016,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <div class="bg-[#1B365D] text-white p-4">
   <span class="text-[11px] font-bold tracking-widest text-amber-300 uppercase">Cloud Sync • Notes &amp; Expenses</span>
   <h2 class="font-serif-jp text-xl font-black mt-0.5">共用筆記 ＆ 旅遊記帳單</h2>
-  <p class="text-xs text-slate-200 mt-1">訂位代號、行程備忘與花費紀錄｜全員即時同步</p>
+  <p class="text-xs text-slate-200 mt-1">先點「⚙️ 設定」填寫暱稱即可與旅伴即時同步｜按「↻ 同步」手動更新最新資料</p>
   <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-white/10 rounded-xl px-3 py-2 text-xs">
     <span class="js-sync-status font-bold text-amber-200">⚪ 本機模式（尚未設定雲端網址）</span>
     <div class="flex items-center gap-1.5">
@@ -1362,7 +1037,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <!-- 分頁一：共用筆記／備註 -->
 <div id="panel-sync-notes" class="p-4 space-y-3">
   <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-2.5 text-xs">
-    <div class="font-black text-[#1B365D]">✏️ 新增共用筆記／備註</div>
+    <div class="font-black text-[#1B365D]">✏️ 新增共用筆記／備註</div><p class="text-[11px] text-slate-500 leading-relaxed">💡 適合集中記錄：餐廳訂位編號、領隊電話、飯店地址、集合時間或代購清單，送出後同行親友都能即時看到。</p>
     <div class="grid grid-cols-2 gap-2">
       <select id="note-category" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-slate-800">
         <option value="訂位確認碼">📌 訂位確認碼</option>
@@ -1410,15 +1085,15 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 
   <!-- 新增記帳表單 -->
   <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-2.5 text-xs">
-    <div class="font-black text-[#1B365D]">🧾 記一筆花費</div>
+    <div class="font-black text-[#1B365D]">🧾 記一筆花費</div><p class="text-[11px] text-slate-500 leading-relaxed">💡 誰先墊錢就填誰為「付款人」，「平分人數」輸入分攤人數，上方會自動依匯率換算台幣並統計每人墊付總額。</p>
     <div class="grid grid-cols-2 gap-2">
       <select id="exp-date" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-slate-800">
         <option value="行前">📅 行前支出</option>
-        <option value="D1 2/25">D1 (2/25 佐賀)</option>
-        <option value="D2 2/26">D2 (2/26 豪斯登堡)</option>
-        <option value="D3 2/27">D3 (2/27 熊本)</option>
-        <option value="D4 2/28">D4 (2/28 宮崎)</option>
-        <option value="D5 3/01">D5 (3/01 返台)</option>
+        <option value="D1 2/25">D1（2/25 四・佐賀）</option>
+        <option value="D2 2/26">D2（2/26 五・豪斯登堡）</option>
+        <option value="D3 2/27">D3（2/27 六・熊本）</option>
+        <option value="D4 2/28">D4（2/28 日・宮崎）</option>
+        <option value="D5 3/01">D5（3/01 一・返台）</option>
       </select>
       <input id="exp-title" type="text" maxlength="60" placeholder="品項（如：季樂和牛、JR車票）" class="px-3 py-2 rounded-xl border border-stone-300 text-xs"/>
     </div>
@@ -1477,719 +1152,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
 <button aria-label="下一張照片" id="lb-next" onclick="changeLightboxPhoto(1)">›</button>
 <div class="lb-caption" id="lb-caption"></div>
 </div>
-<script>
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  const progressTrack = document.getElementById('progress-track');
-  const pageCounter = document.getElementById('page-counter');
-  const headerTag = document.getElementById('header-tag');
-  const currentChapterBtn = document.getElementById('current-chapter-btn');
-  const tocList = document.getElementById('toc-list');
-  const tocDrawer = document.getElementById('toc-drawer');
-  const viewport = document.getElementById('slide-viewport');
-  const btnPrev = document.getElementById('btn-prev');
-  const btnNext = document.getElementById('btn-next');
 
-  let activeIdx = 0;
-
-  // 建立進度條與目錄按鈕
-  slides.forEach((slide, i) => {
-    const label = slide.getAttribute('data-label') || `第 ${i + 1} 頁`;
-
-    const seg = document.createElement('div');
-    seg.className = 'h-1 rounded-full cursor-pointer transition-all duration-300 bg-slate-700';
-    seg.onclick = () => goToSlide(i);
-    progressTrack.appendChild(seg);
-
-    const item = document.createElement('button');
-    item.className = 'w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between transition border border-stone-100 hover:bg-stone-50';
-    item.innerHTML = `<span><strong class="text-[#C84B31] mr-2">${String(i + 1).padStart(2, '0')}</strong>${label}</span><span class="text-slate-400">→</span>`;
-    item.onclick = () => {
-      goToSlide(i);
-      toggleToc(false);
-    };
-    tocList.appendChild(item);
-  });
-
-
-  // 圖片預載策略：優先載入目前頁，再預熱下一頁；背景最多 3 張並行，避免一次塞滿頻寬。
-  const warmedImages = new Set();
-  let preloadQueue = [];
-  let preloadBusy = 0;
-  const PRELOAD_CONCURRENCY = 3;
-
-  function queueImagePreload(img) {
-    const url = img.currentSrc || img.src;
-    if (!url || warmedImages.has(url)) return;
-    warmedImages.add(url);
-    preloadQueue.push(url);
-    pumpImagePreload();
-  }
-
-  function pumpImagePreload() {
-    while (preloadBusy < PRELOAD_CONCURRENCY && preloadQueue.length) {
-      const url = preloadQueue.shift();
-      preloadBusy++;
-      const probe = new Image();
-      probe.decoding = 'async';
-      probe.onload = probe.onerror = () => {
-        preloadBusy--;
-        pumpImagePreload();
-      };
-      probe.src = url;
-    }
-  }
-
-  function warmSlideImages(index, priority = false) {
-    const slide = slides[index];
-    if (!slide) return;
-    const imgs = Array.from(slide.querySelectorAll('.photo-gallery img'));
-    imgs.forEach((img, n) => {
-      if (priority && n < 2) img.loading = 'eager';
-      queueImagePreload(img);
-    });
-  }
-
-  function warmNearbySlides() {
-    // 先載目前頁，再預熱下一頁；回上一頁時也保留前一頁快取。
-    warmSlideImages(activeIdx, true);
-    if (activeIdx + 1 < slides.length) warmSlideImages(activeIdx + 1, false);
-    if (activeIdx - 1 >= 0) warmSlideImages(activeIdx - 1, false);
-  }
-
-  function renderSlide() {
-    slides.forEach((s, i) => s.classList.toggle('active', i === activeIdx));
-
-    Array.from(progressTrack.children).forEach((seg, i) => {
-      seg.className = 'h-1 rounded-full cursor-pointer transition-all duration-300 ' +
-        (i <= activeIdx ? 'bg-amber-400' : 'bg-slate-600');
-    });
-
-    const label = slides[activeIdx].getAttribute('data-label');
-    pageCounter.textContent = `${activeIdx + 1}/${slides.length}`;
-    headerTag.textContent = label;
-    currentChapterBtn.textContent = `${activeIdx + 1}. ${label}`;
-
-    btnPrev.disabled = activeIdx === 0;
-    btnNext.disabled = activeIdx === slides.length - 1;
-    viewport.scrollTop = 0;
-    warmNearbySlides();
-    if (activeIdx === 1 || activeIdx === 9) syncFromCloud(false);
-  }
-
-  function stepSlide(delta) {
-    const target = activeIdx + delta;
-    if (target >= 0 && target < slides.length) {
-      activeIdx = target;
-      renderSlide();
-    }
-  }
-
-  function goToSlide(idx) {
-    if (idx >= 0 && idx < slides.length) {
-      activeIdx = idx;
-      renderSlide();
-    }
-  }
-
-  function toggleToc(open) {
-    tocDrawer.classList.toggle('closed', !open);
-  }
-
-  // AEON 永旺夢樂城宮崎 1F/2F 樓層切換
-  function switchAeonFloor(floor) {
-    const f1 = document.getElementById('aeon-floor-1');
-    const f2 = document.getElementById('aeon-floor-2');
-    const b1 = document.getElementById('btn-f1');
-    const b2 = document.getElementById('btn-f2');
-    if (floor === 1) {
-      f1.classList.remove('hidden');
-      f2.classList.add('hidden');
-      b1.classList.add('active');
-      b2.classList.remove('active');
-    } else {
-      f1.classList.add('hidden');
-      f2.classList.remove('hidden');
-      b1.classList.remove('active');
-      b2.classList.add('active');
-    }
-  }
-
-  // 圖片載入失敗備援
-  function handleImgError(imgEl) {
-    imgEl.style.display = 'none';
-    const fallback = imgEl.nextElementSibling;
-    if (fallback && fallback.classList.contains('photo-fallback')) {
-      fallback.style.display = 'flex';
-    }
-  }
-
-  // ==================== Google Apps Script 雲端同步（檢核表＋筆記＋記帳） ====================
-  // 若已部署 gas/Code.gs，將產生的 Web App URL 貼入下方 DEFAULT_GAS_URL，所有人開啟就會自動連線同步：
-  const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwkjwHxsZLFeEQAxfoF0BK5wyqvqNFVKkNED7mzFuvSJUczyybuIt5F6QvfCQyekmuDeA/exec';
-
-  const LS_GAS_URL = 'kyushu_gas_url_v1';
-  const LS_GAS_USER = 'kyushu_gas_user_v1';
-  const LS_NOTES = 'kyushu_notes_cache_v1';
-  const LS_EXPENSES = 'kyushu_expenses_cache_v1';
-  const LS_FX_RATE = 'kyushu_fx_rate_v1';
-
-  let syncState = { notes: [], expenses: [], lastSyncAt: 0, busy: false };
-
-  function getGasUrl() {
-    try {
-      const saved = (localStorage.getItem(LS_GAS_URL) || '').trim();
-      return saved || DEFAULT_GAS_URL.trim();
-    } catch (e) {
-      return DEFAULT_GAS_URL.trim();
-    }
-  }
-
-  function getGasUser() {
-    try {
-      return (localStorage.getItem(LS_GAS_USER) || '').trim() || '旅伴';
-    } catch (e) {
-      return '旅伴';
-    }
-  }
-
-  function getFxRate() {
-    try {
-      const v = Number(localStorage.getItem(LS_FX_RATE));
-      return (v && v > 0.05 && v < 1) ? v : 0.215;
-    } catch (e) {
-      return 0.215;
-    }
-  }
-
-  function updateFxRate(val) {
-    const n = Number(val);
-    if (!n || n <= 0.05 || n >= 1) return;
-    try { localStorage.setItem(LS_FX_RATE, String(n)); } catch (e) {}
-    renderExpenses();
-  }
-
-  function setSyncStatus(text, tone) {
-    document.querySelectorAll('.js-sync-status').forEach(el => {
-      el.textContent = text;
-      el.className = 'js-sync-status font-bold ' + (
-        tone === 'ok' ? 'text-emerald-300' :
-        tone === 'busy' ? 'text-sky-200' :
-        tone === 'err' ? 'text-rose-300' : 'text-amber-200'
-      );
-    });
-  }
-
-  function formatShortTime(isoStr) {
-    if (!isoStr) return '';
-    try {
-      const d = new Date(isoStr);
-      if (isNaN(d.getTime())) return '';
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mi = String(d.getMinutes()).padStart(2, '0');
-      return `${mm}/${dd} ${hh}:${mi}`;
-    } catch (e) { return ''; }
-  }
-
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function toggleGasConfig(forceOpen) {
-    const panel = document.getElementById('gas-config-panel');
-    if (!panel) return;
-    const willOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
-    panel.classList.toggle('hidden', !willOpen);
-    if (willOpen) {
-      const urlInput = document.getElementById('gas-url-input');
-      const userInput = document.getElementById('gas-user-input');
-      if (urlInput) urlInput.value = getGasUrl();
-      if (userInput) {
-        try { userInput.value = localStorage.getItem(LS_GAS_USER) || ''; } catch (e) {}
-      }
-    }
-  }
-
-  function openGasConfigFromTools() {
-    goToSlide(1);
-    toggleGasConfig(true);
-  }
-
-  function saveGasConfig() {
-    const url = (document.getElementById('gas-url-input')?.value || '').trim();
-    const user = (document.getElementById('gas-user-input')?.value || '').trim();
-    if (url && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(url)) {
-      alert('網址格式看起來不太對，請確認為 https://script.google.com/macros/s/.../exec');
-      return;
-    }
-    try {
-      if (url) localStorage.setItem(LS_GAS_URL, url);
-      else localStorage.removeItem(LS_GAS_URL);
-      if (user) localStorage.setItem(LS_GAS_USER, user);
-      else localStorage.removeItem(LS_GAS_USER);
-    } catch (e) {}
-    prefillAuthorFields();
-    toggleGasConfig(false);
-    if (getGasUrl()) {
-      syncFromCloud(true);
-    } else {
-      setSyncStatus('⚪ 本機模式（尚未設定雲端網址）', 'idle');
-    }
-  }
-
-  function clearGasConfig() {
-    try { localStorage.removeItem(LS_GAS_URL); } catch (e) {}
-    const urlInput = document.getElementById('gas-url-input');
-    if (urlInput) urlInput.value = DEFAULT_GAS_URL;
-    setSyncStatus(getGasUrl() ? '🔄 切換為預設雲端網址' : '⚪ 本機模式（尚未設定雲端網址）', 'idle');
-  }
-
-  function prefillAuthorFields() {
-    const u = getGasUser();
-    const na = document.getElementById('note-author');
-    const ep = document.getElementById('exp-payer');
-    if (na && !na.value && u !== '旅伴') na.value = u;
-    if (ep && !ep.value && u !== '旅伴') ep.value = u;
-  }
-
-  function switchSyncTab(tab) {
-    const isNotes = tab === 'notes';
-    document.getElementById('panel-sync-notes').classList.toggle('hidden', !isNotes);
-    document.getElementById('panel-sync-expenses').classList.toggle('hidden', isNotes);
-    const bn = document.getElementById('btn-tab-notes');
-    const be = document.getElementById('btn-tab-expenses');
-    bn.className = 'py-2 rounded-xl transition ' + (isNotes ? 'bg-[#1B365D] text-white shadow-sm' : 'text-slate-700');
-    be.className = 'py-2 rounded-xl transition ' + (!isNotes ? 'bg-[#1B365D] text-white shadow-sm' : 'text-slate-700');
-  }
-
-  function persistLocalCaches() {
-    try {
-      localStorage.setItem(LS_NOTES, JSON.stringify(syncState.notes));
-      localStorage.setItem(LS_EXPENSES, JSON.stringify(syncState.expenses));
-    } catch (e) {}
-  }
-
-  function applyCloudState(data) {
-    if (!data || !data.ok) return;
-    if (data.checklist && typeof data.checklist === 'object') {
-      document.querySelectorAll('#checklist-container input[type="checkbox"]').forEach(cb => {
-        const key = cb.getAttribute('data-key');
-        if (key && Object.prototype.hasOwnProperty.call(data.checklist, key)) {
-          const checked = !!data.checklist[key].checked;
-          cb.checked = checked;
-          try { localStorage.setItem(key, checked ? '1' : '0'); } catch (e) {}
-        }
-      });
-    }
-    if (Array.isArray(data.notes)) syncState.notes = data.notes;
-    if (Array.isArray(data.expenses)) syncState.expenses = data.expenses;
-    syncState.lastSyncAt = Date.now();
-    persistLocalCaches();
-    renderNotes();
-    renderExpenses();
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mi = String(now.getMinutes()).padStart(2, '0');
-    setSyncStatus(`🟢 已與雲端同步 (${hh}:${mi})`, 'ok');
-  }
-
-  async function syncFromCloud(force = false) {
-    const url = getGasUrl();
-    if (!url) {
-      setSyncStatus('⚪ 本機模式（點⚙️設定雲端網址）', 'idle');
-      return;
-    }
-    if (!navigator.onLine) {
-      setSyncStatus('🟠 離線模式（顯示快取資料）', 'idle');
-      return;
-    }
-    if (syncState.busy) return;
-    if (!force && Date.now() - syncState.lastSyncAt < 8000) return;
-
-    syncState.busy = true;
-    setSyncStatus('🔄 正在同步雲端資料...', 'busy');
-    try {
-      const sep = url.includes('?') ? '&' : '?';
-      const resp = await fetch(`${url}${sep}t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const data = await resp.json();
-      if (!data.ok) throw new Error(data.error || '同步失敗');
-      applyCloudState(data);
-    } catch (err) {
-      setSyncStatus('⚠️ 雲端連線失敗（改用本機快取）', 'err');
-    } finally {
-      syncState.busy = false;
-    }
-  }
-
-  async function postToCloud(payload) {
-    const url = getGasUrl();
-    if (!url) {
-      setSyncStatus('⚪ 已存於本機（設定⚙️網址可同步雲端）', 'idle');
-      return null;
-    }
-    if (!navigator.onLine) {
-      setSyncStatus('🟠 離線暫存本機（恢復網路後請再操作）', 'idle');
-      return null;
-    }
-    setSyncStatus('🔄 正在寫入雲端...', 'busy');
-    try {
-      const resp = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const data = await resp.json();
-      if (!data.ok) throw new Error(data.error || '寫入失敗');
-      applyCloudState(data);
-      return data;
-    } catch (err) {
-      setSyncStatus('⚠️ 雲端寫入失敗（已保留本機紀錄）', 'err');
-      return null;
-    }
-  }
-
-  // 行前檢核表 localStorage + 雲端同步
-  function saveCheck(checkbox) {
-    const key = checkbox.getAttribute('data-key');
-    const checked = checkbox.checked;
-    try {
-      localStorage.setItem(key, checked ? '1' : '0');
-    } catch (e) {}
-    postToCloud({
-      action: 'toggle_check',
-      key: key,
-      checked: checked,
-      updatedBy: getGasUser()
-    });
-  }
-
-  function loadChecks() {
-    document.querySelectorAll('#checklist-container input[type="checkbox"]').forEach(cb => {
-      try {
-        cb.checked = localStorage.getItem(cb.getAttribute('data-key')) === '1';
-      } catch (e) {}
-    });
-    try {
-      syncState.notes = JSON.parse(localStorage.getItem(LS_NOTES) || '[]');
-      if (!Array.isArray(syncState.notes)) syncState.notes = [];
-    } catch (e) { syncState.notes = []; }
-    try {
-      syncState.expenses = JSON.parse(localStorage.getItem(LS_EXPENSES) || '[]');
-      if (!Array.isArray(syncState.expenses)) syncState.expenses = [];
-    } catch (e) { syncState.expenses = []; }
-
-    const fxInput = document.getElementById('fx-rate-input');
-    if (fxInput) fxInput.value = getFxRate();
-    prefillAuthorFields();
-    renderNotes();
-    renderExpenses();
-  }
-
-  // 共用筆記渲染與操作
-  function renderNotes() {
-    const listEl = document.getElementById('notes-list');
-    if (!listEl) return;
-    if (!syncState.notes.length) {
-      listEl.innerHTML = '<div class="bg-white rounded-2xl p-5 text-center text-xs text-slate-400 border border-dashed border-stone-300">目前還沒有共用筆記，在上方輸入訂位代號或行程備忘吧！</div>';
-      return;
-    }
-    listEl.innerHTML = syncState.notes.map(n => `
-      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-1.5 text-xs">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-black text-[11px]">${escapeHtml(n.category || '其他')}</span>
-            <span class="font-bold text-slate-700">${escapeHtml(n.author || '旅伴')}</span>
-            <span class="text-[11px] text-slate-400">${escapeHtml(formatShortTime(n.updatedAt))}</span>
-          </div>
-          <button type="button" onclick="deleteNote('${escapeHtml(n.id)}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold px-1.5 py-0.5">刪除</button>
-        </div>
-        <div class="text-slate-800 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(n.content)}</div>
-      </div>
-    `).join('');
-  }
-
-  async function submitNote() {
-    const contentEl = document.getElementById('note-content');
-    const category = document.getElementById('note-category')?.value || '其他';
-    const author = (document.getElementById('note-author')?.value || '').trim() || getGasUser();
-    const content = (contentEl?.value || '').trim();
-    if (!content) { alert('請先輸入筆記內容'); return; }
-
-    const tempNote = {
-      id: 'local_' + Date.now(),
-      category,
-      content,
-      author,
-      updatedAt: new Date().toISOString()
-    };
-    syncState.notes.unshift(tempNote);
-    persistLocalCaches();
-    renderNotes();
-    contentEl.value = '';
-
-    await postToCloud({ action: 'add_note', category, content, author });
-  }
-
-  async function deleteNote(id) {
-    if (!confirm('確定要刪除這則筆記嗎？')) return;
-    syncState.notes = syncState.notes.filter(n => n.id !== id);
-    persistLocalCaches();
-    renderNotes();
-    await postToCloud({ action: 'delete_note', id });
-  }
-
-  // 旅遊記帳單渲染與操作
-  function renderExpenses() {
-    const listEl = document.getElementById('expenses-list');
-    if (!listEl) return;
-    const fx = getFxRate();
-    let sumJpy = 0;
-    let sumTwd = 0;
-    const byPayer = {};
-
-    syncState.expenses.forEach(item => {
-      const amt = Number(item.amount) || 0;
-      const isTwd = item.currency === 'TWD';
-      if (isTwd) sumTwd += amt;
-      else sumJpy += amt;
-      const twdVal = isTwd ? amt : Math.round(amt * fx);
-      const payer = item.payer || '旅伴';
-      byPayer[payer] = (byPayer[payer] || 0) + twdVal;
-    });
-
-    const totalTwd = Math.round(sumTwd + sumJpy * fx);
-    const elJpy = document.getElementById('exp-sum-jpy');
-    const elTwd = document.getElementById('exp-sum-twd');
-    const elAll = document.getElementById('exp-sum-all');
-    if (elJpy) elJpy.textContent = '¥' + Math.round(sumJpy).toLocaleString();
-    if (elTwd) elTwd.textContent = 'NT$' + Math.round(sumTwd).toLocaleString();
-    if (elAll) elAll.textContent = 'NT$' + totalTwd.toLocaleString();
-
-    const payerEl = document.getElementById('exp-payer-summary');
-    if (payerEl) {
-      const entries = Object.entries(byPayer);
-      payerEl.innerHTML = entries.length
-        ? entries.map(([name, val]) => `<span class="px-2 py-0.5 rounded-full bg-white/15 text-slate-100">${escapeHtml(name)} 先付約 NT$${val.toLocaleString()}</span>`).join('')
-        : '<span class="text-slate-300">尚未有花費紀錄</span>';
-    }
-
-    if (!syncState.expenses.length) {
-      listEl.innerHTML = '<div class="bg-white rounded-2xl p-5 text-center text-xs text-slate-400 border border-dashed border-stone-300">目前還沒有記帳明細，在上方記下第一筆九州花費吧！</div>';
-      return;
-    }
-
-    listEl.innerHTML = syncState.expenses.map(item => {
-      const amt = Number(item.amount) || 0;
-      const isTwd = item.currency === 'TWD';
-      const split = Math.max(1, Number(item.splitCount) || 1);
-      const mainAmt = isTwd ? `NT$${Math.round(amt).toLocaleString()}` : `¥${Math.round(amt).toLocaleString()}`;
-      const subAmt = isTwd ? '' : `約 NT$${Math.round(amt * fx).toLocaleString()}`;
-      const splitInfo = split > 1 ? `｜每人 ${isTwd ? 'NT$' : '¥'}${Math.round(amt / split).toLocaleString()} (${split}人)` : '';
-      return `
-        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 text-xs">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full bg-stone-100 text-slate-700 font-bold text-[11px]">${escapeHtml(item.date || '行程')}</span>
-                <strong class="text-slate-900 text-sm">${escapeHtml(item.title)}</strong>
-              </div>
-              <div class="text-[11px] text-slate-500 mt-1">
-                付款：<strong>${escapeHtml(item.payer || '旅伴')}</strong>${escapeHtml(splitInfo)}${item.note ? '｜' + escapeHtml(item.note) : ''}
-              </div>
-            </div>
-            <div class="text-right shrink-0">
-              <div class="font-black text-sm ${isTwd ? 'text-[#2D5A27]' : 'text-[#C84B31]'}">${mainAmt}</div>
-              ${subAmt ? `<div class="text-[11px] text-slate-400">${subAmt}</div>` : ''}
-              <button type="button" onclick="deleteExpense('${escapeHtml(item.id)}')" class="text-[11px] text-slate-400 hover:text-rose-600 font-bold mt-0.5">刪除</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  async function submitExpense() {
-    const date = document.getElementById('exp-date')?.value || '行前';
-    const titleEl = document.getElementById('exp-title');
-    const amountEl = document.getElementById('exp-amount');
-    const currency = document.getElementById('exp-currency')?.value || 'JPY';
-    const payer = (document.getElementById('exp-payer')?.value || '').trim() || getGasUser();
-    const splitCount = Math.max(1, Number(document.getElementById('exp-split')?.value) || 1);
-    const noteEl = document.getElementById('exp-note');
-
-    const title = (titleEl?.value || '').trim();
-    const amount = Number(amountEl?.value);
-    const note = (noteEl?.value || '').trim();
-    if (!title) { alert('請輸入花費品項'); return; }
-    if (!amount || amount <= 0) { alert('請輸入大於 0 的金額'); return; }
-
-    const tempItem = {
-      id: 'local_' + Date.now(),
-      date,
-      title,
-      amount,
-      currency,
-      payer,
-      splitCount,
-      note,
-      updatedAt: new Date().toISOString()
-    };
-    syncState.expenses.unshift(tempItem);
-    persistLocalCaches();
-    renderExpenses();
-    titleEl.value = '';
-    amountEl.value = '';
-    noteEl.value = '';
-
-    await postToCloud({ action: 'add_expense', date, title, amount, currency, payer, splitCount, note });
-  }
-
-  async function deleteExpense(id) {
-    if (!confirm('確定要刪除這筆花費紀錄嗎？')) return;
-    syncState.expenses = syncState.expenses.filter(e => e.id !== id);
-    persistLocalCaches();
-    renderExpenses();
-    await postToCloud({ action: 'delete_expense', id });
-  }
-
-  window.addEventListener('online', () => syncFromCloud(true));
-
-  // 手機觸控左右滑動換頁
-  let touchStartX = 0;
-  let touchStartY = 0;
-
-  viewport.addEventListener('touchstart', e => {
-    touchStartX = e.changedTouches[0].screenX;
-    touchStartY = e.changedTouches[0].screenY;
-  }, { passive: true });
-
-  viewport.addEventListener('touchend', e => {
-    const dx = touchStartX - e.changedTouches[0].screenX;
-    const dy = touchStartY - e.changedTouches[0].screenY;
-    if (e.target.closest('button, input, textarea, select, label, a, .photo-gallery, #photo-lightbox')) return;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-      if (dx > 0) stepSlide(1);
-      else stepSlide(-1);
-    }
-  }, { passive: true });
-
-
-  // 景點照片相簿：支援點擊放大、左右切換與鍵盤操作
-  let lightboxItems = [];
-  let lightboxIndex = 0;
-
-  async function galleryImageError(img) {
-    // 第一個檔名失效時，改用 Wikimedia Commons 即時搜尋同一景點的可用照片
-    if (img.dataset.retried !== '1') {
-      img.dataset.retried = '1';
-      const query = img.dataset.search || img.alt || 'Kyushu Japan';
-      try {
-        const api = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search'
-          + '&gsrsearch=' + encodeURIComponent(query + ' filetype:bitmap')
-          + '&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1000'
-          + '&format=json&origin=*';
-        const response = await fetch(api, { mode: 'cors' });
-        if (!response.ok) throw new Error('Commons API unavailable');
-        const data = await response.json();
-        const pages = Object.values(data.query?.pages || {});
-        const candidate = pages.find(p => p.imageinfo?.[0]?.thumburl || p.imageinfo?.[0]?.url);
-        const nextUrl = candidate?.imageinfo?.[0]?.thumburl || candidate?.imageinfo?.[0]?.url;
-        if (nextUrl) {
-          img.onload = () => { img.style.display = 'block'; };
-          img.onerror = () => showGalleryFallback(img);
-          img.src = nextUrl;
-          return;
-        }
-      } catch (e) { /* 網路或跨域不可用時使用下方備援 */ }
-    }
-    showGalleryFallback(img);
-  }
-
-  function showGalleryFallback(img) {
-    img.style.display = 'none';
-    const fallback = img.parentElement.querySelector('.gallery-fallback');
-    if (fallback) {
-      fallback.style.display = 'flex';
-      fallback.textContent = '景點照片暫不可用｜點擊查看景點資訊';
-    }
-  }
-
-  function openPhotoGallery(card) {
-    const gallery = card.closest('.photo-gallery');
-    if (!gallery) return;
-    lightboxItems = Array.from(gallery.querySelectorAll('.gallery-card')).map(el => ({
-      src: el.querySelector('img')?.src || '',
-      alt: el.querySelector('img')?.alt || '',
-      caption: el.querySelector('.gallery-caption')?.innerText || ''
-    })).filter(x => x.src);
-    lightboxIndex = Math.max(0, Array.from(gallery.querySelectorAll('.gallery-card')).indexOf(card));
-    showLightboxPhoto();
-  }
-
-  function openPhotoFromImage(img) {
-    const galleryCard = img.closest('.gallery-card');
-    if (galleryCard) { openPhotoGallery(galleryCard); return; }
-    const slide = img.closest('.slide');
-    const imgs = Array.from((slide || document).querySelectorAll('.photo-box img')).filter(x => x.src && x.style.display !== 'none');
-    lightboxItems = imgs.map(x => ({src:x.src, alt:x.alt, caption:x.alt}));
-    lightboxIndex = Math.max(0, imgs.indexOf(img));
-    showLightboxPhoto();
-  }
-
-  function showLightboxPhoto() {
-    if (!lightboxItems.length) return;
-    const item = lightboxItems[lightboxIndex];
-    document.getElementById('lb-image').src = item.src;
-    document.getElementById('lb-image').alt = item.alt;
-    document.getElementById('lb-caption').textContent = `${item.caption}　(${lightboxIndex + 1}/${lightboxItems.length})`;
-    document.getElementById('photo-lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function changeLightboxPhoto(delta) {
-    if (!lightboxItems.length) return;
-    lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
-    showLightboxPhoto();
-  }
-
-  function closePhotoLightbox() {
-    document.getElementById('photo-lightbox').classList.remove('open');
-    document.getElementById('lb-image').src = '';
-    document.body.style.overflow = '';
-  }
-
-  document.addEventListener('keydown', e => {
-    if (!document.getElementById('photo-lightbox').classList.contains('open')) return;
-    if (e.key === 'Escape') closePhotoLightbox();
-    if (e.key === 'ArrowLeft') changeLightboxPhoto(-1);
-    if (e.key === 'ArrowRight') changeLightboxPhoto(1);
-  });
-
-  // 手機照片瀏覽手勢
-  let lightboxTouchX = 0;
-  const lightbox = document.getElementById('photo-lightbox');
-  lightbox.addEventListener('touchstart', e => { lightboxTouchX = e.changedTouches[0].screenX; }, {passive:true});
-  lightbox.addEventListener('touchend', e => {
-    const dx = lightboxTouchX - e.changedTouches[0].screenX;
-    if (Math.abs(dx) > 45) changeLightboxPhoto(dx > 0 ? 1 : -1);
-  }, {passive:true});
-
-
-  loadChecks();
-  renderSlide();
-  syncFromCloud(true);
-
-  // 初次開啟先暖機封面附近頁面，後續由 renderSlide 接手。
-  requestAnimationFrame(() => warmNearbySlides());
-</script>
 
 <button id="kyushu-tools-toggle" type="button" aria-expanded="false" aria-controls="kyushu-pwa-tools"><span class="kt-dot"></span><span id="kyushu-tools-short">離線</span><span id="kyushu-tools-short-pct">0%</span></button>
 <div id="kyushu-pwa-tools" role="region" aria-label="離線與閱讀設定">
@@ -2210,111 +1173,7 @@ footer button { font-size:14px !important; min-height:48px; white-space:nowrap; 
     <button id="kyushu-font-up" type="button" aria-label="放大字體">A＋</button>
   </div>
 </div>
-<script>
-(() => {
-  const SW_URL = './service-worker.js';
-  const CACHE_NAME = 'kyushu-travel-assets-v5';
-  const $ = id => document.getElementById(id);
-  const btn = $('kyushu-download-all'), installBtn = $('kyushu-install');
-  const bar = $('kyushu-progress'), pct = $('kyushu-progress-pct'), label = $('kyushu-progress-text');
-  const panel = $('kyushu-pwa-tools'), toggle = $('kyushu-tools-toggle');
-  const shortPct = $('kyushu-tools-short-pct');
-  let deferredInstall = null, collapseTimer = null;
-  const setPanel = open => {
-    panel.classList.toggle('open',open);
-    toggle.setAttribute('aria-expanded',String(open));
-  };
-  toggle.addEventListener('click',()=>setPanel(!panel.classList.contains('open')));
-  $('kyushu-tools-close').addEventListener('click',()=>setPanel(false));
-  const setProgress = (done,total,msg) => {
-    const percent = total ? Math.round(done/total*100) : 0;
-    bar.style.width = percent + '%'; pct.textContent = percent + '%';
-    shortPct.textContent = percent + '%';
-    label.textContent = msg || (done + ' / ' + total + ' 項資源已快取');
-  };
-  const applyFontScale = scale => {
-    const value=Math.max(.9,Math.min(1.25,scale));
-    const root=document.documentElement.style;
-    root.setProperty('--reader-scale',String(value));
-    const px=(n)=>((n*value).toFixed(2)+'px');
-    root.setProperty('--reader-body-min',px(18)); root.setProperty('--reader-body-fluid',(4.6*value).toFixed(3)+'vw'); root.setProperty('--reader-body-max',px(20));
-    root.setProperty('--reader-h2-min',px(24)); root.setProperty('--reader-h2-fluid',(6.2*value).toFixed(3)+'vw'); root.setProperty('--reader-h2-max',px(29));
-    root.setProperty('--reader-h3-min',px(20)); root.setProperty('--reader-h3-fluid',(5.3*value).toFixed(3)+'vw'); root.setProperty('--reader-h3-max',px(23));
-    root.setProperty('--reader-table-min',px(16)); root.setProperty('--reader-table-fluid',(4.2*value).toFixed(3)+'vw'); root.setProperty('--reader-table-max',px(18));
-    root.setProperty('--reader-note-size',px(16)); root.setProperty('--reader-caption-size',px(16));
-    $('kyushu-font-value').textContent=Math.round(value*100)+'%';
-    try { localStorage.setItem('kyushu-reader-scale',String(value)); } catch(e) {}
-  };
-  let currentScale=1;
-  try { currentScale=Number(localStorage.getItem('kyushu-reader-scale'))||1; } catch(e) {}
-  applyFontScale(currentScale);
-  $('kyushu-font-down').addEventListener('click',()=>applyFontScale(currentScale=Math.max(.9,Math.round((currentScale-.05)*100)/100)));
-  $('kyushu-font-up').addEventListener('click',()=>applyFontScale(currentScale=Math.min(1.25,Math.round((currentScale+.05)*100)/100)));
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register(SW_URL).catch(err => {
-      label.textContent = '離線功能註冊失敗：' + err.message;
-    }));
-  } else {
-    label.textContent = '請透過 HTTPS 網址開啟以使用離線功能';
-  }
-  window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault(); deferredInstall = event; installBtn.textContent = '安裝旅遊手冊';
-  });
-  installBtn.addEventListener('click', async () => {
-    if (deferredInstall) {
-      deferredInstall.prompt();
-      await deferredInstall.userChoice;
-      deferredInstall = null;
-      installBtn.textContent = '加入主畫面';
-    } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
-      alert('請使用 Safari 開啟本網站，點選「分享」→「加入主畫面」。');
-    } else if (window.matchMedia('(display-mode: standalone)').matches) {
-      alert('九州旅遊手冊已安裝在主畫面。');
-    } else {
-      alert('若瀏覽器支援安裝，請從瀏覽器選單選擇「安裝應用程式」或「加到主畫面」。');
-    }
-  });
-  async function downloadOne(cache,url) {
-    const response = await fetch(url,{cache:'reload'});
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    await cache.put(url,response.clone());
-  }
-  btn.addEventListener('click', async () => {
-    if (!('caches' in window)) { label.textContent='此瀏覽器不支援離線快取'; return; }
-    btn.disabled = true; btn.textContent = '正在下載…';
-    setPanel(true);
-    if(collapseTimer) clearTimeout(collapseTimer);
-    try {
-      const cache = await caches.open(CACHE_NAME);
-      const urls = [...new Set([...document.images].map(img => img.currentSrc || img.src)
-        .filter(url => url && new URL(url,location.href).origin === location.origin))];
-      const core = ['./','./index.html','./manifest.webmanifest','./offline.html','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/vendor/tailwindcss.js'].map(x=>new URL(x,location.href).href);
-      const all = [...new Set([...core,...urls])];
-      let done=0, failed=0, cursor=0;
-      setProgress(0,all.length,'準備下載離線資源…');
-      async function worker(){
-        while(cursor<all.length){
-          const url=all[cursor++];
-          try { await downloadOne(cache,url); } catch(e) { failed++; }
-          done++; setProgress(done,all.length,failed ? ('已處理 ' + done + ' 項，失敗 ' + failed + ' 項') : ('已下載 ' + done + ' / ' + all.length + ' 項'));
-        }
-      }
-      await Promise.all(Array.from({length:3},worker));
-      const photoCount = urls.length;
-      label.textContent = failed ? ('完成，但有 ' + failed + ' 項無法下載；請保持網路再試') : ('完成！' + photoCount + ' 張照片與離線頁面已存入瀏覽器快取');
-      btn.textContent = failed ? '重新下載失敗項目' : '離線資料已備妥';
-      collapseTimer=setTimeout(()=>setPanel(false),2200);
-    } catch(err) {
-      label.textContent = '下載失敗：' + err.message;
-      btn.textContent = '重新下載全部行程';
-    } finally { btn.disabled = false; }
-  });
-  if (navigator.onLine) {
-    caches.open(CACHE_NAME).then(cache => cache.match(new URL('./index.html',location.href).href))
-      .then(hit => { if(hit && bar.style.width==='0%') label.textContent='離線快取已存在；可按「下載全部行程與照片」更新'; })
-      .catch(()=>{});
-  }
-})();
-</script>
+<script src="./assets/js/sync.js"></script>
+<script src="./assets/js/app.js"></script>
 </body>
 </html>

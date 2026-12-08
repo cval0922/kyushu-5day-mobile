@@ -1,0 +1,993 @@
+/* ==========================================================================
+   九州 5 日隨身互動手冊｜行動端樣式表 (assets/css/styles.css)
+   配色系統：和紙米白 / 藍染深藍 / 朱紅 / 抹茶綠 / 金黃
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   01. Design Tokens & Theme Variables
+   -------------------------------------------------------------------------- */
+:root {
+  --bg-washi: #FAF7F2;
+  --indigo: #1B365D;
+  --indigo-deep: #132847;
+  --vermilion: #C84B31;
+  --matcha: #2D5A27;
+  --gold: #C59B27;
+
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F6F3EC;
+  --border-washi: #E6DFD3;
+  --text-ink: #1E293B;
+  --text-muted: #64748B;
+
+  --shadow-card: 0 4px 14px -2px rgba(27, 54, 93, 0.07), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 8px 22px -4px rgba(27, 54, 93, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.26);
+  --focus-ring: 0 0 0 3px rgba(27, 54, 93, 0.22);
+
+  /* Reader typography scale (dynamically updated by app.js) */
+  --reader-scale: 1;
+}
+
+/* --------------------------------------------------------------------------
+   02. Base & App Shell Layout
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-height: 100%;
+  background: #0F172A;
+}
+
+body {
+  font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  color: var(--text-ink);
+  background-color: #0F172A;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-jp {
+  font-family: 'Noto Serif TC', serif;
+}
+
+/* 9:16 行動端外框 */
+#app-shell {
+  width: 100vw;
+  height: 100svh;
+  height: 100dvh;
+  max-width: 480px;
+  background-color: var(--bg-washi);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
+}
+
+/* --------------------------------------------------------------------------
+   03. Header, 10-Segment Progress Track & Footer Navigation
+   -------------------------------------------------------------------------- */
+#app-shell > header {
+  padding-top: calc(12px + env(safe-area-inset-top));
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+}
+
+#progress-track {
+  align-items: center;
+  padding: 2px 0;
+}
+
+#progress-track > div {
+  height: 5px;
+  border-radius: 9999px;
+  transition: background-color 0.25s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+#progress-track > div:active {
+  transform: scaleY(1.35);
+}
+
+#app-shell > footer {
+  min-height: 76px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.07);
+}
+
+#app-shell > footer button {
+  font-size: 14px !important;
+  min-height: 48px;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+#app-shell > footer button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+#app-shell > footer button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+#current-chapter-btn {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+
+/* --------------------------------------------------------------------------
+   04. Slide Viewport, Transitions & Reader Typography Scale
+   -------------------------------------------------------------------------- */
+#slide-viewport,
+.slide-viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  /* 預留足夠底部留白，確保最末卡片不被底部導覽列與右下角離線按鈕遮擋 */
+  padding-bottom: calc(128px + env(safe-area-inset-bottom));
+}
+
+.slide-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  display: none;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  animation: fadeUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  -webkit-user-drag: none;
+}
+
+.slide button {
+  touch-action: manipulation;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 閱讀字體縮放（完整相容 app.js 寫入的 --reader-* 變數） */
+.slide :is(p, li) {
+  font-size: clamp(var(--reader-body-min, 16px), var(--reader-body-fluid, 4.15vw), var(--reader-body-max, 18px));
+  line-height: 1.78;
+}
+
+.slide :is(h2) {
+  font-size: clamp(var(--reader-h2-min, 22px), var(--reader-h2-fluid, 5.8vw), var(--reader-h2-max, 27px));
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.slide :is(h3) {
+  font-size: clamp(var(--reader-h3-min, 18px), var(--reader-h3-fluid, 4.9vw), var(--reader-h3-max, 21px));
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+}
+
+.slide :is(td, th) {
+  font-size: clamp(var(--reader-table-min, 14px), var(--reader-table-fluid, 3.8vw), var(--reader-table-max, 16px));
+  line-height: 1.6;
+}
+
+.slide :is(.text-xs) {
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   05. Card Elevation, Travel Notes & Interactive Feedback
+   -------------------------------------------------------------------------- */
+.slide .bg-white.rounded-2xl {
+  border-color: var(--border-washi);
+  box-shadow: var(--shadow-card);
+}
+
+/* 封面快速導覽章節按鈕觸控優化 */
+.slide .bg-white.rounded-2xl > button[onclick^="goToSlide"] {
+  min-height: 44px;
+  transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.slide .bg-white.rounded-2xl > button[onclick^="goToSlide"]:active {
+  transform: scale(0.985);
+}
+
+/* 行程提醒卡 (.travel-note) */
+.travel-note {
+  margin: 14px 0;
+  padding: 15px;
+  border: 1px solid var(--border-washi);
+  border-radius: 18px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+}
+
+.travel-note h3 {
+  margin: 0 0 10px;
+  font-size: clamp(var(--reader-h3-min, 16px), var(--reader-h3-fluid, 4.4vw), var(--reader-h3-max, 19px));
+  color: var(--indigo);
+  font-weight: 900;
+}
+
+.travel-note .note-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.travel-note .note-item {
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: #F6F8FB;
+  border: 1px solid rgba(27, 54, 93, 0.06);
+  font-size: var(--reader-note-size, 14px);
+  line-height: 1.75;
+  color: #334155;
+}
+
+.travel-note .note-item strong {
+  color: #9A4B22;
+  display: block;
+  margin-bottom: 3px;
+  font-size: var(--reader-note-size, 14px);
+}
+
+.travel-note .local-food {
+  background: #FFF8EB;
+  border-color: rgba(197, 155, 39, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   06. Route Flow Timeline (.flow-step & .flow-dot)
+   -------------------------------------------------------------------------- */
+.flow-step {
+  position: relative;
+  padding-left: 28px;
+  padding-bottom: 4px;
+}
+
+.flow-step::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 20px;
+  bottom: -14px;
+  width: 2px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(27, 54, 93, 0.32) 0,
+    rgba(27, 54, 93, 0.32) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.flow-step:last-child::before {
+  display: none;
+}
+
+.flow-dot {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 0 0 1.5px rgba(27, 54, 93, 0.72), 0 2px 6px rgba(15, 23, 42, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   07. Interactive Checklist (.check-item)
+   -------------------------------------------------------------------------- */
+.check-item {
+  transition: transform 0.15s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  user-select: none;
+}
+
+.check-item:active {
+  transform: scale(0.985);
+}
+
+.check-item .check-box-ui {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: transparent;
+  background-color: #FFFFFF;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.18s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.check-item .check-title {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.check-item:has(input:checked) {
+  background-color: #FBF9F5;
+  border-color: rgba(200, 75, 49, 0.28);
+  box-shadow: 0 2px 8px rgba(27, 54, 93, 0.04);
+}
+
+.check-item input:checked + div .check-title {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  color: #94A3B8;
+}
+
+.check-item input:checked + div .check-box-ui {
+  background-color: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(200, 75, 49, 0.35);
+  animation: checkPop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0.8); }
+  55% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   08. Forms, Sync Panels & Mobile Touch Controls (Slide 2 & Slide 10)
+   -------------------------------------------------------------------------- */
+/* 防止 iOS Safari 聚焦自動放大：表單控制項統一 >= 16px，並給予舒適觸控高度 */
+#gas-config-panel :is(input, select, textarea),
+#panel-sync-notes :is(input, select, textarea),
+#panel-sync-expenses :is(input, select, textarea) {
+  font-size: 16px;
+  line-height: 1.45;
+  min-height: 44px;
+  border-radius: 12px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+#gas-config-panel :is(input, select, textarea):focus,
+#panel-sync-notes :is(input, select, textarea):focus,
+#panel-sync-expenses :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--indigo);
+  box-shadow: var(--focus-ring);
+  background-color: #FFFFFF;
+}
+
+#panel-sync-notes textarea#note-content {
+  min-height: 96px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  resize: vertical;
+}
+
+/* 匯率輸入欄（位於深藍統計卡內）保持緊湊但清晰好點 */
+#panel-sync-expenses #fx-rate-input {
+  min-height: 34px;
+  width: 4.75rem;
+  font-size: 16px;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+#panel-sync-expenses #fx-rate-input:focus {
+  border-color: #FCD34D;
+  box-shadow: 0 0 0 3px rgba(252, 211, 77, 0.28);
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* 平分人數欄位外框聚焦回饋 */
+#panel-sync-expenses #exp-split {
+  min-height: 36px;
+  border: 0;
+  box-shadow: none;
+}
+
+#panel-sync-expenses div:has(> #exp-split) {
+  min-height: 44px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#panel-sync-expenses div:has(> #exp-split:focus) {
+  border-color: var(--indigo);
+  box-shadow: var(--focus-ring);
+  background-color: #FFFFFF;
+}
+
+/* Slide 2 & Slide 10 主要按鈕與分頁切換鍵 */
+#btn-tab-notes,
+#btn-tab-expenses,
+#btn-add-note,
+#btn-add-expense,
+#gas-config-panel button[onclick="saveGasConfig()"],
+#gas-config-panel button[onclick="clearGasConfig()"] {
+  min-height: 46px;
+  font-size: 15px;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+}
+
+#btn-add-note,
+#btn-add-expense,
+#gas-config-panel button[onclick="saveGasConfig()"] {
+  box-shadow: 0 4px 12px rgba(27, 54, 93, 0.18);
+}
+
+#btn-add-expense {
+  box-shadow: 0 4px 12px rgba(45, 90, 39, 0.22);
+}
+
+#btn-tab-notes:active,
+#btn-tab-expenses:active,
+#btn-add-note:active,
+#btn-add-expense:active,
+#gas-config-panel button:active {
+  transform: scale(0.98);
+}
+
+/* 動態渲染的筆記與記帳刪除按鈕：擴大可點擊範圍 */
+#notes-list button,
+#expenses-list button {
+  min-height: 34px;
+  min-width: 44px;
+  border-radius: 8px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+#notes-list button:active,
+#expenses-list button:active {
+  background-color: #FFE4E6;
+  color: #BE123C;
+}
+
+/* --------------------------------------------------------------------------
+   09. Floor Switcher (.floor-btn) & TOC Drawer (#toc-drawer)
+   -------------------------------------------------------------------------- */
+.floor-btn {
+  padding: 8px 14px;
+  min-height: 38px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+}
+
+.floor-btn:active {
+  transform: scale(0.96);
+}
+
+.floor-btn.active {
+  background: var(--indigo);
+  color: #FFFFFF;
+  border-color: var(--indigo);
+  box-shadow: 0 4px 10px rgba(27, 54, 93, 0.24);
+}
+
+#toc-drawer {
+  backdrop-filter: blur(4px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+}
+
+#toc-drawer.closed {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#toc-list button {
+  min-height: 44px;
+  transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+#toc-list button:active {
+  transform: scale(0.985);
+  background-color: var(--bg-washi);
+}
+
+/* --------------------------------------------------------------------------
+   10. Photo Boxes, Photo Gallery & Lightbox (#photo-lightbox)
+   -------------------------------------------------------------------------- */
+.photo-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  isolation: isolate;
+  background: linear-gradient(135deg, #1B365D 0%, #334155 100%);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+/* 滿版頁首主視覺照片貼齊頂部導覽列，僅底部圓角 */
+.slide > .photo-box:first-child {
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 8px 22px -6px rgba(27, 54, 93, 0.28);
+}
+
+.photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-box:active img {
+  transform: scale(1.03);
+}
+
+.photo-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1B365D 0%, #7C2D12 100%);
+  color: var(--bg-washi);
+  padding: 0.75rem;
+  text-align: center;
+}
+
+/* 景點實景相簿 */
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.photo-gallery .gallery-card {
+  position: relative;
+  height: clamp(148px, 42vw, 190px);
+  border-radius: 17px;
+  overflow: hidden;
+  cursor: zoom-in;
+  contain: content;
+  background: linear-gradient(145deg, #24466F, #17283F);
+  box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.photo-gallery .gallery-card:first-child {
+  grid-column: span 2;
+  height: clamp(182px, 52vw, 236px);
+}
+
+.photo-gallery .gallery-card:active {
+  transform: scale(0.98);
+}
+
+.photo-gallery .gallery-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.75);
+}
+
+.photo-gallery .gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  content-visibility: auto;
+  transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-gallery .gallery-card img[complete],
+.photo-gallery .gallery-card img.is-loaded {
+  opacity: 1;
+}
+
+.photo-gallery .gallery-card:active img {
+  transform: scale(1.03);
+}
+
+.photo-gallery .gallery-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 32px 12px 10px;
+  color: #FFFFFF;
+  font-size: var(--reader-caption-size, 14px);
+  font-weight: 900;
+  line-height: 1.4;
+  text-shadow: 0 1px 4px rgba(15, 23, 42, 0.65);
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.45) 55%, transparent 100%);
+}
+
+.photo-gallery .gallery-credit {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.88;
+  margin-top: 2px;
+}
+
+.photo-gallery .gallery-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.55;
+  background: linear-gradient(135deg, #1B365D, #475569);
+}
+
+/* 照片燈箱 */
+#photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.94);
+  backdrop-filter: blur(12px);
+  padding: 18px;
+}
+
+#photo-lightbox.open {
+  display: flex;
+  animation: lbFadeIn 0.2s ease;
+}
+
+@keyframes lbFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#photo-lightbox img {
+  max-width: 100%;
+  max-height: 76dvh;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+}
+
+#photo-lightbox .lb-caption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+
+#photo-lightbox button {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+#photo-lightbox button:active {
+  background: rgba(27, 54, 93, 0.92);
+  transform: scale(0.92);
+}
+
+#lb-close {
+  top: calc(18px + env(safe-area-inset-top));
+  right: 18px;
+}
+
+#lb-prev {
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#lb-next {
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#lb-prev:active,
+#lb-next:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+/* --------------------------------------------------------------------------
+   11. Offline Utility Launcher & PWA Tools Panel
+   -------------------------------------------------------------------------- */
+#kyushu-tools-toggle {
+  position: fixed;
+  z-index: 10051;
+  right: 12px;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  min-width: 48px;
+  height: 40px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 9999px;
+  background: rgba(27, 54, 93, 0.94);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-float);
+  font: 800 12px/1 system-ui, -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  backdrop-filter: blur(10px);
+  transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#kyushu-tools-toggle:active {
+  transform: scale(0.94);
+}
+
+#kyushu-tools-toggle .kt-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F5C84B;
+  box-shadow: 0 0 0 2px rgba(245, 200, 75, 0.25);
+}
+
+#kyushu-pwa-tools {
+  display: none;
+  position: fixed;
+  z-index: 10050;
+  right: 12px;
+  left: auto;
+  bottom: calc(138px + env(safe-area-inset-bottom));
+  width: min(320px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(19, 40, 71, 0.97);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  font: 600 13px/1.5 system-ui, -apple-system, sans-serif;
+  backdrop-filter: blur(14px);
+}
+
+#kyushu-pwa-tools.open {
+  display: block;
+  animation: fadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#kyushu-pwa-tools .kp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#kyushu-pwa-tools button {
+  border: 0;
+  border-radius: 11px;
+  padding: 10px 12px;
+  min-height: 42px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.14s ease, opacity 0.16s ease;
+}
+
+#kyushu-pwa-tools button:active {
+  transform: scale(0.97);
+}
+
+#kyushu-download-all {
+  flex: 1 1 100%;
+  background: #F5C84B;
+  color: var(--indigo);
+}
+
+#kyushu-install {
+  flex: 1;
+  background: #FFFFFF;
+  color: var(--indigo);
+}
+
+#kyushu-progress-wrap {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+#kyushu-progress {
+  height: 100%;
+  width: 0;
+  background: #F5C84B;
+  border-radius: 9999px;
+  transition: width 0.22s ease;
+}
+
+#kyushu-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #E8EEF7;
+}
+
+#kyushu-reader-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+#kyushu-reader-controls button {
+  min-width: 44px;
+  min-height: 40px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+#kyushu-reader-controls span {
+  font-size: 12px;
+  color: #E8EEF7;
+}
+
+#kyushu-tools-close {
+  float: right;
+  min-height: 32px !important;
+  min-width: 32px;
+  background: transparent !important;
+  color: #FFFFFF !important;
+  padding: 2px 8px !important;
+  font-size: 18px !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. Responsive Breakpoints & Accessibility
+   -------------------------------------------------------------------------- */
+@media (max-width: 380px) {
+  #app-shell > footer {
+    gap: 5px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  #app-shell > footer button {
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+    font-size: 13px !important;
+  }
+  #current-chapter-btn {
+    max-width: 118px;
+  }
+  #kyushu-tools-toggle {
+    right: 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .photo-gallery {
+    gap: 7px;
+  }
+  .photo-gallery .gallery-card {
+    height: 136px;
+  }
+  .photo-gallery .gallery-card:first-child {
+    grid-column: span 2;
+    height: 174px;
+  }
+  #current-chapter-btn {
+    max-width: 100px;
+  }
+}
+
+/* 桌機模擬框架 (500px+) */
+@media (min-width: 500px) {
+  #app-shell {
+    height: 94vh;
+    height: 94dvh;
+    max-height: 920px;
+    border-radius: 36px;
+    border: 8px solid #1E293B;
+  }
+  .slide-viewport {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(27, 54, 93, 0.25) transparent;
+  }
+  /* 讓右下角離線按鈕與面板對齊手機外框，不遮擋底部導覽列 */
+  #kyushu-tools-toggle {
+    right: calc((100vw - 480px) / 2 + 18px);
+    bottom: calc(max(3dvh, (100dvh - 920px) / 2) + 92px);
+  }
+  #kyushu-pwa-tools {
+    right: calc((100vw - 480px) / 2 + 18px);
+    bottom: calc(max(3dvh, (100dvh - 920px) / 2) + 142px);
+  }
+}
+
+@media (min-width: 600px) {
+  .travel-note .note-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .photo-gallery .gallery-card,
+  .photo-gallery .gallery-card:first-child {
+    height: 196px;
+  }
+  .photo-gallery .gallery-card:first-child {
+    grid-column: span 2;
+    height: 224px;
+  }
+}
+
+@media (min-width: 640px) {
+  /* 寬螢幕時將離線工具按鈕置於手機外框右側外部，完全不遮擋畫面內容 */
+  #kyushu-tools-toggle {
+    right: max(18px, calc((100vw - 480px) / 2 - 110px));
+    bottom: calc(max(3dvh, (100dvh - 920px) / 2) + 24px);
+  }
+  #kyushu-pwa-tools {
+    right: max(18px, calc((100vw - 480px) / 2 - 110px));
+    bottom: calc(max(3dvh, (100dvh - 920px) / 2) + 74px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  #photo-lightbox.open,
+  #kyushu-pwa-tools.open,
+  .check-item input:checked + div .check-box-ui {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

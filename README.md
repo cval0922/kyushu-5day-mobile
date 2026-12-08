@@ -6,17 +6,21 @@
 
 ## 網站手工改版
 
-### 最常修改的檔案
+### 專案目錄與主要檔案
 
-| 檔案 | 用途 |
+| 檔案／資料夾 | 用途 |
 |---|---|
-| `index.html` | 行程文字、照片引用、排版、字體大小、按鈕 |
-| `assets/photos/` | 景點 WebP 圖片 |
+| `index.html` | 10 頁手機旅遊手冊主頁結構與行程內容 |
+| `assets/css/styles.css` | 行動端版面樣式、日式配色系統、字體縮放與表單／相簿視覺 |
+| `assets/js/sync.js` | Google Apps Script 雲端同步引擎（行前檢核表、共用筆記、旅遊記帳單） |
+| `assets/js/app.js` | 頁面切換、滑動手勢、AEON 樓層切換、照片燈箱與 PWA 離線工具 |
+| `assets/photos/` | 景點本地 WebP 圖片 |
+| `gas/Code.gs`、`gas/DEPLOY.md` | Google Apps Script 後端程式碼與部署指南 |
 | `photo-review.html` | 照片重選清單，不會直接修改正式網站 |
 | `manifest.webmanifest` | 手機安裝名稱、圖示、顯示方式 |
-| `service-worker.js` | 離線快取與版本更新 |
+| `service-worker.js` | 離線快取與版本更新（目前為 `kyushu-travel-v6`） |
 | `scripts/localize_photos.py` | 把 Commons 外部照片轉成本地 WebP |
-| `backups/` | 修改前的備份 |
+| `backups/` | 每次改版前的歷史備份 |
 
 ### 用 GitHub 網頁直接編輯
 
