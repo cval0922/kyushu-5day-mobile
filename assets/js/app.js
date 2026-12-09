@@ -282,7 +282,7 @@ const slides = Array.from(document.querySelectorAll('.slide'));
 
 (() => {
   const SW_URL = './service-worker.js';
-  const CACHE_NAME = 'kyushu-travel-v12';
+  const CACHE_NAME = 'kyushu-travel-v13';
   const $ = id => document.getElementById(id);
   const btn = $('kyushu-download-all'), installBtn = $('kyushu-install');
   const bar = $('kyushu-progress'), pct = $('kyushu-progress-pct'), label = $('kyushu-progress-text');

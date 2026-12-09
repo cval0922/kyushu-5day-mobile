@@ -7,7 +7,7 @@
 <title>九州 5 日隨身互動手冊｜2027/02/25 出發</title>
 <script src="./assets/vendor/tailwindcss.js"></script>
 
-<link rel="stylesheet" href="./assets/css/styles.css?v=12"/>
+<link rel="stylesheet" href="./assets/css/styles.css?v=13"/>
 
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -173,6 +173,84 @@
   <div class="flex items-center gap-2">
     <button type="button" id="btn-submit-custom-chk" onclick="submitCustomCheckItem()" class="flex-1 py-2.5 rounded-xl bg-[#1B365D] text-white font-black active:scale-95 transition">＋ 新增並同步至檢核表</button>
     <button type="button" onclick="toggleCustomCheckForm(false)" class="px-3 py-2.5 rounded-xl bg-stone-100 text-slate-600 font-bold">取消</button>
+  </div>
+</div>
+<!-- 5日自理餐食預算與必訂位總表 -->
+<div class="bg-white rounded-2xl p-3.5 shadow-sm border border-amber-200 space-y-2.5 text-xs">
+  <div class="flex items-center justify-between gap-2 flex-wrap">
+    <h3 class="text-sm font-black text-[#1B365D]">💰 5日自理餐食預算 ＆ 必訂位總表</h3>
+    <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">匯率 0.215 試算</span>
+  </div>
+  <p class="text-slate-600 m-0">全行程共 <strong>4 個自理時段（5 餐）</strong>：D1 晚、D2 午晚、D3 午、D4 晚（每日早餐與 D3 溫泉晚餐已含）。點「看詳情」可直達當日餐廳與地圖。</p>
+  <div class="overflow-x-auto -mx-1 px-1">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b border-stone-200 bg-[#FAF7F2] text-slate-700">
+          <th class="py-1.5 px-2 font-black">時段</th>
+          <th class="py-1.5 px-2 font-black">小資版</th>
+          <th class="py-1.5 px-2 font-black">和牛／豐盛</th>
+          <th class="py-1.5 px-2 font-black">訂位狀態</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-stone-100 text-slate-700">
+        <tr>
+          <td class="py-1.5 px-2 font-bold text-slate-900">
+            <button type="button" onclick="goToSlide(2)" class="text-left underline decoration-amber-400 font-black text-[#1B365D]">D1 晚 ↗</button>
+            <div class="text-[10px] text-slate-500 font-normal">2/25 四・佐賀</div>
+          </td>
+          <td class="py-1.5 px-2">¥1,000–2,000</td>
+          <td class="py-1.5 px-2 font-bold text-amber-900">¥6,000–10,000</td>
+          <td class="py-1.5 px-2"><span class="inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-900 font-black text-[10px]">🔴 季樂 3–4週前</span></td>
+        </tr>
+        <tr>
+          <td class="py-1.5 px-2 font-bold text-slate-900">
+            <button type="button" onclick="goToSlide(3)" class="text-left underline decoration-amber-400 font-black text-[#1B365D]">D2 午晚 ↗</button>
+            <div class="text-[10px] text-slate-500 font-normal">2/26 五・豪斯登堡</div>
+          </td>
+          <td class="py-1.5 px-2">¥2,800–4,000</td>
+          <td class="py-1.5 px-2 font-bold text-amber-900">¥4,500–6,500</td>
+          <td class="py-1.5 px-2"><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black text-[10px]">🟢 免訂（19:30前）</span></td>
+        </tr>
+        <tr>
+          <td class="py-1.5 px-2 font-bold text-slate-900">
+            <button type="button" onclick="goToSlide(4)" class="text-left underline decoration-amber-400 font-black text-[#1B365D]">D3 午 ↗</button>
+            <div class="text-[10px] text-slate-500 font-normal">2/27 六・太宰府</div>
+          </td>
+          <td class="py-1.5 px-2">¥1,000–1,700</td>
+          <td class="py-1.5 px-2 font-bold text-amber-900">¥2,800–3,800</td>
+          <td class="py-1.5 px-2"><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black text-[10px]">🟢 免訂（先抽號）</span></td>
+        </tr>
+        <tr>
+          <td class="py-1.5 px-2 font-bold text-slate-900">
+            <button type="button" onclick="goToSlide(6)" class="text-left underline decoration-amber-400 font-black text-[#1B365D]">D4 晚 ↗</button>
+            <div class="text-[10px] text-slate-500 font-normal">2/28 日・宮崎</div>
+          </td>
+          <td class="py-1.5 px-2">¥1,500–2,500</td>
+          <td class="py-1.5 px-2 font-bold text-amber-900">¥6,500–12,000</td>
+          <td class="py-1.5 px-2"><span class="inline-block px-1.5 py-0.5 rounded bg-rose-100 text-rose-900 font-black text-[10px]">🔴 宮崎牛 3–4週前</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid grid-cols-2 gap-2">
+    <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+      <div class="text-[11px] font-black text-emerald-900">🍜 小資版 5 日合計／人</div>
+      <div class="text-sm font-black text-emerald-950 mt-0.5">¥6,300～¥10,200</div>
+      <div class="text-[11px] text-emerald-800">約 NT$1,355～2,195</div>
+    </div>
+    <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+      <div class="text-[11px] font-black text-amber-900">🥩 和牛享受版 5 日合計／人</div>
+      <div class="text-sm font-black text-amber-950 mt-0.5">¥19,800～¥32,300</div>
+      <div class="text-[11px] text-amber-800">約 NT$4,260～6,945</div>
+    </div>
+  </div>
+  <div class="p-2.5 rounded-xl bg-rose-50/90 border border-rose-200 space-y-1">
+    <div class="font-black text-rose-950">📌 出發前必訂時間軸（快查）</div>
+    <p class="text-rose-900 m-0 leading-relaxed">
+      • <strong>🔴 出發前 3～4 週（1 月底～2 月初）</strong>：預約 D1 佐賀牛「季樂 本店」與 D4 宮崎牛「橘通 ミヤチク APAS」（228 連假易客滿，訂位碼記在第 10 頁共用筆記）。<br/>
+      • <strong>🟡 出發前 1～2 週（2 月中旬）</strong>：若 D4 改吃地雞居酒屋，先預約「ぐんけい 隠蔵」或「えびすや 一番街店」。<br/>
+      • <strong>🟢 現場免訂提醒</strong>：雙和牛建議備餐費 ¥30,000／單和牛約 ¥18,000；D4「味のおぐら 本店」<strong>僅收現金</strong>。
+    </p>
   </div>
 </div>
 <!-- 階段一：出發前 3~4 週（前期規劃重點） -->
@@ -393,31 +471,67 @@
     <a href="https://www.google.com/maps/search/?api=1&amp;query=JR+Tosu+Station+restaurants" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-sky-50 border border-sky-200 text-[11px] font-black text-[#0369A1]">🗺️ 鳥栖站周邊地圖 ↗</a>
   </div>
 </div>
-<p class="text-slate-600">
-<strong>主要覓食區</strong>：JR 佐賀站內商場「<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%88%E3%81%8D%E3%83%9E%E3%83%811%E4%B8%81%E7%9B%AE+%E4%BD%90%E8%B3%80" target="_blank" rel="noopener noreferrer" class="text-[#0369A1] underline font-bold">えきマチ1丁目 佐賀</a>」、站前中央通（若住鳥栖站前則可逛 <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%95%E3%83%AC%E3%82%B9%E3%83%9D%E9%B3%A5%E6%A0%96" target="_blank" rel="noopener noreferrer" class="text-[#0369A1] underline font-bold">Fresco 鳥栖</a> 或鳥栖站周邊居酒屋）。
-          </p>
-<div class="grid grid-cols-1 gap-2 pt-1">
-<div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200">
-<div class="flex items-start justify-between gap-2">
-  <strong class="text-amber-950">1. 佐賀牛料理｜季樂（Kira）本店（佐賀站步行約 10 分）</strong>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BD%90%E8%B3%80%E7%89%9B%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3+%E5%AD%A3%E6%A5%BD+%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-[11px] font-black text-amber-900">📍 Map ↗</a>
+<!-- 預算與訂位徽章列 -->
+<div class="flex flex-wrap gap-1.5">
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-black text-amber-950">💰 小資 ¥1,000–2,000（約 NT$215–430）</span>
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[11px] font-black text-amber-950">🥩 佐賀牛 ¥6,000–10,000（約 NT$1,290–2,150）</span>
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-rose-100 border border-rose-200 text-[11px] font-black text-rose-900">🔴 季樂務必提前 3–4 週預約</span>
 </div>
-<p class="text-amber-900 mt-0.5">JA 佐賀直營名店，推薦佐賀牛鐵板燒或蒸籠料理（務必提前預約）。</p>
+<p class="text-slate-600 m-0">
+<strong>主要覓食區</strong>：JR 佐賀站內商場「<a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%88%E3%81%8D%E3%83%9E%E3%83%811%E4%B8%81%E7%9B%AE+%E4%BD%90%E8%B3%80" target="_blank" rel="noopener noreferrer" class="text-[#0369A1] underline font-bold">えきマチ1丁目 佐賀</a>」與高架下「サガハツ」營業至 21:30–23:00 免淋雨；站南口「中央通」聚集佐賀牛名店，站北口步行 3 分有站前拉麵與西西里飯（住鳥栖則逛站前商圈）。
+</p>
+<div class="text-[11px] font-black text-[#1B365D] pt-0.5">⭐ 主力推薦餐廳（佐賀站步行圈）</div>
+<div class="grid grid-cols-1 gap-2">
+  <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-amber-950">1. 佐賀牛料理｜季樂（Kira）本店（南口步行 10 分）</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BD%90%E8%B3%80%E7%89%9B%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3+%E5%AD%A3%E6%A5%BD+%E6%9C%AC%E5%BA%97" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-[11px] font-black text-amber-900">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-900 font-black">🔴 務必提前預約（3–4週前）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-amber-200 text-amber-900 font-bold">¥5,000–10,000+（約 NT$1,075–2,150+）</span>
+    </div>
+    <p class="text-amber-900 m-0">JA 佐賀直營名店，推蒸籠料理或鐵板燒（17:00–22:00，L.O. 21:00；2/25 週四正常營業；鐵板吧台限 10 歲以上）。</p>
+  </div>
+  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-slate-900">2. 正宗佐賀拉麵｜駅前ラーメン ビッグワン（北口步行 3 分）</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%85%E5%89%8D%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3+%E3%83%93%E3%83%83%E3%82%B0%E3%83%AF%E3%83%B3+%E4%BD%90%E8%B3%80" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">🟢 現場免訂位</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-stone-200 text-slate-700 font-bold">¥800–1,200（約 NT$170–260）</span>
+    </div>
+    <p class="text-slate-700 m-0">1983 年站前老舖，溫潤豚骨湯頭配生蛋黃與有明海苔；晚間 19:00 開門售完為止，建議剛開門就吃。</p>
+  </div>
+  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-slate-900">3. 西西里飯｜ROUGH CAFE &amp; DINING BAR（北口步行 3 分）</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=ROUGH+CAFE+DINING+BAR+%E4%BD%90%E8%B3%80" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-black">🟡 建議預約（3–7天前）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-stone-200 text-slate-700 font-bold">¥1,200–2,000（約 NT$260–430）</span>
+    </div>
+    <p class="text-slate-700 m-0">晚上也能吃到的佐賀靈魂美食「彩繪系西西里飯」（炒牛肉＋生菜＋甜菜美乃滋），環境寬敞好坐。</p>
+  </div>
 </div>
-<div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
-<div class="flex items-start justify-between gap-2">
-  <strong class="text-slate-900">2. 佐賀拉麵｜いちげん（Ichigen）／車站美食街</strong>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%89%E3%83%BC%E3%82%81%E3%82%93+%E3%82%82%E3%81%A8%E3%82%80%E3%82%89+%E4%BD%90%E8%B3%80+%E3%81%84%E3%81%A1%E3%81%92%E3%82%93" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
-</div>
-<p class="text-slate-700 mt-0.5">特色為溫潤豚骨湯頭加入「生蛋黃」與有明海產烤海苔，口感滑順不死鹹。</p>
-</div>
-<div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
-<div class="flex items-start justify-between gap-2">
-  <strong class="text-slate-900">3. 西西里飯（シシリアンライス）｜浪漫座／站前喫茶店</strong>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BD%90%E8%B3%80%E9%A7%85+%E3%82%B7%E3%82%B7%E3%83%AA%E3%82%A2%E3%83%B3%E3%83%A9%E3%82%A4%E3%82%B9" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
-</div>
-<p class="text-slate-700 mt-0.5">佐賀市靈魂美食「西西里飯」（白飯鋪炒牛肉、生菜與美乃滋），車站周邊喫茶店或居酒屋皆可點到。</p>
-</div>
+<!-- 地區美食備案 -->
+<div class="p-2.5 rounded-xl bg-sky-50/80 border border-sky-200 space-y-2">
+  <div class="font-black text-sky-950">🛡️ 地區美食備案（客滿／晚到／入住鳥栖飯店時）</div>
+  <div class="space-y-1.5">
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-slate-700 m-0">• <strong>【佐賀站晚到最穩】えきマチ1丁目（うふふ食堂／拉麵）</strong>：<span class="font-bold text-emerald-800">🟢 免訂位</span>｜¥1,000–1,800（約 NT$215–390），營業至 22:00，定食拉麵聖代一站搞定。</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%86%E3%81%B5%E3%81%B5+%E3%81%88%E3%81%8D%E3%83%9E%E3%83%811%E4%B8%81%E7%9B%AE+%E4%BD%90%E8%B3%80" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[11px] font-black text-sky-900">📍 Map ↗</a>
+    </div>
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-slate-700 m-0">• <strong>【住鳥栖飯店】酒家 魚肉菜 虹晴れ ／ Frespo 鳥栖</strong>：虹晴れ <span class="font-bold text-amber-800">🟡 建議預約</span>（¥2,500–4,500）／ Frespo <span class="font-bold text-emerald-800">🟢 免訂位</span>（¥1,000–1,500），站前步行 2–5 分免再搭車。</p>
+      <div class="flex flex-col gap-1 shrink-0">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%85%92%E5%AE%B6+%E9%AD%9A%E8%82%89%E8%8F%9C+%E8%99%B9%E6%99%B4%E3%82%8C+%E9%B3%A5%E6%A0%96" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[10px] font-black text-sky-900">📍 虹晴れ ↗</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%95%E3%83%AC%E3%82%B9%E3%83%9D%E9%B3%A5%E6%A0%96" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[10px] font-black text-sky-900">📍 Frespo ↗</a>
+      </div>
+    </div>
+  </div>
 </div>
 </div>
 </div>
@@ -513,30 +627,85 @@
 <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-2.5 text-xs">
 <div class="flex items-center justify-between gap-2 flex-wrap">
   <h3 class="text-sm font-black text-[#C84B31]">🍽️ D2 自理午／晚餐推薦 ＆ 園內餐飲地圖</h3>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=Huis+Ten+Bosch+Tower+City+restaurants" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-purple-50 border border-purple-200 text-[11px] font-black text-purple-900">🗺️ 豪斯登堡餐飲地圖 ↗</a>
+  <div class="flex flex-wrap gap-1.5">
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Huis+Ten+Bosch+Tower+City+restaurants" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-purple-50 border border-purple-200 text-[11px] font-black text-purple-900">🗺️ 高塔城美食地圖 ↗</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Huis+Ten+Bosch+Attractions+Town" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-sky-50 border border-sky-200 text-[11px] font-black text-[#0369A1]">🗺️ 娛樂設施城 ↗</a>
+  </div>
 </div>
-<p class="text-slate-600">全日自由活動午／晚餐皆自理，園內餐廳集中在<strong>高塔城（Tower City）</strong>與<strong>阿姆斯特丹城</strong>，建議 19:30 前先在園內用完晚餐再搭車回佐賀。</p>
+<!-- 預算與訂位徽章列 -->
+<div class="flex flex-wrap gap-1.5">
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-black text-amber-950">💰 午＋晚小資 ¥2,800–4,000（約 NT$600–860）</span>
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[11px] font-black text-amber-950">🍽️ 豐盛 ¥4,500–6,500（約 NT$970–1,400）</span>
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-200 text-[11px] font-black text-emerald-900">🟢 園內餐廳多免訂位（現場抽整理券）</span>
+</div>
+<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+  <p class="text-rose-900 m-0"><strong>⏰ 錯峰與回程提醒</strong>：午餐建議 <strong>11:15–11:45</strong>、晚餐 <strong>17:00–17:45</strong> 入座；佐賀站餐廳多在 21:00 打烊，務必 <strong>19:30 前在園內用完晚餐</strong> 再搭回程列車！</p>
+</div>
+<div class="text-[11px] font-black text-[#1B365D] pt-0.5">☀️ 午餐推薦（順遊 EVA 8K・快速美味）</div>
 <div class="grid grid-cols-1 gap-2">
-  <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200">
+  <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
     <div class="flex items-start justify-between gap-2">
       <strong class="text-amber-950">1. 長崎檸檬牛排｜ロード・レーウ（Road Leeuw・高塔城 1F）</strong>
       <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AD%E3%83%BC%E3%83%89%E3%83%BB%E3%83%AC%E3%83%BC%E3%82%A6+%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%86%E3%83%B3%E3%83%9C%E3%82%B9" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-[11px] font-black text-amber-900">📍 Map ↗</a>
     </div>
-    <p class="text-amber-900 mt-0.5">佐世保必吃名物「檸檬牛排」，熱鐵板淋上清爽檸檬醬油，翻桌快又飽足。</p>
-  </div>
-  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
-    <div class="flex items-start justify-between gap-2">
-      <strong class="text-slate-900">2. 佐世保漢堡認定店｜ダム（Dam）／園內漢堡店</strong>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BD%90%E4%B8%96%E4%BF%9D%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC+%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%86%E3%83%B3%E3%83%9C%E3%82%B9" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">🟢 現場免訂位（尖峰抽券）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-amber-200 text-amber-900 font-bold">¥1,500–2,500（約 NT$325–540）</span>
     </div>
-    <p class="text-slate-700 mt-0.5">現點現做手打牛肉漢堡配荷蘭薯條，適合中午快速補充體力繼續衝設施。</p>
+    <p class="text-amber-900 m-0">佐世保必吃名物「檸檬牛排」，熱鐵板薄切牛排淋清爽檸檬醬油，建議 11:30 前入場。</p>
   </div>
-  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200">
+  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
     <div class="flex items-start justify-between gap-2">
-      <strong class="text-slate-900">3. 長崎強棒麵＆起司鍋｜悟空／Cheese Waag（高塔城）</strong>
+      <strong class="text-slate-900">2. 佐世保漢堡認定店｜DE FONTEIN GRILL BURGER（娛樂設施城）</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=DE+FONTEIN+GRILL+BURGER+%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%86%E3%83%B3%E3%83%9C%E3%82%B9" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">🟢 現場免訂位（內用／外帶）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-stone-200 text-slate-700 font-bold">¥1,300–1,700（約 NT$280–365）</span>
+    </div>
+    <p class="text-slate-700 m-0">與 EVA 8K 同區免繞路！現點現做手打牛肉漢堡配薯條，中午快速補充體力首選。</p>
+  </div>
+</div>
+<div class="text-[11px] font-black text-[#1B365D] pt-0.5">🌙 晚餐推薦（主打暖胃・19:30 前完食）</div>
+<div class="grid grid-cols-1 gap-2">
+  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-slate-900">3. 長崎強棒麵｜悟空（Goku・高塔城 1F）</strong>
       <a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%82%9F%E7%A9%BA+%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%86%E3%83%B3%E3%83%9C%E3%82%B9" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
     </div>
-    <p class="text-slate-700 mt-0.5">2 月底海風偏涼，晚上吃熱騰騰長崎海鮮強棒麵或熱起司鍋最暖胃。</p>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">🟢 現場免訂位（翻桌快）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-stone-200 text-slate-700 font-bold">¥1,000–2,000（約 NT$215–430）</span>
+    </div>
+    <p class="text-slate-700 m-0">2 月底海風涼，熱騰騰長崎海鮮強棒麵與皿烏龍最暖胃，建議 17:15 先吃再看 18:15 光雕秀。</p>
+  </div>
+  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-slate-900">4. 起司鍋＆洋食｜チーズワーフ（Cheese Waag・娛樂設施城）</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%81%E3%83%BC%E3%82%BA%E3%83%AF%E3%83%BC%E3%83%95+%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%86%E3%83%B3%E3%83%9C%E3%82%B9" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">🟢 現場免訂位（1F 外帶免等）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-stone-200 text-slate-700 font-bold">2F ¥2,000–4,000（約 NT$430–860）</span>
+    </div>
+    <p class="text-slate-700 m-0">荷蘭起司屋建築，2F 熱熔起司鍋超暖身（雙人鍋起點）；1F 輕食咖啡約 ¥500–1,500。</p>
+  </div>
+</div>
+<!-- 地區美食備案 -->
+<div class="p-2.5 rounded-xl bg-sky-50/80 border border-sky-200 space-y-2">
+  <div class="font-black text-sky-950">🛡️ 地區美食備案（園內客滿／雨天改跑鳥栖 Outlet 時）</div>
+  <div class="space-y-1.5">
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-slate-700 m-0">• <strong>【園內快速備案】ピノキオ窯烤披薩（高塔城 1F）＆ 阿姆斯特丹廣場餐車</strong>：<span class="font-bold text-emerald-800">🟢 免訂位</span>｜披薩 ¥1,700–3,000 適合分食；趕看 19:15 水舞秀可直接買廣場熱狗／熱湯（¥800–1,500）。</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%94%E3%83%8E%E3%82%AD%E3%82%AA+%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%86%E3%83%B3%E3%83%9C%E3%82%B9" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[11px] font-black text-sky-900">📍 Map ↗</a>
+    </div>
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-slate-700 m-0">• <strong>【雨天鳥栖 Outlet 美食】極味や漢堡排 ／ Outlet 美食街（一風堂・兼虎）</strong>：<span class="font-bold text-emerald-800">🟢 免訂位</span>｜全日午＋晚約 ¥2,500–4,000（約 NT$540–860），營業至 20:00。</p>
+      <div class="flex flex-col gap-1 shrink-0">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A5%B5%E5%91%B3%E3%82%84+%E9%B3%A5%E6%A0%96%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%82%A2%E3%82%A6%E3%83%88%E3%83%AC%E3%83%83%E3%83%88" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[10px] font-black text-sky-900">📍 極味や ↗</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Tosu+Premium+Outlets+Food+Court" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[10px] font-black text-sky-900">📍 美食街 ↗</a>
+      </div>
+    </div>
   </div>
 </div>
 </div>
@@ -638,35 +807,74 @@
     <a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9F%B3%E5%B7%9D+%E5%B7%9D%E4%B8%8B%E3%82%8A+%E3%81%86%E3%81%AA%E3%81%8E" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-sky-50 border border-sky-200 text-[11px] font-black text-[#0369A1]">🗺️ 柳川乘船處周邊 ↗</a>
   </div>
 </div>
-<p class="text-slate-600 leading-relaxed">
-            導遊通常會安排於 <strong>太宰府天滿宮參道</strong> 或 <strong>柳川乘船處周邊</strong> 自理午餐：
-          </p>
+<!-- 預算與訂位徽章列 -->
+<div class="flex flex-wrap gap-1.5">
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-black text-amber-950">💰 小資 ¥1,000–1,700（約 NT$215–365）</span>
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[11px] font-black text-amber-950">🍱 加外帶鰻魚 ¥2,800–3,800（約 NT$600–815）</span>
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-200 text-[11px] font-black text-emerald-900">🟢 現場免訂位（抽號／快吃為主）</span>
+</div>
+<p class="text-slate-600 m-0 leading-relaxed">
+  週六人潮多且跟團停留時間有限（當晚為溫泉飯店一泊二食，午餐吃七分飽最剛好），建議優先在<strong>太宰府參道</strong>快速用餐，並善用「先抽號／外帶」策略！
+</p>
+<div class="text-[11px] font-black text-[#1B365D] pt-0.5">⭐ 主力快速餐廳（太宰府參道）</div>
+<div class="grid grid-cols-1 gap-2">
+  <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-amber-950">1. 暖暮拉麵 太宰府站前店（首選・時間最好控）</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E6%9A%96%E6%9A%AE+%E5%A4%AA%E5%AE%B0%E5%BA%9C%E9%A7%85%E5%89%8D%E5%BA%97" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-[11px] font-black text-amber-900">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">🟢 現場免訂位（週六約等 15–30 分）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-amber-200 text-amber-900 font-bold">¥900–1,300（約 NT$195–280）</span>
+    </div>
+    <p class="text-amber-900 m-0">西鐵站出站 1 分鐘、有中文點餐機，九州拉麵票選冠軍，比一蘭更易掌握集合時間。</p>
+  </div>
+  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-slate-900">2. 一蘭拉麵 太宰府參道店（五角合格碗）</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E8%98%AD+%E5%A4%AA%E5%AE%B0%E5%BA%9C%E5%8F%82%E9%81%93%E5%BA%97" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">🟢 現場抽 QR 號（⚠️ 週六常排 40–60 分）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-stone-200 text-slate-700 font-bold">¥1,000–1,500（約 NT$215–325）</span>
+    </div>
+    <p class="text-slate-700 m-0"><strong>避峰策略</strong>：一下車先衝門口抽 QR 號碼牌再去參拜；若預估等超過 30 分鐘果斷改吃暖暮或茶屋。</p>
+  </div>
+  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-slate-900">3. かさの家（Kasanoya）參道茶屋 ＆ 現烤梅枝餅</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%95%E3%81%AE%E5%AE%B6+%E5%A4%AA%E5%AE%B0%E5%BA%9C" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">🟢 現場免訂位／外帶極快</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-stone-200 text-slate-700 font-bold">梅枝餅 ¥150–180｜定食 ¥1,000–1,400</span>
+    </div>
+    <p class="text-slate-700 m-0">不想排拉麵時的速戰首選！外脆內軟現烤梅枝餅，茶屋另有地雞烏龍麵與明太子茶泡飯。</p>
+  </div>
+</div>
+<!-- 柳川排隊警告與快速備案 -->
 <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
-<div class="flex items-start justify-between gap-2">
-  <strong class="text-rose-950">⚠️ 柳川蒸籠鰻魚飯排隊提醒</strong>
-  <div class="flex gap-1 shrink-0">
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%83%E7%A5%96%E6%9C%AC%E5%90%89%E5%B1%8B+%E6%9C%AC%E5%BA%97+%E6%9F%B3%E5%B7%9D" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded bg-white border border-rose-200 text-[10px] font-black text-rose-900">📍 本吉屋 ↗</a>
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8B%A5%E6%9D%BE%E5%B1%8B+%E6%9F%B3%E5%B7%9D" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded bg-white border border-rose-200 text-[10px] font-black text-rose-900">📍 若松屋 ↗</a>
-  </div>
-</div>
-<p class="text-rose-900 mt-0.5">柳川名店「元祖本吉屋、若松屋」現場候位常超過 1 小時，跟團時間有限，若想吃鰻魚建議改買<strong>外帶烤鰻魚飯糰</strong>，或直接於太宰府參道用餐！</p>
-</div>
-<div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
-<div class="font-black text-amber-950">✨ 太宰府參道推薦美食（出餐快、好拍照）</div>
-<div class="space-y-1.5 text-amber-900 leading-relaxed">
   <div class="flex items-start justify-between gap-2">
-    <p class="m-0">• <strong>一蘭拉麵 太宰府參道店</strong>：全日本唯一五角形「合格」拉麵碗，湯頭順口、翻桌率高。</p>
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E8%98%AD+%E5%A4%AA%E5%AE%B0%E5%BA%9C%E5%8F%82%E9%81%93%E5%BA%97" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-[11px] font-black text-amber-900">📍 Map ↗</a>
+    <strong class="text-rose-950">⚠️ 柳川蒸籠鰻魚飯排隊避坑提醒</strong>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%83%E7%A5%96%E6%9C%AC%E5%90%89%E5%B1%8B+%E6%B2%96%E7%AB%AF%E5%BA%97+%E6%9F%B3%E5%B7%9D" target="_blank" rel="noopener noreferrer" class="shrink-0 px-1.5 py-0.5 rounded bg-white border border-rose-200 text-[10px] font-black text-rose-900">📍 本吉屋 ↗</a>
   </div>
-  <div class="flex items-start justify-between gap-2">
-    <p class="m-0">• <strong>現烤梅枝餅「かさの家」</strong>：外皮微脆、內餡紅豆綿密不膩（約 ¥150～¥180／個）。</p>
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%95%E3%81%AE%E5%AE%B6+%E5%A4%AA%E5%AE%B0%E5%BA%9C" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-[11px] font-black text-amber-900">📍 Map ↗</a>
-  </div>
-  <div class="flex items-start justify-between gap-2">
-    <p class="m-0">• <strong>暖暮拉麵 太宰府站前店／參道茶屋</strong>：九州拉麵票選名店與明太子茶泡飯、地雞烏龍麵。</p>
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E6%9A%96%E6%9A%AE+%E5%A4%AA%E5%AE%B0%E5%BA%9C%E9%A7%85%E5%89%8D%E5%BA%97" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-[11px] font-black text-amber-900">📍 Map ↗</a>
-  </div>
+  <p class="text-rose-900 m-0">「元祖本吉屋（沖端店）、若松屋」週六內用候位常破 60 分鐘、現蒸再加 20 分鐘；跟團時間有限，<strong>切勿硬排內用</strong>，請改用下方快速外帶備案！</p>
 </div>
+<div class="p-2.5 rounded-xl bg-sky-50/80 border border-sky-200 space-y-2">
+  <div class="font-black text-sky-950">🛡️ 地區美食備案（柳川快速外帶／太宰府邊走邊吃）</div>
+  <div class="space-y-1.5">
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-slate-700 m-0">• <strong>【柳川外帶鰻魚】若松屋外帶窗口 ／ 皿屋福柳（沖端下船處旁）</strong>：<span class="font-bold text-emerald-800">🟢 免等內用</span>（5–10 分到手），烤鰻魚飯糰 ¥400–600（約 NT$85–130）／外帶便當 ¥2,500–3,500。</p>
+      <div class="flex flex-col gap-1 shrink-0">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8B%A5%E6%9D%BE%E5%B1%8B+%E6%9F%B3%E5%B7%9D" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[10px] font-black text-sky-900">📍 若松屋 ↗</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9A%BF%E5%B1%8B%E7%A6%8F%E6%9F%B3+%E6%9F%B3%E5%B7%9D" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[10px] font-black text-sky-900">📍 皿屋福柳 ↗</a>
+      </div>
+    </div>
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-slate-700 m-0">• <strong>【太宰府極速組合】參道邊走邊吃（梅枝餅＋明太子烤飯糰／炸雞）</strong>：<span class="font-bold text-emerald-800">🟢 免排座</span>｜約 ¥800–1,200（約 NT$170–260），把時間留給賞飛梅與隈研吾星巴克。</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%AA%E5%AE%B0%E5%BA%9C+%E6%98%8E%E5%A4%AA%E5%AD%90+%E7%84%BC%E3%81%8D%E3%81%8A%E3%81%AB%E3%81%8E%E3%82%8A" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[11px] font-black text-sky-900">📍 Map ↗</a>
+    </div>
+  </div>
 </div>
 </div>
 </div>
@@ -927,28 +1135,81 @@
 <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-stone-200 space-y-2.5 text-xs">
 <div class="flex items-center justify-between gap-2 flex-wrap">
   <h3 class="text-sm font-black text-[#C84B31]">🔥 資訊塊 2：最後採買黃金點 ＆ D4 宮崎市區自理晚餐推薦</h3>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%AE%E5%B4%8E+%E6%A9%98%E9%80%9A+%E4%B8%80%E7%95%AA%E8%A1%97+%E3%82%B0%E3%83%AB%E3%83%A1" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-rose-50 border border-rose-200 text-[11px] font-black text-[#C84B31]">🗺️ 橘通／一番街美食地圖 ↗</a>
+  <div class="flex flex-wrap gap-1.5">
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%AE%E5%B4%8E+%E6%A9%98%E9%80%9A+%E4%B8%80%E7%95%AA%E8%A1%97+%E3%82%B0%E3%83%AB%E3%83%A1" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-rose-50 border border-rose-200 text-[11px] font-black text-[#C84B31]">🗺️ 橘通／一番街地圖 ↗</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%AE%AE%E5%B4%8E+%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg bg-purple-50 border border-purple-200 text-[11px] font-black text-purple-900">🗺️ AEON 餐廳地圖 ↗</a>
+  </div>
 </div>
 <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950">
 <strong>⚠️ 採買黃金提醒</strong>：D5 返台之<strong>宮崎機場規模極小</strong>，免稅店僅有基本點心與菸酒，<strong>所有藥妝、零食、電器與地酒請務必在今天（AEON 宮崎或橘通藥妝店）全部買齊！</strong>
 </div>
-<div class="space-y-2 text-slate-700 leading-relaxed pt-1">
-<div class="p-2 rounded-xl bg-amber-50/70 border border-amber-200 flex items-start justify-between gap-2">
-  <p class="m-0"><strong class="text-slate-900">1. 宮崎牛鐵板燒／燒肉｜ミヤチク（Miyachiku）橘通店</strong>：多次奪得日本和牛奧運冠軍的頂級宮崎牛（建議預約）。</p>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E5%BA%AD%E3%83%9F%E3%83%A4%E3%83%81%E3%82%AF+%E5%AE%AE%E5%B4%8E" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-[11px] font-black text-amber-900">📍 Map ↗</a>
+<!-- 預算與訂位徽章列 -->
+<div class="flex flex-wrap gap-1.5">
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-black text-amber-950">💰 小資 ¥1,500–2,500（約 NT$325–540）</span>
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[11px] font-black text-amber-950">🥩 宮崎牛 ¥6,500–12,000（約 NT$1,400–2,580）</span>
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-rose-100 border border-rose-200 text-[11px] font-black text-rose-900">🔴 宮崎牛 3–4 週前必訂｜🟡 居酒屋 1–2 週前</span>
 </div>
-<div class="p-2 rounded-xl bg-stone-50 border border-stone-200 flex items-start justify-between gap-2">
-  <p class="m-0"><strong class="text-slate-900">2. 南蠻炸雞發源店｜おぐら（Ogura）本店</strong>：橘通商圈老店，金黃炸雞排淋上特製甘醋醬與濃郁塔塔醬，份量十足。</p>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%91%B3%E3%81%AE%E3%81%8A%E3%81%90%E3%82%89+%E6%9C%AC%E5%BA%97+%E5%AE%AE%E5%B4%8E" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
+<p class="text-slate-600 m-0">D4 備選飯店皆在橘通／一番街步行圈內；2/28 為週日（部分老店如釜揚烏龍「織田薪」週日公休），以下推薦皆為<strong>週日正常營業</strong>名店。</p>
+<div class="text-[11px] font-black text-[#1B365D] pt-0.5">⭐ 主力名店（橘通／一番街步行圈）</div>
+<div class="space-y-2 text-slate-700 leading-relaxed">
+  <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-amber-950">1. 宮崎牛鐵板燒／燒肉｜橘通 ミヤチク APAS（Miyachiku）</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A9%98%E9%80%9A%E3%82%8A%E3%83%9F%E3%83%A4%E3%83%81%E3%82%AF+APAS+%E5%AE%AE%E5%B4%8E" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-[11px] font-black text-amber-900">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-900 font-black">🔴 務必提前預約（3–4週前）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-amber-200 text-amber-900 font-bold">¥6,500–12,000（約 NT$1,400–2,580）</span>
+    </div>
+    <p class="text-amber-900 m-0">和牛奧運常勝軍宮崎牛直營名店，西村大樓 B1 緊鄰橘通飯店群；週日＋連假現場幾乎客滿，請先官網／Tabelog 訂位。</p>
+  </div>
+  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-slate-900">2. 南蠻炸雞發源店｜味のおぐら（Ogura）本店</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%91%B3%E3%81%AE%E3%81%8A%E3%81%90%E3%82%89+%E6%9C%AC%E5%BA%97+%E5%AE%AE%E5%B4%8E" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">🟢 現場免訂位（⚠️ 僅收現金）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-stone-200 text-slate-700 font-bold">¥1,300–1,800（約 NT$280–390）</span>
+    </div>
+    <p class="text-slate-700 m-0">金黃炸雞排淋特製甘醋與濃郁塔塔醬，份量十足；週日營業至 20:30（L.O. 19:50），到店先寫門口候位表。</p>
+  </div>
+  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-slate-900">3. 宮崎地頭雞炭火燒｜ぐんけい（Gunkei）本店隠蔵</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%90%E3%82%93%E3%81%91%E3%81%84+%E9%9A%A0%E8%94%B5+%E5%AE%AE%E5%B4%8E" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-black">🟡 建議預約（1–2週前）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-stone-200 text-slate-700 font-bold">¥3,000–4,500（約 NT$645–970）</span>
+    </div>
+    <p class="text-slate-700 m-0">大火炭烤黑亮多汁宮崎土雞配柚子胡椒與地酒（週日 17:00–24:00，L.O. 23:00），亦可點南蠻炸雞。</p>
+  </div>
+  <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
+    <div class="flex items-start justify-between gap-2">
+      <strong class="text-slate-900">4. 宮崎辛麵｜辛麺屋 桝元（Masumoto）宮崎中央通店</strong>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%BE%9B%E9%BA%BA%E5%B1%8B+%E6%A1%9D%E5%85%83+%E5%AE%AE%E5%B4%8E%E4%B8%AD%E5%A4%AE%E9%80%9A%E5%BA%97" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
+    </div>
+    <div class="flex flex-wrap gap-1.5 text-[11px]">
+      <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black">🟢 現場免訂位（宵夜首選）</span>
+      <span class="px-1.5 py-0.5 rounded bg-white border border-stone-200 text-slate-700 font-bold">¥1,000–1,600（約 NT$215–345）</span>
+    </div>
+    <p class="text-slate-700 m-0">蒜香辣湯＋韭菜蛋花＋Q 彈蒟蒻麵，週日 19:00–03:00 營業，翻桌快，必點軟嫩豬軟骨（¥680）。</p>
+  </div>
 </div>
-<div class="p-2 rounded-xl bg-stone-50 border border-stone-200 flex items-start justify-between gap-2">
-  <p class="m-0"><strong class="text-slate-900">3. 宮崎地頭雞炭火燒｜ぐんけい（Gunkei）隠蔵</strong>：大火炭烤黑亮多汁的宮崎土雞，搭配柚子胡椒與啤酒絕配。</p>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%90%E3%82%93%E3%81%91%E3%81%84+%E9%9A%A0%E8%94%B5+%E5%AE%AE%E5%B4%8E" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
-</div>
-<div class="p-2 rounded-xl bg-stone-50 border border-stone-200 flex items-start justify-between gap-2">
-  <p class="m-0"><strong class="text-slate-900">4. 宮崎辛麵｜辛麺屋 桝元（Masumoto）宮崎中央通店</strong>：蒜香醬油湯底加入大量韭菜、蛋花與辣椒，搭配「蒟蒻麵」熱量低又暖身。</p>
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%BE%9B%E9%BA%BA%E5%B1%8B+%E6%A1%9D%E5%85%83+%E5%AE%AE%E5%B4%8E%E4%B8%AD%E5%A4%AE%E9%80%9A%E5%BA%97" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-[11px] font-black text-slate-700">📍 Map ↗</a>
-</div>
+<!-- 地區美食備案 -->
+<div class="p-2.5 rounded-xl bg-sky-50/80 border border-sky-200 space-y-2">
+  <div class="font-black text-sky-950">🛡️ 地區美食備案（週日晚間客滿／想輕鬆吃時）</div>
+  <div class="space-y-1.5">
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-slate-700 m-0">• <strong>【AEON 先吃方案】永旺夢樂城宮崎 1F 餐廳街／2F Food Forest</strong>：<span class="font-bold text-emerald-800">🟢 免訂位</span>｜¥1,200–3,000（約 NT$260–645），推「廻転寿司 まどか」或「古宮庵宮崎牛燒肉」，採買順道吃飽最輕鬆。</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A4%E3%82%AA%E3%83%B3%E3%83%A2%E3%83%BC%E3%83%AB%E5%AE%AE%E5%B4%8E" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[11px] font-black text-sky-900">📍 Map ↗</a>
+    </div>
+    <div class="flex items-start justify-between gap-2">
+      <p class="text-slate-700 m-0">• <strong>【一番街個室備案】宮崎鄉土料理 えびすや（Ebisuya）一番街店</strong>：<span class="font-bold text-amber-800">🟡 建議預約／可候位</span>｜¥3,000–4,500（約 NT$645–970），席次多、週日營業，一次點齊地雞、南蠻炸雞與宮崎牛。</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%88%E3%81%B3%E3%81%99%E3%82%84+%E5%AE%AE%E5%B4%8E%E4%B8%80%E7%95%AA%E8%A1%97%E5%BA%97" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[11px] font-black text-sky-900">📍 Map ↗</a>
+    </div>
+  </div>
 </div>
 </div>
 </div>
@@ -1268,7 +1529,7 @@
 <button id="kyushu-tools-toggle" type="button" aria-expanded="false" aria-controls="kyushu-pwa-tools"><span class="kt-dot"></span><span id="kyushu-tools-short">離線</span><span id="kyushu-tools-short-pct">0%</span></button>
 <div id="kyushu-pwa-tools" role="region" aria-label="離線與閱讀設定">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
-    <strong>離線與閱讀設定</strong>
+    <strong>離線與閱讀設定 <span class="text-[11px] font-bold text-slate-400">v13</span></strong>
     <button id="kyushu-tools-close" type="button" aria-label="收合">×</button>
   </div>
   <div id="kyushu-sync-card">
@@ -1293,7 +1554,7 @@
     <button id="kyushu-font-up" type="button" aria-label="放大字體">A＋</button>
   </div>
 </div>
-<script src="./assets/js/sync.js?v=12"></script>
-<script src="./assets/js/app.js?v=12"></script>
+<script src="./assets/js/sync.js?v=13"></script>
+<script src="./assets/js/app.js?v=13"></script>
 </body>
 </html>
