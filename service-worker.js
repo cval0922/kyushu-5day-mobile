@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'kyushu-travel-';
-const CACHE_VERSION = 'kyushu-travel-v14';
-const CORE = ['./','./index.html','./manifest.webmanifest','./offline.html','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/vendor/tailwindcss.js','./assets/css/styles.css?v=14','./assets/js/sync.js?v=14','./assets/js/app.js?v=14'];
+const CACHE_VERSION = 'kyushu-travel-v15';
+const CORE = ['./','./index.html','./manifest.webmanifest','./offline.html','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/vendor/tailwindcss.js','./assets/css/styles.css?v=15','./assets/js/sync.js?v=15','./assets/js/app.js?v=15'];
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE_VERSION);
